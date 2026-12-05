@@ -11,8 +11,8 @@ export class Player {
 
   constructor(readonly page: Page, readonly mobile: boolean) {}
 
-  async start() {
-    await this.page.goto('./')
+  async start({ navigate = true } = {}) {
+    if (navigate) await this.page.goto('./')
     await this.page.getByRole('button', { name: '开始贴' }).click()
     await expect(this.page.locator('#board-window')).toBeVisible()
     await this.page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
@@ -67,7 +67,10 @@ export class Player {
   async place(id: string, options: { nudge?: Point; zoom?: number } = {}) {
     const piece = item(id)
     const current = Number((await this.page.locator('#page-number').innerText()).split('/')[0]) - 1
-    if (current !== piece.page) await this.page.locator(current < piece.page ? '#next' : '#previous').click()
+    if (current !== piece.page) {
+      await this.page.locator(current < piece.page ? '#next' : '#previous').click()
+      await expect(this.page.locator('#page-number')).toHaveText(`${piece.page + 1} / ${scene.pages.length}`)
+    }
     await this.drag(await this.sheet(piece), await this.board(piece, options))
   }
 

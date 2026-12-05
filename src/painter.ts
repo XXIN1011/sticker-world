@@ -1,10 +1,9 @@
-import Konva from 'konva/lib/Core'
 import { type Art, type StickerArt } from './pixels'
 import { layers, scene, point, type Piece, type Point, type Rect, type Transform } from './scene'
 
 export type Draw = (g: CanvasRenderingContext2D) => void
 export type Drawing = { piece: Piece; top: Point; scale: number }
-export type Lift = Drawing & { tip: Point; direction: Point; peel: number; touch: boolean }
+export type Lift = Drawing & { tip: Point; direction: Point; peel: number; angle: number; touch: boolean }
 
 function box(g: CanvasRenderingContext2D, rect: Rect) {
   g.beginPath()
@@ -19,8 +18,9 @@ export function within(g: CanvasRenderingContext2D, rect: Rect, draw: Draw) {
   g.restore()
 }
 
-function image(g: CanvasRenderingContext2D, source: CanvasImageSource, subject: Drawing) {
-  g.drawImage(source, subject.top.x, subject.top.y, subject.piece.width * subject.scale, subject.piece.height * subject.scale)
+function image(g: CanvasRenderingContext2D, art: StickerArt, subject: Drawing) {
+  g.drawImage(art.atlas, art.x, art.y, art.width, art.height, subject.top.x, subject.top.y,
+    subject.piece.width * subject.scale, subject.piece.height * subject.scale)
 }
 
 export function paintScene(g: CanvasRenderingContext2D, art: Art, placed: ReadonlySet<string>, transform: Transform = { x: 0, y: 0, scale: 1 }, skip?: string) {
@@ -37,7 +37,7 @@ export function paintPlaced(g: CanvasRenderingContext2D, art: Art, placed: Reado
   g.translate(transform.x, transform.y)
   g.scale(transform.scale, transform.scale)
   for (const piece of layers) {
-    if (placed.has(piece.id) && piece.id !== skip) image(g, art.stickers.get(piece.id)!.image, { piece, top: point(piece.target), scale: 1 })
+    if (placed.has(piece.id) && piece.id !== skip) image(g, art.stickers.get(piece.id)!, { piece, top: point(piece.target), scale: 1 })
   }
   g.restore()
 }
@@ -58,21 +58,22 @@ function halo(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: n
   g.restore()
 }
 
-function shadow(g: CanvasRenderingContext2D, matte: HTMLCanvasElement, subject: Drawing, amount: number) {
+function shadedSticker(g: CanvasRenderingContext2D, art: StickerArt, subject: Drawing, amount: number) {
   g.save()
   g.shadowColor = `rgba(54,36,24,${.26 * amount})`
   g.shadowBlur = 12 * amount
   g.shadowOffsetY = 7 * amount
   g.shadowOffsetX = 2 * amount
-  image(g, matte, subject)
+  image(g, art, subject)
   g.restore()
 }
 
-function tweezers(g: CanvasRenderingContext2D, tip: Point, touch: boolean) {
+const tweezerShape = new Path2D('M0 0 L-2 21 L-4.3 49 Q-5 58 0 60 Q4 58 4 49 L2.4 15 Z M0 4 L1.6 22 L1.2 45 L-.8 45 Z')
+
+function tweezers(g: CanvasRenderingContext2D, tip: Point, angle: number) {
   g.save()
   g.translate(tip.x, tip.y)
-  g.rotate(touch ? .49 : -.56)
-  const shape = new Path2D('M0 0 L-2 21 L-4.3 49 Q-5 58 0 60 Q4 58 4 49 L2.4 15 Z M0 4 L1.6 22 L1.2 45 L-.8 45 Z')
+  g.rotate(angle)
   const metal = g.createLinearGradient(-5, 0, 5, 0)
   metal.addColorStop(0, '#827663')
   metal.addColorStop(.42, '#e1d6af')
@@ -85,9 +86,9 @@ function tweezers(g: CanvasRenderingContext2D, tip: Point, touch: boolean) {
   g.shadowOffsetX = 1.2
   g.shadowOffsetY = 2
   g.shadowBlur = 3
-  g.fill(shape, 'evenodd')
+  g.fill(tweezerShape, 'evenodd')
   g.shadowColor = 'transparent'
-  g.stroke(shape)
+  g.stroke(tweezerShape)
   g.restore()
 }
 
@@ -125,49 +126,18 @@ function curl(g: CanvasRenderingContext2D, art: StickerArt, subject: Lift) {
   g.restore()
 }
 
-export class Painter {
-  private stage: Konva.Stage
-  private planes: Konva.Layer[]
-
-  constructor(host: HTMLDivElement, draw: [Draw, Draw, Draw]) {
-    this.stage = new Konva.Stage({ container: host, width: 1, height: 1, listening: false })
-    this.planes = draw.map(fn => {
-      const layer = new Konva.Layer({ listening: false })
-      layer.add(new Konva.Shape({ listening: false, sceneFunc: context => fn(context._context) }))
-      this.stage.add(layer)
-      return layer
-    })
-  }
-
-  size(width: number, height: number) {
-    this.stage.size({ width, height })
-  }
-
-  redraw(all: boolean) {
-    if (all) {
-      this.planes[0].batchDraw()
-      this.planes[1].batchDraw()
-    }
-    this.planes[2].batchDraw()
-  }
-
-  destroy() {
-    this.stage.destroy()
-  }
-}
-
 export function sheetItem(g: CanvasRenderingContext2D, art: StickerArt, entry: Drawing, removed: boolean, hinted: boolean) {
   const { top, scale, piece } = entry
   if (hinted) halo(g, top.x + piece.width * scale / 2, top.y + piece.height * scale / 2, piece.width * scale + 20, piece.height * scale + 20)
-  if (!removed) {
+  if (removed) g.drawImage(art.ghost, top.x, top.y, piece.width * scale, piece.height * scale)
+  else {
     g.save()
     g.shadowColor = '#906c4c4f'
     g.shadowOffsetY = 2
     g.shadowBlur = 2
-    image(g, art.matte, entry)
+    image(g, art, entry)
     g.restore()
   }
-  image(g, removed ? art.ghost : art.image, entry)
 }
 
 export function hintArea(g: CanvasRenderingContext2D, p: Point, scale: number) {
@@ -192,13 +162,11 @@ export function placementOutline(g: CanvasRenderingContext2D, art: StickerArt, t
 }
 
 export function restItem(g: CanvasRenderingContext2D, art: StickerArt, entry: Drawing) {
-  shadow(g, art.matte, entry, .48)
-  image(g, art.image, entry)
+  shadedSticker(g, art, entry, .48)
 }
 
 export function liftItem(g: CanvasRenderingContext2D, art: StickerArt, entry: Lift, reduced: boolean, settling = 0) {
-  shadow(g, art.matte, entry, (1 - settling) * (reduced ? .55 : 1))
-  image(g, art.image, entry)
+  shadedSticker(g, art, entry, (1 - settling) * (reduced ? .55 : 1))
   if (!settling && entry.peel > 0 && entry.peel < .99 && !reduced) curl(g, art, entry)
-  if (!settling) tweezers(g, entry.tip, entry.touch)
+  if (!settling) tweezers(g, entry.tip, entry.angle)
 }

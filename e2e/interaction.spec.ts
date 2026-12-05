@@ -58,15 +58,25 @@ test('落点虚线跟随贴纸剪影，靠近后给落贴反馈，松手才吸�
 })
 
 test('前置反馈只在近处落贴时出现，参考图保留缩放与暂放', async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 360, height: 640 })
   const game = new Player(page, isMobile)
   await game.start()
   await page.getByRole('button', { name: '放大底卡' }).click()
   await expect(page.locator('#zoom-reset')).toHaveText('132%')
   await game.place('curtain', { zoom: 1.32, nudge: { x: 31, y: 21 } })
   await expect(page.locator('#work-note')).toContainText('已暂放')
+  await expect(page.locator('#board-feedback')).toBeInViewport()
+  await expect(page.locator('#board-feedback-title')).toHaveText('位置还没对上')
+  if (process.env.VISUAL_CAPTURE && isMobile) {
+    await mkdir('art-check/review', { recursive: true })
+    await page.screenshot({ path: 'art-check/review/mobile-drop-feedback.png', scale: 'css' })
+  }
   await page.getByRole('button', { name: '放回贴纸页' }).click()
+  await expect(page.locator('#board-feedback')).toBeHidden()
   await game.place('curtain', { zoom: 1.32 })
   await expect(page.locator('#work-note')).toContainText('先贴橱窗框')
+  await expect(page.locator('#board-feedback')).toBeInViewport()
+  await expect(page.locator('#board-feedback-title')).toHaveText('先贴橱窗框')
   await game.count(0)
   await page.getByRole('button', { name: '查看成品' }).click()
   await page.getByRole('button', { name: '放大参考图' }).click()

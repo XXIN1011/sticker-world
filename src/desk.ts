@@ -1,5 +1,7 @@
 import { hitPixel, type Art } from './pixels'
-import { hintArea, liftItem, paintPlaced, Painter, placementOutline, restItem, sheetItem, within, type Drawing, type Lift } from './painter'
+import { hintArea, liftItem, paintPlaced, placementOutline, restItem, sheetItem, within, type Drawing, type Lift } from './painter'
+import { Painter } from './stage'
+import { followTweezers, type TweezerPose } from './tweezers'
 import {
   add, byId, clamp, contains, covering, distance, fit, forward, heldTop, inverse, layers,
   midpoint, mix, point, scene, snap, withinSnap, type Action, type Piece, type Point, type Progress, type Rect, type Transform,
@@ -9,14 +11,16 @@ type Rest = { piece: Piece; at: Point }
 type Hit = Drawing & { origin: 'sheet' | 'board' | 'rest'; grip: Point; gap: number }
 type Guide = 'aim' | 'aligned'
 type Gesture =
-  | { kind: 'hold'; hit: Hit; start: Point; last: Point; touch: boolean; lift?: Lift; direction?: Point; guide?: Guide }
+  | { kind: 'hold'; hit: Hit; start: Point; last: Point; touch: boolean; neutral: number; pose: TweezerPose; lift?: Lift; direction?: Point; guide?: Guide }
   | { kind: 'pan'; start: Point; center: Point }
   | { kind: 'pinch'; focus: Point; length: number; scale: number }
 type Settlement = { entry: Lift; start: number }
+export type BoardNotice = { title: string; detail: string; edge?: 'top' | 'bottom' }
+const adjustmentNotice: BoardNotice = { title: '位置还没对上', detail: '贴纸已暂放，拖向虚线轮廓再试。' }
 type Hooks = {
   progress: () => Progress
   act: (action: Action) => void
-  tell: (message?: string) => void
+  tell: (message: string, notice?: BoardNotice) => void
   change: () => void
 }
 
@@ -293,15 +297,20 @@ export class Desk {
     const hit = this.select(p, touch)
     if (hit) {
       if (this.rest && hit.origin !== 'rest') {
-        this.hooks.tell('先调整暂放的贴纸，或点「放回贴纸页」。')
+        this.hooks.tell('先调整暂放的贴纸，或点「放回贴纸页」。', {
+          title: '有一片贴纸还没贴好', detail: '先对准虚线轮廓，或选择放回贴纸页。',
+        })
         return
       }
       const blocker = hit.origin === 'board' ? covering(hit.piece, this.placed) : undefined
       if (blocker) {
-        this.hooks.tell(`先揭下${blocker.name}。`)
+        this.hooks.tell(`先揭下${blocker.name}。`, {
+          title: `先揭下${blocker.name}`, detail: `揭下后就能移动${hit.piece.name}。`,
+        })
         return
       }
-      this.gesture = { kind: 'hold', hit, start: p, last: p, touch }
+      const neutral = touch ? (p.x < this.boardRect.x + this.boardRect.width / 2 ? -.49 : .49) : -.46
+      this.gesture = { kind: 'hold', hit, start: p, last: p, touch, neutral, pose: { angle: neutral, shift: 0 } }
     } else if (this.boardContains(p) && this.zoom > 1) {
       this.gesture = { kind: 'pan', start: p, center: this.center }
     }
@@ -349,10 +358,13 @@ export class Desk {
     const scale = mix(sheetScale, this.board.scale, eased)
     const carried = Math.max(length, distance(motion.start, motion.last))
     const peel = Math.max(motion.lift?.peel ?? 0, clamp(carried / 44, 0, 1))
-    const tip = { x: p.x, y: p.y - (motion.touch ? 29 * clamp(peel * 1.5, 0, 1) : 0) }
+    motion.pose = followTweezers(motion.pose, { x: p.x - motion.last.x, y: p.y - motion.last.y },
+      motion.neutral, motion.touch, this.reduced.matches)
+    const liftDistance = clamp(peel * 1.5, 0, 1)
+    const tip = { x: p.x + motion.pose.shift * liftDistance, y: p.y - (motion.touch ? 29 * liftDistance : 0) }
     motion.last = p
     motion.lift = { piece: hit.piece, top: heldTop(tip, hit.grip, scale), scale, tip, peel: hit.origin === 'sheet' ? peel : 1,
-      direction: motion.direction, touch: motion.touch }
+      direction: motion.direction, touch: motion.touch, angle: motion.pose.angle }
     const at = this.dropPoint(hit, motion.lift, p)
     const guide = at ? (withinSnap(hit.piece, at, this.board, motion.touch) ? 'aligned' : 'aim') : undefined
     if (announce && (started || guide !== motion.guide)) {
@@ -399,14 +411,20 @@ export class Desk {
       } else {
         this.rest = { piece, at }
         if (hit.origin === 'board') this.hooks.act({ kind: 'remove', id: piece.id })
-        this.hooks.tell(attempt.kind === 'blocked' ? `先贴${byId.get(attempt.prerequisite)!.name}。这片可以先放回。` : `${piece.name}已暂放，拖向虚线轮廓即可调整。`)
+        const edge = lift.tip.y > this.boardRect.y + this.boardRect.height / 2 ? 'top' : 'bottom'
+        if (attempt.kind === 'blocked') {
+          const prerequisite = byId.get(attempt.prerequisite)!.name
+          this.hooks.tell(`先贴${prerequisite}。这片可以先放回。`, {
+            title: `先贴${prerequisite}`, detail: `把这片放回后先贴${prerequisite}。`, edge,
+          })
+        } else this.hooks.tell(`${piece.name}已暂放，拖向虚线轮廓即可调整。`, { ...adjustmentNotice, edge })
       }
     } else if (contains(this.sheetRect, release)) {
       this.rest = undefined
       if (hit.origin === 'board') this.hooks.act({ kind: 'remove', id: piece.id })
       this.hooks.tell(`${piece.name}已放回贴纸页。`)
     } else {
-      this.hooks.tell('已回到刚才的位置。')
+      this.hooks.tell('已回到刚才的位置。', { title: '贴纸没有落在底卡上', detail: '已回到拖动前的位置。' })
     }
     this.hooks.change()
   }

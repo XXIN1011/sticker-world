@@ -175,8 +175,31 @@ progress::-moz-progress-bar { background: #58785b; border-radius: 6px; }
 .icon-btn:hover:not(:disabled), .zoom-reset:hover { background: #e7d7bc; }
 .icon-btn:disabled { opacity: .35; }
 .zoom-reset { font-size: 12px; }
-.board-mat { padding: 8px; border-radius: 6px; background: #bca586; box-shadow: inset 0 2px 9px #604b3441; }
+.board-mat { position: relative; padding: 8px; border-radius: 6px; background: #bca586; box-shadow: inset 0 2px 9px #604b3441; }
 .board-window { height: min(calc((100vw - 140px) * .48), 562px, 69dvh); aspect-ratio: 6/5; width: 100%; background: #9d876c; border-radius: 2px; }
+.board-feedback {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 7px 12px;
+  border: 1px solid #b97e55;
+  border-radius: 8px;
+  color: #663b26;
+  background: #fff2da;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.board-feedback > svg { width: 17px; height: 17px; flex: none; }
+.board-feedback[data-edge="top"] { top: 12px; bottom: auto; }
+.board-feedback strong, .board-feedback span { display: block; line-height: 1.4; }
+.board-feedback strong { font-size: 13px; }
+.board-feedback span { font-size: 12px; }
 .sheet-paper { min-width: 0; padding: 7px; border: 1px solid #d6c2a0; border-radius: 5px; background: #fcf3e1; box-shadow: 0 3px 0 #e2cfaf; }
 .sheet-window { aspect-ratio: 10/7; width: 100%; }
 #stage { pointer-events: none; overflow: hidden; position: absolute; inset: 0; }

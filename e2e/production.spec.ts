@@ -22,7 +22,7 @@ test('生产构建在两层子路径能加载全部素材，控制台无错误',
     await page.locator('.print-aperture img').evaluate((img: HTMLImageElement) => img.decode())
     await page.screenshot({ path: 'art-check/review/desktop-home.png', fullPage: true })
   }
-  await game.start()
+  await game.start({ navigate: false })
   await game.place('window')
   await game.count(1)
   if (process.env.VISUAL_CAPTURE) {
@@ -43,7 +43,13 @@ test('生产构建在两层子路径能加载全部素材，控制台无错误',
   }
   await page.getByRole('button', { name: '查看成品' }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
-  expect(files.filter(file => file.endsWith('.png')).length).toBeGreaterThanOrEqual(28)
+  await page.getByRole('button', { name: '关闭成品参考' }).click()
+  await page.getByRole('button', { name: '下一页' }).click()
+  await expect(page.locator('#page-number')).toHaveText('2 / 2')
+  for (const image of ['cover.webp', 'base.webp', 'sheet-fixtures.webp', 'sheet-display.webp']) {
+    expect(files.some(file => file.endsWith(`/bakery/${image}`))).toBe(true)
+  }
+  expect(files.some(file => /\/bakery\/[^/]+\.png$/.test(file))).toBe(false)
   expect(files.every(file => file.startsWith('/sticker-demo/corner/'))).toBe(true)
   expect(errors).toEqual([])
   await info.attach('production-loaded-assets', { body: [...new Set(files)].join('\n'), contentType: 'text/plain' })

@@ -5,6 +5,7 @@ import sharp from 'sharp'
 const root = new URL('../public/bakery/', import.meta.url)
 const output = new URL('../art-check/', import.meta.url)
 const scene = JSON.parse(await readFile(new URL('../src/bakery/scene.json', import.meta.url), 'utf8'))
+const atlas = JSON.parse(await readFile(new URL('../src/bakery/atlases.json', import.meta.url), 'utf8'))
 const images = new Map()
 const pieces = new Map()
 const errors = []
@@ -55,6 +56,27 @@ function dependencies(id) {
   done.add(id)
 }
 for (const id of pieces.keys()) dependencies(id)
+
+check(atlas.length === scene.pages.length, '贴纸图集与贴纸页数量不一致')
+for (const [page, pack] of atlas.entries()) {
+  const input = await readImage(pack.file)
+  if (!input) continue
+  const { width, height } = await sharp(input).metadata()
+  for (const piece of scene.pieces.filter(piece => piece.page === page)) {
+    const where = pack.parts[piece.id]
+    const w = piece.width * scale, h = piece.height * scale
+    const valid = where && size(where, w, h, width, height)
+    check(valid, `图集缺件或越界 ${piece.id}`)
+    if (!valid || !images.has(piece.id)) continue
+    const [left, top] = where
+    const [tile, source] = await Promise.all([
+      sharp(input).extract({ left, top, width: w, height: h }).ensureAlpha().raw().toBuffer(),
+      sharp(images.get(piece.id)).ensureAlpha().raw().toBuffer(),
+    ])
+    const same = source.every((channel, i) => channel === tile[i] || (i % 4 !== 3 && source[i - (i % 4) + 3] === 0))
+    check(same, `图集贴纸像素与源文件不一致 ${piece.id}`)
+  }
+}
 
 const [base, reference] = await Promise.all([readImage(scene.base), readImage(scene.reference), readImage(scene.cover)])
 for (const input of [base, reference].filter(Boolean)) {

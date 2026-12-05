@@ -1,18 +1,17 @@
 import './style.css'
-import { Desk } from './desk'
+import type { BoardNotice, Desk } from './desk'
 import { icon } from './icons'
 import { paintScene } from './painter'
-import { loadArt, type Art } from './pixels'
+import { loadArt, loadStickerPage, type Art } from './pixels'
 import { asset, commit, fresh, scene, undo, type Progress } from './scene'
 import { SaveQueue } from './storage'
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 const mark = `<img width="38" height="38" src="${import.meta.env.BASE_URL}sticker-mark.svg" alt="">`
-const cover = `<img src="${asset(scene.cover)}" width="${scene.width}" height="${scene.height}" alt="成品图：开着绿窗、摆好面包的街角面包店">`
+const cover = `<img src="${asset(scene.cover)}" width="${scene.width}" height="${scene.height}" decoding="async" alt="成品图：开着绿窗、摆好面包的街角面包店">`
 let state: Progress = fresh()
 let desk: Desk | undefined
-let cachedArt: Art | undefined
-let artRequest: Promise<Art> | undefined
+let opening = false
 let view = 'home'
 const saves = new SaveQueue(updateSave)
 
@@ -24,7 +23,7 @@ function updateSave() {
   const status = document.getElementById('save-status')
   const retry = document.getElementById('retry-save') as HTMLButtonElement | null
   const start = document.getElementById('start') as HTMLButtonElement | null
-  if (start && !artRequest) start.disabled = saves.status === 'loading'
+  if (start) start.disabled = opening || saves.status === 'loading'
   if (!status || !retry) return
   const messages = {
     idle: view === 'desk' ? '进度保存在此浏览器' : '',
@@ -38,8 +37,10 @@ function updateSave() {
     const before = state
     const loaded = await saves.retry()
     if (loaded && state === before) {
+      const ready = !desk || await loadArt(loaded).catch(() => undefined)
+      if (state !== before) return
       state = loaded
-      if (view === 'home') home()
+      if (view === 'home' || !ready) home()
       else desk?.sync()
     }
   }
@@ -51,11 +52,8 @@ function setState(progress: Progress) {
   saves.enqueue(state)
 }
 
-function artwork() {
-  return artRequest ??= loadArt().then(art => (cachedArt = art)).catch(error => {
-    artRequest = undefined
-    throw error
-  })
+function savingData() {
+  return (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
 }
 
 function navigate(next: string, html: string) {
@@ -103,24 +101,30 @@ function home(focus = false) {
 }
 
 async function enter(edit = false) {
-  const source = view
-  const start = document.getElementById('start') as HTMLButtonElement | null
-  if (start) start.disabled = true
+  if (opening) return
+  opening = true
+  const source = app.firstElementChild
+  updateSave()
   if (document.getElementById('load-message')) el('load-message').textContent = '正在展开贴纸页…'
   try {
-    const art = await artwork()
-    if (view !== source) return
-    if (state.completedAt && !edit) finished(art)
-    else workshop(art)
+    const [art, module] = await Promise.all([
+      loadArt(state), state.completedAt && !edit ? undefined : import('./desk'),
+    ])
+    if (app.firstElementChild !== source) return
+    if (module) workshop(art, module.Desk)
+    else finished(art)
   } catch {
     const message = document.getElementById('load-message')
     if (message) message.textContent = '贴纸素材加载失败，请再试一次。'
-    if (start) start.disabled = false
+  } finally {
+    opening = false
+    updateSave()
   }
 }
 
-function workshop(art: Art) {
+function workshop(art: Art, DeskClass: typeof Desk) {
   const total = scene.pieces.length
+  let changingPage = false
   navigate('desk', `
     <main class="workbench">
       <header class="work-head">
@@ -135,7 +139,11 @@ function workshop(art: Art) {
             <button class="zoom-reset" id="zoom-reset" aria-label="重置底卡缩放">100%</button>
             <button class="icon-btn" id="zoom-in" aria-label="放大底卡">${icon('plus')}</button>
           </div></div>
-          <div class="board-mat"><div class="board-window" id="board-window"></div></div>
+          <div class="board-mat"><div class="board-window" id="board-window"></div>
+            <div class="board-feedback" id="board-feedback" aria-hidden="true" hidden>
+              ${icon('notice')}<div><strong id="board-feedback-title"></strong><span id="board-feedback-detail"></span></div>
+            </div>
+          </div>
         </section>
         <section class="sheet-panel" aria-label="贴纸页">
           <div class="panel-head"><h2>贴纸页 <span id="sheet-name"></span></h2>
@@ -178,8 +186,8 @@ function workshop(art: Art) {
     el('count').textContent = `${count} / ${total}`
     el('sheet-name').textContent = scene.pages[state.page].label
     el('page-number').textContent = `${state.page + 1} / ${scene.pages.length}`
-    button('previous').disabled = state.page === 0
-    button('next').disabled = state.page === scene.pages.length - 1
+    button('previous').disabled = changingPage || state.page === 0
+    button('next').disabled = changingPage || state.page === scene.pages.length - 1
     button('undo').disabled = !state.history.length
     button('return').hidden = !desk?.loose
     button('finish-edit').hidden = !state.completedAt
@@ -187,8 +195,17 @@ function workshop(art: Art) {
     button('zoom-in').disabled = zoom >= 3.5
     el('zoom-reset').textContent = `${Math.round(zoom * 100)}%`
   }
-  const tell = (message?: string) => { if (view === 'desk' && message) el('work-note').textContent = message }
-  desk = new Desk(el('desk'), el('board-window'), el('sheet-window'), el<HTMLDivElement>('stage'), art, {
+  const tell = (message: string, notice?: BoardNotice) => {
+    if (view !== 'desk') return
+    el('work-note').textContent = message
+    el('board-feedback').hidden = !notice
+    if (notice) {
+      el('board-feedback').dataset.edge = notice.edge ?? 'bottom'
+      el('board-feedback-title').textContent = notice.title
+      el('board-feedback-detail').textContent = notice.detail
+    }
+  }
+  const currentDesk = new DeskClass(el('desk'), el('board-window'), el('sheet-window'), el<HTMLDivElement>('stage'), art, {
     progress: () => state,
     act: action => {
       const wasDone = state.completedAt
@@ -200,6 +217,7 @@ function workshop(art: Art) {
     },
     tell, change,
   })
+  desk = currentDesk
   change()
   button('back').onclick = () => home(true)
   button('hint').onclick = () => desk?.hint()
@@ -211,19 +229,45 @@ function workshop(art: Art) {
     desk?.sync()
     tell('已撤销上一次落贴或揭回。')
   }
-  const page = (delta: number) => {
-    desk?.interrupt()
-    setState({ ...state, page: state.page + delta, updatedAt: Date.now() })
-    desk?.sync()
-    const loose = desk?.loose
-    tell(loose ? `${loose.name}已暂放，拖向虚线轮廓即可调整。` : `已翻到第 ${state.page + 1} 页。`)
+  const page = async (delta: number) => {
+    const next = state.page + delta
+    if (changingPage || next < 0 || next >= scene.pages.length) return
+    changingPage = true
+    currentDesk.interrupt()
+    change()
+    el('page-number').setAttribute('aria-busy', 'true')
+    try {
+      await loadStickerPage(next, 'high')
+      if (desk !== currentDesk) return
+      currentDesk.interrupt()
+      setState({ ...state, page: next, updatedAt: Date.now() })
+      currentDesk.sync()
+      const loose = currentDesk.loose
+      if (loose) el('work-note').textContent = `${loose.name}已暂放，拖向虚线轮廓即可调整。`
+      else tell(`已翻到第 ${next + 1} 页。`)
+    } catch {
+      if (desk === currentDesk) tell('贴纸页加载失败，请再翻一次。', {
+        title: '贴纸页暂时打不开', detail: '请再试一次翻页。',
+      })
+    } finally {
+      changingPage = false
+      if (desk === currentDesk) {
+        el('page-number').removeAttribute('aria-busy')
+        change()
+      }
+    }
   }
-  button('previous').onclick = () => page(-1)
-  button('next').onclick = () => page(1)
+  button('previous').onclick = () => void page(-1)
+  button('next').onclick = () => void page(1)
   button('zoom-in').onclick = () => desk?.changeZoom(1)
   button('zoom-out').onclick = () => desk?.changeZoom(-1)
   button('zoom-reset').onclick = () => desk?.changeZoom(0)
   referenceDialog()
+  if (!savingData()) window.setTimeout(() => {
+    if (desk !== currentDesk) return
+    const next = state.page + 1 < scene.pages.length ? state.page + 1 : state.page - 1
+    if (next >= 0) void loadStickerPage(next, 'low').catch(() => {})
+  }, 550)
 }
 
 function referenceDialog() {
@@ -231,10 +275,17 @@ function referenceDialog() {
   const scroll = el('reference-scroll')
   const img = scroll.querySelector('img')!
   let zoom = 1
+  let sharper = false
   const change = (next: number) => {
     const x = (scroll.scrollLeft + scroll.clientWidth / 2) / zoom
     const y = (scroll.scrollTop + scroll.clientHeight / 2) / zoom
     zoom = Math.max(1, Math.min(next, 3))
+    if (zoom > 1 && !sharper) {
+      sharper = true
+      const full = new Image()
+      full.src = asset(scene.reference)
+      void full.decode().then(() => { if (img.isConnected) img.src = full.src }).catch(() => { sharper = false })
+    }
     img.style.width = `${zoom * 100}%`
     scroll.scrollLeft = x * zoom - scroll.clientWidth / 2
     scroll.scrollTop = y * zoom - scroll.clientHeight / 2
@@ -286,7 +337,7 @@ function finished(art: Art) {
   drawWork(art)
   button('back').onclick = () => home(true)
   button('album').onclick = () => void album()
-  button('edit').onclick = () => workshop(art)
+  button('edit').onclick = () => void enter(true)
   button('collect').onclick = () => {
     if (!state.collectedAt) setState({ ...state, collectedAt: Date.now(), updatedAt: Date.now() })
     void album()
@@ -304,7 +355,7 @@ async function album() {
     </main>`)
   button('back').onclick = () => home(true)
   if (hasWork) {
-    const art = cachedArt ?? await artwork().catch(() => undefined)
+    const art = await loadArt(state).catch(() => undefined)
     if (art && view === 'album') drawWork(art)
   } else button('start').onclick = () => void enter()
 }
@@ -313,6 +364,15 @@ const restoration = saves.read()
 home()
 void restoration.then(loaded => {
   if (loaded) state = loaded
-  if (view === 'home') home()
+  if (view === 'home') {
+    home()
+    const preview = app.querySelector<HTMLImageElement>('.print-aperture img')
+    if (preview && !savingData()) void preview.decode().then(() => {
+      if (preview.isConnected && !opening && !state.completedAt) {
+        void loadArt(state).catch(() => {})
+        void import('./desk').catch(() => {})
+      }
+    }).catch(() => {})
+  }
   else if (view === 'album') void album()
 })

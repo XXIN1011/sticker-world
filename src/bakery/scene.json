@@ -4,7 +4,7 @@
   "name": "街角面包店",
   "width": 720,
   "height": 600,
-  "cover": "reference.webp",
+  "cover": "cover.webp",
   "reference": "reference.webp",
   "base": "base.webp",
   "pages": [
