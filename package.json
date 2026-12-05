@@ -1,0 +1,30 @@
+{
+  "name": "sticker-atelier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "assets:build": "node scripts/art.mjs",
+    "assets:check": "node scripts/check-assets.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:production": "npm run build && playwright test --config playwright.production.config.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "konva": "^10.13.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T10:02:50Z",
+  "title": "Design System: 造景贴纸",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "米白纸底",
+        "tonalRamp": [
+          "oklch(15% 0.016 82.8)",
+          "oklch(26% 0.016 82.8)",
+          "oklch(38% 0.016 82.8)",
+          "oklch(49% 0.016 82.8)",
+          "oklch(61% 0.016 82.8)",
+          "oklch(72% 0.016 82.8)",
+          "oklch(84% 0.016 82.8)",
+          "oklch(95% 0.016 82.8)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "参考图纸面",
+        "tonalRamp": [
+          "oklch(15% 0.015 86.4)",
+          "oklch(26% 0.015 86.4)",
+          "oklch(38% 0.015 86.4)",
+          "oklch(49% 0.015 86.4)",
+          "oklch(61% 0.015 86.4)",
+          "oklch(72% 0.015 86.4)",
+          "oklch(84% 0.015 86.4)",
+          "oklch(95% 0.015 86.4)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "深绿墨色",
+        "tonalRamp": [
+          "oklch(15% 0.028 162.7)",
+          "oklch(26% 0.028 162.7)",
+          "oklch(38% 0.028 162.7)",
+          "oklch(49% 0.028 162.7)",
+          "oklch(61% 0.028 162.7)",
+          "oklch(72% 0.028 162.7)",
+          "oklch(84% 0.028 162.7)",
+          "oklch(95% 0.028 162.7)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "暖棕次要文字",
+        "tonalRamp": [
+          "oklch(15% 0.033 79.1)",
+          "oklch(26% 0.033 79.1)",
+          "oklch(38% 0.033 79.1)",
+          "oklch(49% 0.033 79.1)",
+          "oklch(61% 0.033 79.1)",
+          "oklch(72% 0.033 79.1)",
+          "oklch(84% 0.033 79.1)",
+          "oklch(95% 0.033 79.1)"
+        ]
+      },
+      "pine": {
+        "role": "primary",
+        "displayName": "深森林绿",
+        "tonalRamp": [
+          "oklch(15% 0.051 163.5)",
+          "oklch(26% 0.051 163.5)",
+          "oklch(38% 0.051 163.5)",
+          "oklch(49% 0.051 163.5)",
+          "oklch(61% 0.051 163.5)",
+          "oklch(72% 0.051 163.5)",
+          "oklch(84% 0.051 163.5)",
+          "oklch(95% 0.051 163.5)"
+        ]
+      },
+      "pine-hover": {
+        "role": "primary",
+        "displayName": "森林绿悬停",
+        "tonalRamp": [
+          "oklch(15% 0.067 157.5)",
+          "oklch(26% 0.067 157.5)",
+          "oklch(38% 0.067 157.5)",
+          "oklch(49% 0.067 157.5)",
+          "oklch(61% 0.067 157.5)",
+          "oklch(72% 0.067 157.5)",
+          "oklch(84% 0.067 157.5)",
+          "oklch(95% 0.067 157.5)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "纸面细线",
+        "tonalRamp": [
+          "oklch(15% 0.033 81.0)",
+          "oklch(26% 0.033 81.0)",
+          "oklch(38% 0.033 81.0)",
+          "oklch(49% 0.033 81.0)",
+          "oklch(61% 0.033 81.0)",
+          "oklch(72% 0.033 81.0)",
+          "oklch(84% 0.033 81.0)",
+          "oklch(95% 0.033 81.0)"
+        ]
+      },
+      "ochre": {
+        "role": "secondary",
+        "displayName": "陶土红",
+        "tonalRamp": [
+          "oklch(15% 0.109 37.2)",
+          "oklch(26% 0.109 37.2)",
+          "oklch(38% 0.109 37.2)",
+          "oklch(49% 0.109 37.2)",
+          "oklch(61% 0.109 37.2)",
+          "oklch(72% 0.109 37.2)",
+          "oklch(84% 0.109 37.2)",
+          "oklch(95% 0.109 37.2)"
+        ]
+      },
+      "primary-text": {
+        "role": "neutral",
+        "displayName": "按钮暖白",
+        "tonalRamp": [
+          "oklch(15% 0.030 83.6)",
+          "oklch(26% 0.030 83.6)",
+          "oklch(38% 0.030 83.6)",
+          "oklch(49% 0.030 83.6)",
+          "oklch(61% 0.030 83.6)",
+          "oklch(72% 0.030 83.6)",
+          "oklch(84% 0.030 83.6)",
+          "oklch(95% 0.030 83.6)"
+        ]
+      },
+      "progress-fill": {
+        "role": "secondary",
+        "displayName": "进度灰绿",
+        "tonalRamp": [
+          "oklch(15% 0.058 147.1)",
+          "oklch(26% 0.058 147.1)",
+          "oklch(38% 0.058 147.1)",
+          "oklch(49% 0.058 147.1)",
+          "oklch(61% 0.058 147.1)",
+          "oklch(72% 0.058 147.1)",
+          "oklch(84% 0.058 147.1)",
+          "oklch(95% 0.058 147.1)"
+        ]
+      },
+      "progress-track": {
+        "role": "neutral",
+        "displayName": "进度轨道",
+        "tonalRamp": [
+          "oklch(15% 0.040 80.9)",
+          "oklch(26% 0.040 80.9)",
+          "oklch(38% 0.040 80.9)",
+          "oklch(49% 0.040 80.9)",
+          "oklch(61% 0.040 80.9)",
+          "oklch(72% 0.040 80.9)",
+          "oklch(84% 0.040 80.9)",
+          "oklch(95% 0.040 80.9)"
+        ]
+      },
+      "board-panel": {
+        "role": "neutral",
+        "displayName": "底卡面板",
+        "tonalRamp": [
+          "oklch(15% 0.018 81.3)",
+          "oklch(26% 0.018 81.3)",
+          "oklch(38% 0.018 81.3)",
+          "oklch(49% 0.018 81.3)",
+          "oklch(61% 0.018 81.3)",
+          "oklch(72% 0.018 81.3)",
+          "oklch(84% 0.018 81.3)",
+          "oklch(95% 0.018 81.3)"
+        ]
+      },
+      "board-mat": {
+        "role": "neutral",
+        "displayName": "底卡衬垫",
+        "tonalRamp": [
+          "oklch(15% 0.050 75.1)",
+          "oklch(26% 0.050 75.1)",
+          "oklch(38% 0.050 75.1)",
+          "oklch(49% 0.050 75.1)",
+          "oklch(61% 0.050 75.1)",
+          "oklch(72% 0.050 75.1)",
+          "oklch(84% 0.050 75.1)",
+          "oklch(95% 0.050 75.1)"
+        ]
+      },
+      "tray": {
+        "role": "neutral",
+        "displayName": "米棕贴纸托盘",
+        "tonalRamp": [
+          "oklch(15% 0.032 84.6)",
+          "oklch(26% 0.032 84.6)",
+          "oklch(38% 0.032 84.6)",
+          "oklch(49% 0.032 84.6)",
+          "oklch(61% 0.032 84.6)",
+          "oklch(72% 0.032 84.6)",
+          "oklch(84% 0.032 84.6)",
+          "oklch(95% 0.032 84.6)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "暖白贴纸页",
+        "tonalRamp": [
+          "oklch(15% 0.026 84.6)",
+          "oklch(26% 0.026 84.6)",
+          "oklch(38% 0.026 84.6)",
+          "oklch(49% 0.026 84.6)",
+          "oklch(61% 0.026 84.6)",
+          "oklch(72% 0.026 84.6)",
+          "oklch(84% 0.026 84.6)",
+          "oklch(95% 0.026 84.6)"
+        ]
+      },
+      "print": {
+        "role": "neutral",
+        "displayName": "象牙白相纸",
+        "tonalRamp": [
+          "oklch(15% 0.017 84.6)",
+          "oklch(26% 0.017 84.6)",
+          "oklch(38% 0.017 84.6)",
+          "oklch(49% 0.017 84.6)",
+          "oklch(61% 0.017 84.6)",
+          "oklch(72% 0.017 84.6)",
+          "oklch(84% 0.017 84.6)",
+          "oklch(95% 0.017 84.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "套装标题",
+        "purpose": "宽屏套装大标题。"
+      },
+      "display-mobile": {
+        "displayName": "窄屏套装标题",
+        "purpose": "640 px 及以下缩小标题并省去手动换行。"
+      },
+      "heading": {
+        "displayName": "作品标题",
+        "purpose": "完成页与贴纸册标题。"
+      },
+      "body": {
+        "displayName": "套装正文",
+        "purpose": "套装的介绍段落。"
+      },
+      "control": {
+        "displayName": "按钮文字",
+        "purpose": "主要和次要按钮及文本工具。"
+      },
+      "panel-title": {
+        "displayName": "工作台面板标题",
+        "purpose": "底卡和贴纸页标题。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "print-shadow",
+        "value": "0 16px 27px -17px #57412991, 0 2px 4px #5841281e",
+        "purpose": "让相纸与背景分层。"
+      },
+      {
+        "name": "board-inset",
+        "value": "inset 0 2px 9px #604b3441",
+        "purpose": "在衬垫上表现底卡凹位。"
+      },
+      {
+        "name": "sheet-edge",
+        "value": "0 3px 0 #e2cfaf",
+        "purpose": "贴纸页下缘的薄纸层。"
+      },
+      {
+        "name": "primary-shadow",
+        "value": "0 4px 9px #35412e20",
+        "purpose": "主要按钮常态的浅投影。"
+      },
+      {
+        "name": "reference-shadow",
+        "value": "0 17px 46px #282b2570",
+        "purpose": "成品参考弹窗与工作台分层。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-transition",
+        "value": "180ms",
+        "purpose": "按钮背景、文字、边框和投影过渡。"
+      },
+      {
+        "name": "sticker-settlement",
+        "value": "145ms",
+        "purpose": "确认落贴时沿三次缓动贴合到位。"
+      },
+      {
+        "name": "hint-lifetime",
+        "value": "4600ms",
+        "purpose": "玩家主动打开的提示圈显示时间。"
+      },
+      {
+        "name": "reduced-transition",
+        "value": "0.01ms",
+        "purpose": "系统偏好减少动态效果时，压缩 CSS 过渡并略过揭角和贴合动效。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "(max-width: 900px)"
+      },
+      {
+        "name": "narrow",
+        "value": "(max-width: 640px)"
+      },
+      {
+        "name": "low-landscape",
+        "value": "(orientation: landscape) and (max-height: 550px) and (min-width: 580px)"
+      },
+      {
+        "name": "low-portrait",
+        "value": "(max-width: 640px) and (max-height: 680px) and (orientation: portrait)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "主要按钮",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "开始、继续或收藏，用深森林绿衬托暖白文字。",
+      "html": "<button type=\"button\" class=\"ds-primary\"><span>开始贴</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; border-radius: 8px; color: var(--ink, #293b32); font: 14px/1.2 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; cursor: pointer; transition: background .18s, color .18s, border-color .18s, box-shadow .18s; } .ds-primary svg { display: block; width: 19px; height: 19px; flex: none; } .ds-primary:disabled { opacity: .48; cursor: default; } .ds-primary:focus-visible { outline: 2px solid var(--ochre, #a1533c); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-primary { transition-duration: .01ms; } } .ds-primary { min-height: 52px; min-width: 144px; justify-content: space-between; padding: 9px 20px; border: 1px solid #203e31; background: var(--pine, #254939); color: #fff4df; box-shadow: 0 4px 9px #35412e20; } .ds-primary:hover:not(:disabled) { background: var(--pine-hover, #326046); box-shadow: 0 6px 14px #35412e2d; } @media (max-width: 640px) { .ds-primary { min-height: 46px; } }"
+    },
+    {
+      "name": "纸面描边按钮",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "用于贴纸册和成品参考，纸面上用细边框标出入口。",
+      "html": "<button type=\"button\" class=\"ds-secondary\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 3h14a2 2 0 0 1 2 2v15H6a3 3 0 0 1 0-6h15M5 3a2 2 0 0 0-2 2v12m6-9h7\"/></svg><span>贴纸册</span></button>",
+      "css": ".ds-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; border-radius: 8px; color: var(--ink, #293b32); font: 14px/1.2 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; cursor: pointer; transition: background .18s, color .18s, border-color .18s, box-shadow .18s; } .ds-secondary svg { display: block; width: 21px; height: 21px; flex: none; } .ds-secondary:disabled { opacity: .48; cursor: default; } .ds-secondary:focus-visible { outline: 2px solid var(--ochre, #a1533c); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-secondary { transition-duration: .01ms; } } .ds-secondary { padding: 9px 15px; border: 1px solid #c9b99b; background: #fffaf02b; } .ds-secondary:hover { background: #eaddc7; }"
+    },
+    {
+      "name": "工作台操作按钮",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "工作台的提示与撤销以图标加短文字显示。",
+      "html": "<button type=\"button\" class=\"ds-quiet\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 19h6m-5 3h4m-5-6v-2.2A6 6 0 1 1 15 14v2z\"/></svg><span>提示</span></button>",
+      "css": ".ds-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; border-radius: 8px; color: var(--ink, #293b32); font: 14px/1.2 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; cursor: pointer; transition: background .18s, color .18s, border-color .18s, box-shadow .18s; } .ds-quiet svg { display: block; width: 17px; height: 17px; flex: none; } .ds-quiet:disabled { opacity: .48; cursor: default; } .ds-quiet:focus-visible { outline: 2px solid var(--ochre, #a1533c); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-quiet { transition-duration: .01ms; } } .ds-quiet { padding: 9px 10px; border: 1px solid transparent; background: transparent; } .ds-quiet:hover:not(:disabled) { background: #eaddc7; } @media (max-width: 640px) { .ds-quiet { padding-inline: 8px; } }"
+    },
+    {
+      "name": "图标工具",
+      "kind": "button",
+      "refersTo": "button-tool",
+      "description": "图标为 16 px，缩放和翻页保留 44 px 点击区。",
+      "html": "<button type=\"button\" class=\"ds-tool\" aria-label=\"放大底卡\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16m-8-8v16\"/></svg></button>",
+      "css": ".ds-tool { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #493d2c; font: 12px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; cursor: pointer; } .ds-tool svg { display: block; width: 16px; height: 16px; } .ds-tool:hover:not(:disabled) { background: #e7d7bc; } .ds-tool:disabled { opacity: .35; cursor: default; } .ds-tool:focus-visible { outline: 2px solid var(--ochre, #a1533c); outline-offset: 3px; }"
+    },
+    {
+      "name": "贴纸进度",
+      "kind": "custom",
+      "refersTo": "progress-track",
+      "description": "用细灰绿进度条与贴纸数量共同表示确认落贴数。",
+      "html": "<div class=\"ds-progress\"><div class=\"ds-progress-data\"><span>贴纸进度</span><b>1 / 28</b></div><progress value=\"1\" max=\"28\" aria-label=\"贴纸进度\"></progress></div>",
+      "css": ".ds-progress { min-width: 130px; } .ds-progress-data { display: flex; gap: 7px; align-items: baseline; justify-content: space-between; color: #675641; font: 12px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; } .ds-progress-data b { font-variant-numeric: tabular-nums; } .ds-progress progress { display: block; appearance: none; width: 100%; height: 6px; margin-top: 7px; border: 0; border-radius: 6px; background: #deceb3; } .ds-progress progress::-webkit-progress-bar { background: #deceb3; border-radius: 6px; } .ds-progress progress::-webkit-progress-value { background: #58785b; border-radius: 6px; } .ds-progress progress::-moz-progress-bar { background: #58785b; border-radius: 6px; }"
+    },
+    {
+      "name": "底卡面板",
+      "kind": "card",
+      "refersTo": "board-panel",
+      "description": "底卡安放在有内阴影的纸衬里，缩放工具紧贴标题。",
+      "html": "<section class=\"ds-board\" aria-label=\"底卡\"><header class=\"ds-panel-head\"><h2>造景底卡</h2><div class=\"ds-panel-tools\" aria-label=\"底卡缩放\"><button type=\"button\" class=\"ds-tool\" aria-label=\"缩小底卡\" disabled><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16\"/></svg></button><button type=\"button\" class=\"ds-tool\" aria-label=\"重置底卡缩放\">100%</button><button type=\"button\" class=\"ds-tool\" aria-label=\"放大底卡\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16m-8-8v16\"/></svg></button></div></header><div class=\"ds-board-mat\" aria-hidden=\"true\"><div class=\"ds-board-window\"></div></div></section>",
+      "css": ".ds-board { min-width: 0; padding: 0 13px 13px; border: 1px solid #d2bea0; border-radius: 12px; background: #fbf4e8; color: var(--ink, #293b32); } .ds-board .ds-panel-head { display: flex; justify-content: space-between; align-items: center; min-height: 52px; gap: 6px; } .ds-board h2 { margin: 0; padding-left: 3px; white-space: nowrap; font: 600 14px/1.3 'PingFang SC', 'Microsoft YaHei', sans-serif; } .ds-board .ds-panel-tools { display: flex; align-items: center; gap: 3px; color: #6b5740; font: 12px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; } @media (max-width: 640px) { .ds-board { padding: 0 6px 6px; border-radius: 8px; } .ds-board .ds-panel-head { min-height: 44px; } .ds-board h2 { font-size: 13px; } } .ds-tool { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #493d2c; font: 12px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; cursor: pointer; } .ds-tool svg { display: block; width: 16px; height: 16px; } .ds-tool:hover:not(:disabled) { background: #e7d7bc; } .ds-tool:disabled { opacity: .35; cursor: default; } .ds-tool:focus-visible { outline: 2px solid var(--ochre, #a1533c); outline-offset: 3px; } .ds-board-mat { padding: 8px; border-radius: 6px; background: #bca586; box-shadow: inset 0 2px 9px #604b3441; } .ds-board-window { width: 100%; aspect-ratio: 6 / 5; border-radius: 2px; background: #9d876c; } @media (max-width: 640px) { .ds-board-mat { padding: 4px; } }"
+    },
+    {
+      "name": "贴纸页托盘",
+      "kind": "card",
+      "refersTo": "sheet-panel",
+      "description": "印刷纸页用薄硬边影和托盘分层，由上方翻页按钮切换。",
+      "html": "<section class=\"ds-tray\" aria-label=\"贴纸页\"><header class=\"ds-panel-head\"><h2>贴纸页 <span>店面与家具</span></h2><div class=\"ds-panel-tools\"><button type=\"button\" class=\"ds-tool\" aria-label=\"上一页\" disabled><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m14 5-7 7 7 7\"/></svg></button><span>1 / 2</span><button type=\"button\" class=\"ds-tool\" aria-label=\"下一页\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m10 5 7 7-7 7\"/></svg></button></div></header><div class=\"ds-sheet\" aria-hidden=\"true\"><div class=\"ds-sheet-window\"></div></div></section>",
+      "css": ".ds-tray { min-width: 0; padding: 0 13px 13px; border: 1px solid #d2bea0; border-radius: 12px; background: #eee3cd; color: var(--ink, #293b32); } .ds-tray .ds-panel-head { display: flex; justify-content: space-between; align-items: center; min-height: 52px; gap: 6px; } .ds-tray h2 { margin: 0; padding-left: 3px; white-space: nowrap; font: 600 14px/1.3 'PingFang SC', 'Microsoft YaHei', sans-serif; } .ds-tray .ds-panel-tools { display: flex; align-items: center; gap: 3px; color: #6b5740; font: 12px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; } @media (max-width: 640px) { .ds-tray { padding: 0 6px 6px; border-radius: 8px; } .ds-tray .ds-panel-head { min-height: 44px; } .ds-tray h2 { font-size: 13px; } } .ds-tool { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #493d2c; font: 12px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; cursor: pointer; } .ds-tool svg { display: block; width: 16px; height: 16px; } .ds-tool:hover:not(:disabled) { background: #e7d7bc; } .ds-tool:disabled { opacity: .35; cursor: default; } .ds-tool:focus-visible { outline: 2px solid var(--ochre, #a1533c); outline-offset: 3px; } .ds-tray h2 span { margin-left: 5px; font-size: 11px; font-weight: 400; color: #665238; } .ds-sheet { min-width: 0; padding: 7px; border: 1px solid #d6c2a0; border-radius: 5px; background: #fcf3e1; box-shadow: 0 3px 0 #e2cfaf; } .ds-sheet-window { width: 100%; aspect-ratio: 10 / 7; } @media (max-width: 640px) { .ds-sheet { padding: 4px; } }"
+    },
+    {
+      "name": "成品参考",
+      "kind": "custom",
+      "refersTo": "reference-dialog",
+      "description": "纸面弹窗让成品图和独立缩放工具集中在同一处。",
+      "html": "<dialog open class=\"ds-reference\" aria-label=\"成品参考\"><header class=\"ds-reference-head\"><h2>成品参考</h2><div class=\"ds-reference-tools\"><button type=\"button\" class=\"ds-tool\" aria-label=\"缩小参考图\" disabled><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16\"/></svg></button><span>100%</span><button type=\"button\" class=\"ds-tool\" aria-label=\"放大参考图\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16m-8-8v16\"/></svg></button><button type=\"button\" class=\"ds-tool\" aria-label=\"关闭成品参考\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 6 12 12m0-12L6 18\"/></svg></button></div></header><div class=\"ds-reference-image\" aria-hidden=\"true\"></div></dialog>",
+      "css": ".ds-reference { position: relative; inset: auto; width: min(720px, calc(100% - 22px)); max-width: none; max-height: 90dvh; border: 1px solid #d6c4a7; padding: 0 10px 10px; color: var(--ink, #293b32); background: var(--paper, #fcf7ec); border-radius: 12px; box-shadow: 0 17px 46px #282b2570; } .ds-reference::backdrop { background: #29291fc2; } .ds-reference-head { display: flex; align-items: center; justify-content: space-between; min-height: 52px; gap: 8px; padding-inline: 5px; } .ds-reference-head h2 { margin: 0; font: 700 17px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; } .ds-reference-tools { display: flex; align-items: center; gap: 3px; color: #6b5740; font: 12px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-variant-numeric: tabular-nums; } .ds-reference-tools button:last-child { margin-left: 5px; } .ds-reference-image { max-height: min(74dvh, 580px); aspect-ratio: 6 / 5; overflow: auto; background: #b8a184; overscroll-behavior: contain; } .ds-tool { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #493d2c; font: 12px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; cursor: pointer; } .ds-tool svg { display: block; width: 16px; height: 16px; } .ds-tool:hover:not(:disabled) { background: #e7d7bc; } .ds-tool:disabled { opacity: .35; cursor: default; } .ds-tool:focus-visible { outline: 2px solid var(--ochre, #a1533c); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "纸本贴纸套装",
+    "overview": "开场像摊开一套街角面包店贴纸。米白纸底托住带琥珀色和灰绿的印刷画，手写场景名和贴着纸胶带的成品图建立套装的识别度。\n\n进入工作台后，底卡与贴纸页各有边界。较安静的工具栏把找件、对位和落贴留在画面中央，贴完的作品沿用相纸样式。",
+    "keyCharacteristics": [
+      "米白纸纹、细描边和轻投影构成纸面层次。",
+      "场景名称用手写字体，操作与进度用清晰的无衬线字。",
+      "底卡和贴纸页同屏，竖屏上下排，桌面与横屏左右排。"
+    ],
+    "dos": [
+      "Do 给狭窄屏幕上的缩放、翻页和返回保留 44 px 点击区。",
+      "Do 维持贴纸的纸面坐标，揭起与使用后留出印痕。",
+      "Do 用贴纸的虚线轮廓、实线轮廓和短状态文字区分查找落点、已对准和暂放，松手后才确认落贴。"
+    ]
+  }
+}

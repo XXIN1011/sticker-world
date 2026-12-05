@@ -1,0 +1,127 @@
+import { mkdir } from 'node:fs/promises'
+import { expect, test } from '@playwright/test'
+import { item, Player } from './player'
+
+test('落点虚线跟随贴纸剪影，靠近后给落贴反馈，松手才吸附', async ({ page, isMobile }) => {
+  const game = new Player(page, isMobile)
+  await game.start()
+  const sign = item('sign')
+  const from = await game.sheet(sign)
+  const raisedTop = await game.board(sign, { local: [120, 4], from: true })
+  const cutoutCorner = await game.board(sign, { local: [15, 4], from: true })
+  const move = async (position: typeof from) => {
+    if (isMobile) await game.touchEvent('touchMove', [position])
+    else await page.mouse.move(position.x, position.y)
+  }
+  const pickUp = async (position: typeof from) => {
+    if (isMobile) await game.touchEvent('touchStart', [position])
+    else {
+      await move(position)
+      await page.mouse.down()
+    }
+  }
+  const release = async () => {
+    if (isMobile) await game.touchEvent('touchEnd', [])
+    else await page.mouse.up()
+  }
+  const outlineAt = (point: typeof from) => page.locator('#stage canvas').last().evaluate((canvas: HTMLCanvasElement, point) => {
+    const box = canvas.getBoundingClientRect()
+    const ratio = canvas.width / box.width
+    const ctx = canvas.getContext('2d')!
+    const stripe = ctx.getImageData((point.x - box.left - 6) * ratio, (point.y - box.top - 2) * ratio, 12 * ratio, 4 * ratio).data
+    return stripe.some((channel, i) => i % 4 === 3 && channel > 220)
+  }, point)
+  const far = { x: 0, y: 65 }
+  await pickUp(from)
+  await move({ x: from.x - 8, y: from.y - 10 })
+  await expect(page.locator('#work-note')).toContainText('拿起了面包店招牌')
+  expect(await outlineAt(raisedTop)).toBe(false)
+  await move(await game.board(sign, { nudge: far }))
+  await expect(page.locator('#work-note')).toHaveText('沿着虚线轮廓对准贴纸。')
+  await expect.poll(() => outlineAt(raisedTop)).toBe(true)
+  expect(await outlineAt(cutoutCorner)).toBe(false)
+  if (process.env.VISUAL_CAPTURE) {
+    await mkdir('art-check/review', { recursive: true })
+    await page.screenshot({ path: `art-check/review/${isMobile ? 'mobile' : 'desktop'}-placement-outline.png`, scale: 'css' })
+  }
+  await release()
+  await game.count(0)
+  await expect(page.locator('#work-note')).toContainText('已暂放')
+  await expect.poll(() => outlineAt(raisedTop)).toBe(true)
+
+  await pickUp(await game.board(sign, { from: true, nudge: far }))
+  await move(await game.board(sign, { nudge: { x: isMobile ? 18 : 12, y: 0 } }))
+  await expect(page.locator('#work-note')).toHaveText('已对准，松手确认。')
+  await game.count(0)
+  await release()
+  await game.count(1)
+})
+
+test('前置反馈只在近处落贴时出现，参考图保留缩放与暂放', async ({ page, isMobile }) => {
+  const game = new Player(page, isMobile)
+  await game.start()
+  await page.getByRole('button', { name: '放大底卡' }).click()
+  await expect(page.locator('#zoom-reset')).toHaveText('132%')
+  await game.place('curtain', { zoom: 1.32, nudge: { x: 31, y: 21 } })
+  await expect(page.locator('#work-note')).toContainText('已暂放')
+  await page.getByRole('button', { name: '放回贴纸页' }).click()
+  await game.place('curtain', { zoom: 1.32 })
+  await expect(page.locator('#work-note')).toContainText('先贴橱窗框')
+  await game.count(0)
+  await page.getByRole('button', { name: '查看成品' }).click()
+  await page.getByRole('button', { name: '放大参考图' }).click()
+  await expect(page.locator('#reference-zoom')).toHaveText('150%')
+  await page.getByRole('button', { name: '关闭成品参考' }).click()
+  await expect(page.locator('#zoom-reset')).toHaveText('132%')
+  await expect(page.getByRole('button', { name: '放回贴纸页' })).toBeVisible()
+  await page.getByRole('button', { name: '放回贴纸页' }).click()
+  await game.place('counter', { zoom: 1.32 })
+  await game.count(1)
+  await game.place('tray', { zoom: 1.32 })
+  await game.count(2)
+  await page.getByRole('button', { name: '撤销' }).click()
+  await game.count(1)
+})
+
+test('杯把空洞可以点穿，边缘能夹住，松手到区外保持稳定', async ({ page, isMobile }) => {
+  const game = new Player(page, isMobile)
+  await game.start()
+  const cup = item('cup')
+  await game.drag(await game.sheet(cup, [40, 22]), await game.board(cup))
+  await expect(page.getByRole('button', { name: '放回贴纸页' })).toBeHidden()
+  await expect(page.locator('#work-note')).toContainText('从贴纸页拖起')
+  await game.drag(await game.sheet(cup), { x: 12, y: 17 })
+  await game.count(0)
+  await expect(page.locator('#work-note')).toContainText('回到刚才')
+  await game.place('counter')
+  await game.place('cup')
+  await game.count(2)
+  await game.drag(await game.board(cup, { from: true }), await game.sheet(cup))
+  await game.count(1)
+  await page.getByRole('button', { name: '撤销' }).click()
+  await game.count(2)
+})
+
+test('触摸中途加入第二指或取消后，可以重新拿起同一片', async ({ page, isMobile }) => {
+  test.skip(!isMobile, '使用 Chromium 触摸输入')
+  const game = new Player(page, true)
+  await game.start()
+  const cup = item('cup')
+  const place = await game.sheet(cup)
+  const move = { x: place.x - 12, y: place.y - 12 }
+  await game.touchEvent('touchStart', [place])
+  await game.touchEvent('touchMove', [move])
+  await expect(page.locator('#work-note')).toContainText('拿起了细柄杯')
+  await game.touchEvent('touchStart', [move, { x: move.x - 55, y: move.y + 14 }])
+  await game.touchEvent('touchMove', [await game.board(cup), { x: move.x - 59, y: move.y + 14 }])
+  await game.touchEvent('touchEnd', [])
+  await game.count(0)
+  await expect(page.getByRole('button', { name: '放回贴纸页' })).toBeHidden()
+  await game.touchEvent('touchStart', [place])
+  await game.touchEvent('touchMove', [move])
+  await game.touchEvent('touchCancel', [])
+  await expect(page.locator('#work-note')).toContainText('回到刚才')
+  await game.place('counter')
+  await game.place('cup')
+  await game.count(2)
+})
