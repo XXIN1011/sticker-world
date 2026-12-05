@@ -221,7 +221,19 @@ function workshop(art: Art, DeskClass: typeof Desk) {
   change()
   button('back').onclick = () => home(true)
   button('hint').onclick = () => desk?.hint()
-  button('return').onclick = () => desk?.returnPiece()
+  const putBack = button('return')
+  let returnPress: { id: number; x: number; y: number } | undefined
+  putBack.onpointerdown = event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return
+    returnPress = { id: event.pointerId, x: event.clientX, y: event.clientY }
+  }
+  putBack.onpointercancel = () => { returnPress = undefined }
+  putBack.onpointerup = event => {
+    const press = returnPress
+    returnPress = undefined
+    if (press?.id === event.pointerId && Math.hypot(press.x - event.clientX, press.y - event.clientY) < 10) currentDesk.returnPiece()
+  }
+  putBack.onclick = () => { if (currentDesk.loose) currentDesk.returnPiece() }
   button('finish-edit').onclick = () => finished(art)
   button('undo').onclick = () => {
     desk?.returnPiece()

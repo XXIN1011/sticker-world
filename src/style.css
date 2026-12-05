@@ -41,7 +41,7 @@ body::before {
   mix-blend-mode: multiply;
 }
 body:has(dialog[open]) { overflow: hidden; }
-button { font: inherit; }
+button { font: inherit; touch-action: manipulation; }
 button:disabled { cursor: default; }
 button:not(:disabled) { cursor: pointer; }
 a { color: inherit; }
