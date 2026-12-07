@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import flower from '../src/flower-stall/scene.json' with { type: 'json' }
 import { Player } from './player'
 
 test('iPhone 模拟视口的 WebKit 加载画板，支持参考图和续玩', async ({ page }) => {
@@ -18,5 +19,23 @@ test('iPhone 模拟视口的 WebKit 加载画板，支持参考图和续玩', as
   await page.reload()
   await page.getByRole('button', { name: '继续贴' }).tap()
   await game.count(1)
+  expect(errors).toEqual([])
+})
+
+test('花摊在 iPhone 模拟视口的 WebKit 中可以切换、拖贴、翻页和续玩', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('./')
+  await page.getByRole('link', { name: flower.name }).tap()
+  const game = new Player(page, false, flower)
+  await game.start({ navigate: false })
+  await game.place('rack')
+  await game.place('watering')
+  await game.count(2)
+  await expect(page.locator('#save-status')).toHaveText('已保存到此浏览器')
+  await page.reload()
+  await page.getByRole('button', { name: '继续贴' }).tap()
+  await game.count(2)
+  await expect(page.locator('#page-number')).toHaveText('2 / 2')
   expect(errors).toEqual([])
 })

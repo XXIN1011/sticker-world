@@ -1,5 +1,3 @@
-import data from './bakery/scene.json'
-
 export type Point = { x: number; y: number }
 export type Rect = Point & { width: number; height: number }
 export type Transform = Point & { scale: number }
@@ -8,10 +6,24 @@ export type Piece = {
   target: number[]; anchor: number[]; layer: number; requires: string[]
   page: number; sheet: number[]; pick: number[]; tolerance?: number; snapLimit?: number
 }
-export const scene = { ...data, pieces: data.pieces as Piece[] }
-export const byId = new Map(scene.pieces.map(piece => [piece.id, piece]))
-export const layers = [...scene.pieces].sort((a, b) => a.layer - b.layer)
-export const asset = (file: string) => `${import.meta.env.BASE_URL}bakery/${file}`
+type SceneData = {
+  id: string; version: number; name: string; width: number; height: number
+  cover: string; reference: string; base: string
+  pages: { id: string; label: string; width: number; height: number }[]
+  pieces: Piece[]
+}
+type Atlas = { file: string; parts: Record<string, number[] | undefined> }
+type Copy = { title: string[]; subtitle: string; description: string; coverAlt: string; finishTitle: string }
+
+export function defineScene(data: SceneData, directory: string, atlases: Atlas[], copy: Copy) {
+  return {
+    ...data, ...copy, atlases,
+    byId: new Map(data.pieces.map(piece => [piece.id, piece])),
+    layers: [...data.pieces].sort((a, b) => a.layer - b.layer),
+    asset: (file: string) => `${import.meta.env.BASE_URL}${directory}/${file}`,
+  }
+}
+export type Scene = ReturnType<typeof defineScene>
 export const point = ([x, y]: number[]): Point => ({ x, y })
 export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 export const forward = (p: Point, t: Transform): Point => ({ x: t.x + p.x * t.scale, y: t.y + p.y * t.scale })
@@ -44,8 +56,8 @@ export function snap(piece: Piece, at: Point, board: Transform, touch: boolean, 
   return prerequisite ? { kind: 'blocked', prerequisite } as const : { kind: 'place' } as const
 }
 
-export function covering(piece: Piece, placed: ReadonlySet<string>) {
-  return layers.findLast(candidate => placed.has(candidate.id) && candidate.requires.includes(piece.id))
+export function covering(scene: Scene, piece: Piece, placed: ReadonlySet<string>) {
+  return scene.layers.findLast(candidate => placed.has(candidate.id) && candidate.requires.includes(piece.id))
 }
 
 export type Action = { id: string; kind: 'place' | 'remove' }
@@ -55,7 +67,7 @@ export type Progress = {
 }
 export const fresh = (): Progress => ({ placed: [], history: [], page: 0, completedAt: null, collectedAt: null, updatedAt: 0 })
 
-function withPlacement(state: Progress, action: Action, now: number): Progress {
+function withPlacement(scene: Scene, state: Progress, action: Action, now: number): Progress {
   const placed = new Set(state.placed)
   if (action.kind === 'place') placed.add(action.id)
   else placed.delete(action.id)
@@ -64,29 +76,29 @@ function withPlacement(state: Progress, action: Action, now: number): Progress {
     collectedAt: done ? state.collectedAt : null, updatedAt: now }
 }
 
-export function commit(state: Progress, action: Action, now = Date.now()): Progress {
-  const piece = byId.get(action.id)
+export function commit(scene: Scene, state: Progress, action: Action, now = Date.now()): Progress {
+  const piece = scene.byId.get(action.id)
   const placed = new Set(state.placed)
   if (!piece) return state
   if (action.kind === 'place' && (placed.has(action.id) || piece.requires.some(id => !placed.has(id)))) return state
-  if (action.kind === 'remove' && (!placed.has(action.id) || covering(piece, placed))) return state
-  return { ...withPlacement(state, action, now), history: [...state.history, action] }
+  if (action.kind === 'remove' && (!placed.has(action.id) || covering(scene, piece, placed))) return state
+  return { ...withPlacement(scene, state, action, now), history: [...state.history, action] }
 }
 
-export function undo(state: Progress, now = Date.now()): Progress {
+export function undo(scene: Scene, state: Progress, now = Date.now()): Progress {
   const last = state.history.at(-1)
   if (!last) return state
-  return { ...withPlacement(state, { id: last.id, kind: last.kind === 'place' ? 'remove' : 'place' }, now),
+  return { ...withPlacement(scene, state, { id: last.id, kind: last.kind === 'place' ? 'remove' : 'place' }, now),
     history: state.history.slice(0, -1) }
 }
 
-export function restore(raw: Partial<Progress> | undefined): Progress {
+export function restore(scene: Scene, raw: Partial<Progress> | undefined): Progress {
   if (!raw) return fresh()
   let rebuilt = fresh()
-  const valid = new Set((Array.isArray(raw.placed) ? raw.placed : []).filter(id => byId.has(id)))
+  const valid = new Set((Array.isArray(raw.placed) ? raw.placed : []).filter(id => scene.byId.has(id)))
   if (Array.isArray(raw.history)) {
     for (const action of raw.history) {
-      if (action && (action.kind === 'place' || action.kind === 'remove')) rebuilt = commit(rebuilt, action, 1)
+      if (action && (action.kind === 'place' || action.kind === 'remove')) rebuilt = commit(scene, rebuilt, action, 1)
     }
   }
   if (valid.size !== rebuilt.placed.length || rebuilt.placed.some(id => !valid.has(id))) {
@@ -95,7 +107,7 @@ export function restore(raw: Partial<Progress> | undefined): Progress {
     while (changed) {
       const oldSize = rebuilt.placed.length
       for (const piece of scene.pieces) {
-        if (valid.has(piece.id)) rebuilt = commit(rebuilt, { id: piece.id, kind: 'place' }, 1)
+        if (valid.has(piece.id)) rebuilt = commit(scene, rebuilt, { id: piece.id, kind: 'place' }, 1)
       }
       changed = rebuilt.placed.length > oldSize
     }

@@ -96,6 +96,37 @@ test('前置反馈只在近处落贴时出现，参考图保留缩放与暂放',
   await game.count(1)
 })
 
+test('成品参考放大后可以拖动查看，松手结束鼠标拖动', async ({ page, isMobile }) => {
+  const game = new Player(page, isMobile)
+  await game.start()
+  await page.getByRole('button', { name: '查看成品' }).click()
+  const zoomIn = page.getByRole('button', { name: '放大参考图' })
+  await zoomIn.click()
+  await zoomIn.click()
+  await zoomIn.click()
+  await expect(page.locator('#reference-zoom')).toHaveText('250%')
+
+  const scroll = page.locator('#reference-scroll')
+  const position = () => scroll.evaluate(el => ({ x: el.scrollLeft, y: el.scrollTop }))
+  const box = (await scroll.boundingBox())!
+  const start = { x: box.x + box.width * .62, y: box.y + box.height * .62 }
+  const end = { x: start.x - 110, y: start.y - 100 }
+  const before = await position()
+  await game.drag(start, end)
+  await expect.poll(async () => (await position()).x).toBeGreaterThan(before.x + 25)
+  await expect.poll(async () => (await position()).y).toBeGreaterThan(before.y + 25)
+  if (!isMobile) {
+    const after = await position()
+    await page.mouse.move(end.x + 45, end.y + 42)
+    expect(await position()).toEqual(after)
+    await game.drag(end, start)
+    expect(await position()).toEqual(before)
+  }
+  await page.getByRole('button', { name: '关闭成品参考' }).click()
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await game.count(0)
+})
+
 test('杯把空洞可以点穿，边缘能夹住，松手到区外保持稳定', async ({ page, isMobile }) => {
   const game = new Player(page, isMobile)
   await game.start()

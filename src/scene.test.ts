@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { byId, commit, fit, forward, fresh, heldTop, inverse, restore, scene, snap, undo } from './scene'
+import { bakery as scene } from './kits'
+import { commit, fit, forward, fresh, heldTop, inverse, restore, snap, undo } from './scene'
 
+const { byId } = scene
 const cup = byId.get('cup')!
 const tray = byId.get('tray')!
 const counter = byId.get('counter')!
@@ -47,21 +49,21 @@ describe('坐标与放置', () => {
 describe('确认状态', () => {
   it('禁止重复放置或揭回载物，撤销按确认顺序执行', () => {
     const init = fresh()
-    expect(commit(init, { kind: 'place', id: tray.id })).toBe(init)
-    const first = commit(init, { kind: 'place', id: counter.id })
-    expect(commit(first, { kind: 'place', id: counter.id })).toBe(first)
-    const second = commit(first, { kind: 'place', id: tray.id })
-    expect(commit(second, { kind: 'remove', id: counter.id })).toBe(second)
-    const removed = commit(second, { kind: 'remove', id: tray.id })
-    expect(undo(removed).placed).toEqual(second.placed)
-    expect(undo(second).placed).toEqual(first.placed)
+    expect(commit(scene, init, { kind: 'place', id: tray.id })).toBe(init)
+    const first = commit(scene, init, { kind: 'place', id: counter.id })
+    expect(commit(scene, first, { kind: 'place', id: counter.id })).toBe(first)
+    const second = commit(scene, first, { kind: 'place', id: tray.id })
+    expect(commit(scene, second, { kind: 'remove', id: counter.id })).toBe(second)
+    const removed = commit(scene, second, { kind: 'remove', id: tray.id })
+    expect(undo(scene, removed).placed).toEqual(second.placed)
+    expect(undo(scene, second).placed).toEqual(first.placed)
   })
 
   it('恢复已确认快照，剔除未知和缺少支持件的零件', () => {
-    const state = commit(fresh(), { kind: 'place', id: 'counter' }, 99)
-    expect(restore(state)).toEqual(state)
+    const state = commit(scene, fresh(), { kind: 'place', id: 'counter' }, 99)
+    expect(restore(scene, state)).toEqual(state)
     const invalid = { ...state, placed: ['bun', 'garbage', 'window', 'window'], page: 99 }
-    expect(restore(invalid)).toMatchObject({ placed: ['window'], history: [], completedAt: null, page: scene.pages.length - 1 })
+    expect(restore(scene, invalid)).toMatchObject({ placed: ['window'], history: [], completedAt: null, page: scene.pages.length - 1 })
   })
 
   it('最后一次确认在同一个快照内产生完成标记', () => {
@@ -69,10 +71,10 @@ describe('确认状态', () => {
     while (state.placed.length < scene.pieces.length) {
       const next = scene.pieces.find(piece => !state.placed.includes(piece.id) && piece.requires.every(id => state.placed.includes(id)))
       expect(next).toBeDefined()
-      state = commit(state, { kind: 'place', id: next!.id }, 123)
+      state = commit(scene, state, { kind: 'place', id: next!.id }, 123)
     }
-    expect(restore(state)).toEqual(state)
+    expect(restore(scene, state)).toEqual(state)
     expect(state.completedAt).toBe(123)
-    expect(undo(state).completedAt).toBeNull()
+    expect(undo(scene, state).completedAt).toBeNull()
   })
 })

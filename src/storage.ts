@@ -1,7 +1,6 @@
-import { restore, scene, type Progress } from './scene'
+import { restore, type Progress, type Scene } from './scene'
 
 export type SaveStatus = 'idle' | 'loading' | 'saving' | 'saved' | 'error'
-const key = `${scene.id}:${scene.version}`
 const database = 'sticker-atelier'
 const store = 'works'
 type Record = { revision: number; progress: Progress }
@@ -20,6 +19,7 @@ function open(): Promise<IDBDatabase> {
 }
 
 export class SaveQueue {
+  private key: string
   private db?: IDBDatabase
   private revision = 0
   private busy = false
@@ -27,7 +27,9 @@ export class SaveQueue {
   status: SaveStatus = 'idle'
   conflict = false
 
-  constructor(private notify: () => void) {}
+  constructor(private scene: Scene, private notify: () => void) {
+    this.key = `${scene.id}:${scene.version}`
+  }
 
   private flag(status: SaveStatus) {
     this.status = status
@@ -40,13 +42,13 @@ export class SaveQueue {
       this.db = await open()
       const record = await new Promise<Record | undefined>((resolve, reject) => {
         const tx = this.db!.transaction(store, 'readonly')
-        const req = tx.objectStore(store).get(key)
+        const req = tx.objectStore(store).get(this.key)
         req.onsuccess = () => resolve(req.result)
         tx.onabort = () => reject(tx.error)
       })
       this.revision = record?.revision ?? 0
       this.flag(record ? 'saved' : 'idle')
-      return restore(record?.progress)
+      return restore(this.scene, record?.progress)
     } catch {
       this.flag('error')
     }
@@ -85,7 +87,7 @@ export class SaveQueue {
     return new Promise((resolve, reject) => {
       const tx = this.db!.transaction(store, 'readwrite')
       const records = tx.objectStore(store)
-      const read = records.get(key)
+      const read = records.get(this.key)
       read.onsuccess = () => {
         const record = read.result as Record | undefined
         if ((record?.revision ?? 0) !== this.revision) {
@@ -93,7 +95,7 @@ export class SaveQueue {
           tx.abort()
           return
         }
-        records.put({ revision: this.revision + 1, progress }, key)
+        records.put({ revision: this.revision + 1, progress }, this.key)
       }
       tx.oncomplete = () => resolve()
       tx.onabort = () => reject(tx.error ?? new Error('Save aborted'))

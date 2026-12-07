@@ -1,0 +1,116 @@
+[
+  {
+    "file": "sheet-stand.webp",
+    "parts": {
+      "rack": [
+        2,
+        2
+      ],
+      "cart": [
+        2,
+        554
+      ],
+      "cream-flowers": [
+        794,
+        554
+      ],
+      "spill": [
+        2,
+        1008
+      ],
+      "primrose": [
+        280,
+        1008
+      ],
+      "fern": [
+        428,
+        1008
+      ],
+      "sign": [
+        592,
+        1008
+      ],
+      "ground-bucket": [
+        742,
+        1008
+      ],
+      "bucket": [
+        912,
+        1008
+      ],
+      "crate": [
+        1068,
+        1008
+      ],
+      "plum-bunch": [
+        2,
+        1260
+      ],
+      "cloth": [
+        258,
+        1260
+      ],
+      "cart-tag": [
+        364,
+        1260
+      ]
+    }
+  },
+  {
+    "file": "sheet-flowers.webp",
+    "parts": {
+      "vase": [
+        2,
+        2
+      ],
+      "bluebells": [
+        158,
+        2
+      ],
+      "rosemary": [
+        318,
+        2
+      ],
+      "tulips": [
+        468,
+        2
+      ],
+      "dahlia-can": [
+        636,
+        2
+      ],
+      "geranium": [
+        798,
+        2
+      ],
+      "oxalis": [
+        976,
+        2
+      ],
+      "watering": [
+        2,
+        262
+      ],
+      "violas": [
+        214,
+        262
+      ],
+      "seedlings": [
+        382,
+        262
+      ],
+      "kraft-bunch": [
+        566,
+        262
+      ],
+      "secateurs": [
+        800,
+        262
+      ],
+      "fallen-leaves": [
+        938,
+        262
+      ]
+    }
+  }
+]

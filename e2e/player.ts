@@ -9,7 +9,7 @@ export const item = (id: string) => scene.pieces.find(piece => piece.id === id)!
 export class Player {
   private touch?: CDPSession
 
-  constructor(readonly page: Page, readonly mobile: boolean) {}
+  constructor(readonly page: Page, readonly mobile: boolean, private kit = scene) {}
 
   async start({ navigate = true } = {}) {
     if (navigate) await this.page.goto('./')
@@ -26,7 +26,7 @@ export class Player {
   }
 
   async sheet(piece: Item, local = piece.pick) {
-    const spec = scene.pages[piece.page]
+    const spec = this.kit.pages[piece.page]
     const fit = await this.fit('#sheet-window', spec.width, spec.height)
     const [x, y, size] = piece.sheet
     return {
@@ -37,11 +37,11 @@ export class Player {
 
   async board(piece: Item, options: { nudge?: Point; from?: boolean; zoom?: number; local?: number[] } = {}) {
     const { nudge = { x: 0, y: 0 }, from = false, zoom = 1, local = piece.pick } = options
-    const fit = await this.fit('#board-window', scene.width, scene.height)
+    const fit = await this.fit('#board-window', this.kit.width, this.kit.height)
     const coordinate = (start: number, size: number, value: number, extra: number) => start + size / 2 * fit.scale + (value - size / 2) * fit.scale * zoom + extra
     return {
-      x: coordinate(fit.x, scene.width, piece.target[0] + local[0], nudge.x),
-      y: coordinate(fit.y, scene.height, piece.target[1] + local[1], nudge.y) + (this.mobile && !from ? 29 : 0),
+      x: coordinate(fit.x, this.kit.width, piece.target[0] + local[0], nudge.x),
+      y: coordinate(fit.y, this.kit.height, piece.target[1] + local[1], nudge.y) + (this.mobile && !from ? 29 : 0),
     }
   }
 
@@ -64,17 +64,17 @@ export class Player {
     }
   }
 
-  async place(id: string, options: { nudge?: Point; zoom?: number } = {}) {
-    const piece = item(id)
+  async place(id: string, options: { nudge?: Point; zoom?: number; local?: number[] } = {}) {
+    const piece = this.kit.pieces.find(piece => piece.id === id)!
     const current = Number((await this.page.locator('#page-number').innerText()).split('/')[0]) - 1
     if (current !== piece.page) {
       await this.page.locator(current < piece.page ? '#next' : '#previous').click()
-      await expect(this.page.locator('#page-number')).toHaveText(`${piece.page + 1} / ${scene.pages.length}`)
+      await expect(this.page.locator('#page-number')).toHaveText(`${piece.page + 1} / ${this.kit.pages.length}`)
     }
-    await this.drag(await this.sheet(piece), await this.board(piece, options))
+    await this.drag(await this.sheet(piece, options.local), await this.board(piece, options))
   }
 
   async count(count: number) {
-    await expect(this.page.locator('#count')).toHaveText(`${count} / ${total}`)
+    await expect(this.page.locator('#count')).toHaveText(`${count} / ${this.kit.pieces.length}`)
   }
 }

@@ -1,0 +1,52 @@
+{
+  "id": "rain-flower-stall",
+  "version": 1,
+  "name": "雨后街角花摊",
+  "width": 720,
+  "height": 600,
+  "cover": "cover.webp",
+  "reference": "reference.webp",
+  "base": "base.webp",
+  "pages": [
+    {
+      "id": "stand",
+      "label": "花架与花车",
+      "width": 400,
+      "height": 280
+    },
+    {
+      "id": "flowers",
+      "label": "盆栽与街角小物",
+      "width": 400,
+      "height": 280
+    }
+  ],
+  "pieces": [
+    {"id":"rack","name":"阶梯木花架","image":"rack.png","width":276,"height":274,"target":[65,175],"anchor":[85,32],"layer":10,"requires":[],"page":0,"sheet":[63,65,0.4],"pick":[85,32]},
+    {"id":"primrose","name":"陶盆金盏菊","image":"primrose.png","width":72,"height":105,"target":[105,104],"anchor":[35,90],"layer":25,"requires":["rack"],"page":0,"sheet":[151,37,0.61],"pick":[35,90]},
+    {"id":"fern","name":"青瓷盆蕨草","image":"fern.png","width":80,"height":105,"target":[101,196],"anchor":[40,87],"layer":21,"requires":["rack"],"page":0,"sheet":[216,37,0.61],"pick":[40,87]},
+    {"id":"cart","name":"斜停的木花车","image":"cart.png","width":394,"height":225,"target":[279,291],"anchor":[212,109],"layer":49,"requires":[],"page":0,"sheet":[334,49,0.3],"pick":[212,109]},
+    {"id":"bucket","name":"车上的锌花桶","image":"bucket.png","width":76,"height":73,"target":[482,324],"anchor":[38,46],"layer":60,"requires":["cart"],"page":0,"sheet":[149,105,0.68],"pick":[38,46]},
+    {"id":"spill","name":"探出车沿的珊瑚玫瑰","image":"spill.png","width":137,"height":124,"target":[478,302],"anchor":[105,67],"layer":62,"requires":["bucket"],"page":0,"sheet":[218,112,0.52],"pick":[105,67]},
+    {"id":"ground-bucket","name":"盛雨水的水桶","image":"ground-bucket.png","width":83,"height":79,"target":[105,415],"anchor":[37,50],"layer":69,"requires":[],"page":0,"sheet":[46,163,0.79],"pick":[37,50]},
+    {"id":"cloth","name":"条纹擦手布","image":"cloth.png","width":51,"height":48,"target":[117,437],"anchor":[23,20],"layer":70,"requires":["ground-bucket"],"page":0,"sheet":[217,176,0.92],"pick":[23,20]},
+    {"id":"crate","name":"方形木条箱","image":"crate.png","width":103,"height":71,"target":[161,404],"anchor":[45,42],"layer":65,"requires":[],"page":0,"sheet":[53,237,0.77],"pick":[45,42]},
+    {"id":"sign","name":"手绘花摊木牌","image":"sign.png","width":73,"height":105,"target":[29,362],"anchor":[34,56],"layer":71,"requires":[],"page":0,"sheet":[126,202,0.77],"pick":[34,56]},
+    {"id":"cream-flowers","name":"奶油白雏菊花桶","image":"cream-flowers.png","width":111,"height":155,"target":[320,207],"anchor":[51,56],"layer":54,"requires":["cart"],"page":0,"sheet":[334,138,0.63],"pick":[51,56]},
+    {"id":"cart-tag","name":"车沿上的纸签","image":"cart-tag.png","width":57,"height":47,"target":[351,369],"anchor":[28,26],"layer":51,"requires":["cart"],"page":0,"sheet":[217,239,0.97],"pick":[28,26]},
+    {"id":"plum-bunch","name":"藕粉纸包圆花束","image":"plum-bunch.png","width":126,"height":71,"target":[346,515],"anchor":[57,49],"layer":80,"requires":[],"page":0,"sheet":[329,236,0.87],"pick":[57,49]},
+    {"id":"tulips","name":"米陶盆郁金香","image":"tulips.png","width":82,"height":112,"target":[164,109],"anchor":[40,95],"layer":26,"requires":["rack"],"page":1,"sheet":[49,48,0.68],"pick":[40,95]},
+    {"id":"bluebells","name":"墨绿盆蓝铃花","image":"bluebells.png","width":78,"height":118,"target":[220,101],"anchor":[38,100],"layer":27,"requires":["rack"],"page":1,"sheet":[147,48,0.68],"pick":[38,100]},
+    {"id":"geranium","name":"赤陶盆天竺葵","image":"geranium.png","width":87,"height":108,"target":[158,195],"anchor":[44,92],"layer":22,"requires":["rack"],"page":1,"sheet":[248,48,0.68],"pick":[44,92]},
+    {"id":"oxalis","name":"奶白盆紫叶酢浆草","image":"oxalis.png","width":86,"height":88,"target":[243,214],"anchor":[40,72],"layer":23,"requires":["rack"],"page":1,"sheet":[348,48,0.74],"pick":[40,72]},
+    {"id":"rosemary","name":"釉盆迷迭香","image":"rosemary.png","width":73,"height":118,"target":[104,252],"anchor":[33,105],"layer":16,"requires":["rack"],"page":1,"sheet":[48,142,0.68],"pick":[33,105]},
+    {"id":"violas","name":"浅钵三色堇","image":"violas.png","width":82,"height":83,"target":[156,303],"anchor":[40,67],"layer":17,"requires":["rack"],"page":1,"sheet":[147,142,0.84],"pick":[40,67]},
+    {"id":"seedlings","name":"六格育苗盘","image":"seedlings.png","width":90,"height":83,"target":[166,375],"anchor":[33,60],"layer":68,"requires":["crate"],"page":1,"sheet":[245,141,0.82],"pick":[33,60]},
+    {"id":"watering","name":"青绿长嘴喷壶","image":"watering.png","width":104,"height":84,"target":[253,448],"anchor":[55,56],"layer":75,"requires":[],"page":1,"sheet":[349,140,0.75],"pick":[55,56]},
+    {"id":"vase","name":"釉壶尤加利","image":"vase.png","width":76,"height":128,"target":[395,232],"anchor":[39,104],"layer":53,"requires":["cart"],"page":1,"sheet":[41,231,0.67],"pick":[39,104]},
+    {"id":"dahlia-can","name":"赤陶盆暖橘花","image":"dahlia-can.png","width":79,"height":112,"target":[414,269],"anchor":[37,90],"layer":56,"requires":["cart"],"page":1,"sheet":[118,228,0.72],"pick":[37,90]},
+    {"id":"secateurs","name":"红柄花剪","image":"secateurs.png","width":67,"height":42,"target":[360,474],"anchor":[52,29],"layer":76,"requires":[],"page":1,"sheet":[195,223,0.97],"pick":[52,29],"snapLimit":37},
+    {"id":"kraft-bunch","name":"牛皮纸包金色花束","image":"kraft-bunch.png","width":115,"height":70,"target":[103,488],"anchor":[52,40],"layer":79,"requires":[],"page":1,"sheet":[278,236,0.73],"pick":[52,40]},
+    {"id":"fallen-leaves","name":"湿石板上的两片叶","image":"fallen-leaves.png","width":51,"height":34,"target":[473,553],"anchor":[15,14],"layer":77,"requires":[],"page":1,"sheet":[361,222,0.98],"pick":[15,14],"snapLimit":35}
+  ]
+}

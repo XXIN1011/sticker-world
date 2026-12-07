@@ -1,5 +1,5 @@
 import { type Art, type StickerArt } from './pixels'
-import { layers, scene, point, type Piece, type Point, type Rect, type Transform } from './scene'
+import { point, type Piece, type Point, type Rect, type Transform } from './scene'
 
 export type Draw = (g: CanvasRenderingContext2D) => void
 export type Drawing = { piece: Piece; top: Point; scale: number }
@@ -27,7 +27,7 @@ export function paintScene(g: CanvasRenderingContext2D, art: Art, placed: Readon
   g.save()
   g.translate(transform.x, transform.y)
   g.scale(transform.scale, transform.scale)
-  g.drawImage(art.base, 0, 0, scene.width, scene.height)
+  g.drawImage(art.base, 0, 0, art.scene.width, art.scene.height)
   paintPlaced(g, art, placed, { x: 0, y: 0, scale: 1 }, skip)
   g.restore()
 }
@@ -36,7 +36,7 @@ export function paintPlaced(g: CanvasRenderingContext2D, art: Art, placed: Reado
   g.save()
   g.translate(transform.x, transform.y)
   g.scale(transform.scale, transform.scale)
-  for (const piece of layers) {
+  for (const piece of art.scene.layers) {
     if (placed.has(piece.id) && piece.id !== skip) image(g, art.stickers.get(piece.id)!, { piece, top: point(piece.target), scale: 1 })
   }
   g.restore()

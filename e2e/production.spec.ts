@@ -1,5 +1,6 @@
 import { mkdir } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
+import flower from '../src/flower-stall/scene.json' with { type: 'json' }
 import { item, Player } from './player'
 
 test('生产构建在两层子路径能加载全部素材，控制台无错误', async ({ page }, info) => {
@@ -49,7 +50,34 @@ test('生产构建在两层子路径能加载全部素材，控制台无错误',
   for (const image of ['cover.webp', 'base.webp', 'sheet-fixtures.webp', 'sheet-display.webp']) {
     expect(files.some(file => file.endsWith(`/bakery/${image}`))).toBe(true)
   }
-  expect(files.some(file => /\/bakery\/[^/]+\.png$/.test(file))).toBe(false)
+  await page.getByRole('button', { name: '回到套装' }).click()
+  await page.getByRole('link', { name: flower.name }).click()
+  await expect(page.getByRole('heading', { name: flower.name })).toBeVisible()
+  if (process.env.VISUAL_CAPTURE) {
+    await page.setViewportSize({ width: 393, height: 851 })
+    await page.evaluate(() => document.fonts.ready)
+    await page.locator('.print-aperture img').evaluate((img: HTMLImageElement) => img.decode())
+    await page.screenshot({ path: 'art-check/review/flower-mobile-home.png', fullPage: true })
+  }
+  const stall = new Player(page, false, flower)
+  await stall.start({ navigate: false })
+  if (process.env.VISUAL_CAPTURE) {
+    await page.screenshot({ path: 'art-check/review/flower-mobile-sheet-1.png' })
+  }
+  await stall.place('rack')
+  await stall.place('watering')
+  await stall.count(2)
+  await expect(page.locator('#page-number')).toHaveText('2 / 2')
+  if (process.env.VISUAL_CAPTURE) {
+    await page.screenshot({ path: 'art-check/review/flower-mobile-sheet-2.png' })
+  }
+  await page.getByRole('button', { name: '查看成品' }).click()
+  await page.getByRole('button', { name: '放大参考图' }).click()
+  await expect(page.locator('#reference-scroll img')).toHaveAttribute('src', /\/flower-stall\/reference\.webp$/)
+  for (const image of ['cover.webp', 'base.webp', 'sheet-stand.webp', 'sheet-flowers.webp', 'reference.webp']) {
+    expect(files.some(file => file.endsWith(`/flower-stall/${image}`))).toBe(true)
+  }
+  expect(files.some(file => /\/(bakery|flower-stall)\/[^/]+\.png$/.test(file))).toBe(false)
   expect(files.every(file => file.startsWith('/sticker-demo/corner/'))).toBe(true)
   expect(errors).toEqual([])
   await info.attach('production-loaded-assets', { body: [...new Set(files)].join('\n'), contentType: 'text/plain' })

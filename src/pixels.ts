@@ -1,5 +1,4 @@
-import packed from './bakery/atlases.json'
-import { asset, byId, scene, type Piece, type Point, type Progress } from './scene'
+import { type Piece, type Point, type Progress, type Scene } from './scene'
 import { alphaContours } from './contours'
 
 export type StickerArt = {
@@ -24,10 +23,10 @@ function canvas(width: number, height: number) {
 
 type Priority = 'high' | 'low' | 'auto'
 
-export function loadImage(file: string, priority: Priority = 'auto'): Promise<HTMLImageElement> {
+function loadImage(url: string, priority: Priority = 'auto'): Promise<HTMLImageElement> {
   const img = new Image()
   img.fetchPriority = priority
-  img.src = asset(file)
+  img.src = url
   return img.decode().then(() => img)
 }
 
@@ -120,16 +119,27 @@ function enclosedTransparency(alpha: Uint8Array, width: number, height: number) 
   return Uint8Array.from(alpha, (a, i) => Number(a < 70 && outside[i] === 0))
 }
 
-const stickers = new Map<string, StickerArt>()
-const atlasPages: { file: string; parts: Record<string, number[] | undefined> }[] = packed
-const pageRequests = new Map<number, Promise<void>>()
-let baseRequest: Promise<HTMLImageElement> | undefined
+type ArtCache = {
+  stickers: Map<string, StickerArt>
+  pageRequests: Map<number, Promise<void>>
+  baseRequest?: Promise<HTMLImageElement>
+}
+const caches = new WeakMap<Scene, ArtCache>()
+function cacheFor(scene: Scene) {
+  let cache = caches.get(scene)
+  if (!cache) {
+    cache = { stickers: new Map(), pageRequests: new Map() }
+    caches.set(scene, cache)
+  }
+  return cache
+}
 
-export function loadStickerPage(number: number, priority: Priority = 'auto') {
+export function loadStickerPage(scene: Scene, number: number, priority: Priority = 'auto') {
+  const { stickers, pageRequests } = cacheFor(scene)
   const pending = pageRequests.get(number)
   if (pending) return pending
-  const page = atlasPages[number]
-  const request = loadImage(page.file, priority).then(image => {
+  const page = scene.atlases[number]
+  const request = loadImage(scene.asset(page.file), priority).then(image => {
     for (const piece of scene.pieces) {
       if (piece.page !== number) continue
       const origin = page.parts[piece.id]
@@ -144,20 +154,21 @@ export function loadStickerPage(number: number, priority: Priority = 'auto') {
   return request
 }
 
-export async function loadArt(progress: Progress) {
-  baseRequest ??= loadImage(scene.base, 'high').catch(error => {
-    baseRequest = undefined
+export async function loadArt(scene: Scene, progress: Progress) {
+  const cache = cacheFor(scene)
+  cache.baseRequest ??= loadImage(scene.asset(scene.base), 'high').catch(error => {
+    cache.baseRequest = undefined
     throw error
   })
-  const pages = new Set(progress.placed.map(id => byId.get(id)!.page))
+  const pages = new Set(progress.placed.map(id => scene.byId.get(id)!.page))
   for (const action of progress.history) {
-    if (action.kind === 'remove') pages.add(byId.get(action.id)!.page)
+    if (action.kind === 'remove') pages.add(scene.byId.get(action.id)!.page)
   }
   pages.delete(progress.page)
   const [base] = await Promise.all([
-    baseRequest, loadStickerPage(progress.page, 'high'), ...[...pages].map(number => loadStickerPage(number)),
+    cache.baseRequest, loadStickerPage(scene, progress.page, 'high'), ...[...pages].map(number => loadStickerPage(scene, number)),
   ])
-  return { base, stickers }
+  return { base, stickers: cache.stickers, scene }
 }
 export type Art = Awaited<ReturnType<typeof loadArt>>
 

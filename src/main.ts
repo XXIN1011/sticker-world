@@ -1,29 +1,40 @@
 import './style.css'
 import type { BoardNotice, Desk } from './desk'
 import { icon } from './icons'
+import { kits } from './kits'
 import { paintScene } from './painter'
 import { loadArt, loadStickerPage, type Art } from './pixels'
-import { asset, commit, fresh, scene, undo, type Progress } from './scene'
+import { commit, fresh, undo, type Progress, type Scene } from './scene'
 import { SaveQueue } from './storage'
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 const mark = `<img width="38" height="38" src="${import.meta.env.BASE_URL}sticker-mark.svg" alt="">`
-const cover = `<img src="${asset(scene.cover)}" width="${scene.width}" height="${scene.height}" decoding="async" alt="成品图：开着绿窗、摆好面包的街角面包店">`
-let state: Progress = fresh()
+const cover = (scene: Scene) => `<img src="${scene.asset(scene.cover)}" width="${scene.width}" height="${scene.height}" decoding="async" alt="成品图：${scene.coverAlt}">`
 let desk: Desk | undefined
-let opening = false
 let view = 'home'
-const saves = new SaveQueue(updateSave)
+const sessions = kits.map(scene => ({
+  scene, progress: fresh(), opening: false, saves: new SaveQueue(scene, () => {
+    if (active.scene === scene) updateSave()
+  }),
+}))
+function fromLocation() {
+  const id = new URLSearchParams(location.search).get('kit')
+  return sessions.find(session => session.scene.id === id) ?? sessions[0]
+}
+let active = fromLocation()
+const kitUrl = (scene: Scene) => `?kit=${scene.id}`
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 const button = (id: string) => el<HTMLButtonElement>(id)
 const saveMarkup = `<div class="save-feedback"><span id="save-status" role="status"></span><button class="btn quiet retry" id="retry-save" hidden>重试保存</button></div>`
 
 function updateSave() {
+  const session = active
+  const { saves } = session
   const status = document.getElementById('save-status')
   const retry = document.getElementById('retry-save') as HTMLButtonElement | null
   const start = document.getElementById('start') as HTMLButtonElement | null
-  if (start) start.disabled = opening || saves.status === 'loading'
+  if (start) start.disabled = session.opening || saves.status === 'loading'
   if (!status || !retry) return
   const messages = {
     idle: view === 'desk' ? '进度保存在此浏览器' : '',
@@ -34,22 +45,28 @@ function updateSave() {
   status.dataset.status = saves.status
   retry.hidden = saves.status !== 'error' || saves.conflict
   retry.onclick = async () => {
-    const before = state
+    const before = session.progress
     const loaded = await saves.retry()
-    if (loaded && state === before) {
-      const ready = !desk || await loadArt(loaded).catch(() => undefined)
-      if (state !== before) return
-      state = loaded
-      if (view === 'home' || !ready) home()
+    if (loaded && session.progress === before) {
+      const ready = active !== session || !desk || await loadArt(session.scene, loaded).catch(() => undefined)
+      if (session.progress !== before) return
+      session.progress = loaded
+      if (active !== session) return
+      if (view === 'album') album()
+      else if (view === 'home' || !ready) home()
       else desk?.sync()
     }
   }
 }
 
 function setState(progress: Progress) {
-  if (state === progress) return
-  state = progress
-  saves.enqueue(state)
+  if (active.progress === progress) return
+  active.progress = progress
+  active.saves.enqueue(progress)
+}
+
+function startLabel(state: Progress) {
+  return state.completedAt ? '查看作品' : state.placed.length ? '继续贴' : '开始贴'
 }
 
 function savingData() {
@@ -66,6 +83,7 @@ function navigate(next: string, html: string) {
 }
 
 function home(focus = false) {
+  const { scene, progress: state } = active
   const count = state.placed.length
   const total = scene.pieces.length
   navigate('home', `
@@ -74,19 +92,22 @@ function home(focus = false) {
       <button class="btn secondary" id="album">${icon('album')}<span>贴纸册</span></button>
     </div></header>
     <main class="site-width home">
+      <nav class="kit-picker" aria-label="选择套装">
+        ${kits.map(kit => `<a class="kit-link" href="${kitUrl(kit)}"${kit === scene ? ' aria-current="page"' : ''}>${kit.name}</a>`).join('')}
+      </nav>
       <section class="hero" aria-labelledby="title">
-        <div class="intro">
-          <h1 id="title" aria-label="街角面包店">街角<br class="title-break">面包店</h1>
-          <p class="lede">掀起格纹窗帘，把刚出炉的面包摆进橱窗。用贴纸亲手布置街角的小店。</p>
+        <div class="intro${scene.title[1].length > 3 ? ' intro-long' : ''}">
+          <h1 id="title" aria-label="${scene.name}">${scene.title.join('<br class="title-break">')}</h1>
+          <p class="lede">${scene.description}</p>
           <div class="kit-meta">${icon('stickers')}<span>${total} 片贴纸</span><span class="meta-divider"></span><span>${scene.pages.length} 页</span></div>
-          <div class="intro-action"><button class="btn primary" id="start">${!count ? '开始贴' : state.completedAt ? '查看作品' : '继续贴'}${icon('arrow')}</button>
+          <div class="intro-action"><button class="btn primary" id="start">${startLabel(state)}${icon('arrow')}</button>
             <span class="resume-text">${count ? `已贴 ${count} / ${total} 片` : ''}</span></div>
           <p class="home-message" aria-live="polite" id="load-message"></p>
           ${saveMarkup}
         </div>
         <figure class="cover-print">
-          <div class="print-aperture">${cover}</div>
-          <figcaption><span>${icon('image')} 成品预览</span><i>Corner Bakery</i></figcaption>
+          <div class="print-aperture">${cover(scene)}</div>
+          <figcaption><span>${icon('image')} 成品预览</span><i>${scene.subtitle}</i></figcaption>
         </figure>
       </section>
       <section class="instructions" aria-label="怎么玩">
@@ -96,33 +117,56 @@ function home(focus = false) {
       </section>
     </main>`)
   button('start').onclick = () => void enter()
-  button('album').onclick = () => void album()
+  button('album').onclick = album
+  app.querySelectorAll<HTMLAnchorElement>('.kit-link').forEach((link, i) => {
+    link.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      if (sessions[i] === active) return
+      history.pushState(null, '', link.href)
+      active = sessions[i]
+      home()
+      app.querySelector<HTMLAnchorElement>('.kit-link[aria-current]')?.focus({ preventScroll: true })
+    }
+  })
+  const preview = app.querySelector<HTMLImageElement>('.print-aperture img')
+  const session = active
+  if (preview && !savingData()) void preview.decode().then(() => {
+    if (preview.isConnected && !session.opening && session.saves.status !== 'loading' && !session.progress.completedAt) {
+      void loadArt(scene, session.progress).catch(() => {})
+      void import('./desk').catch(() => {})
+    }
+  }).catch(() => {})
   if (focus) button('start').focus({ preventScroll: true })
 }
 
 async function enter(edit = false) {
-  if (opening) return
-  opening = true
+  const session = active
+  const { scene, progress } = session
+  if (session.opening || session.saves.status === 'loading') return
+  session.opening = true
   const source = app.firstElementChild
   updateSave()
   if (document.getElementById('load-message')) el('load-message').textContent = '正在展开贴纸页…'
   try {
     const [art, module] = await Promise.all([
-      loadArt(state), state.completedAt && !edit ? undefined : import('./desk'),
+      loadArt(scene, progress), progress.completedAt && !edit ? undefined : import('./desk'),
     ])
     if (app.firstElementChild !== source) return
     if (module) workshop(art, module.Desk)
     else finished(art)
   } catch {
-    const message = document.getElementById('load-message')
+    const message = app.firstElementChild === source ? document.getElementById('load-message') : null
     if (message) message.textContent = '贴纸素材加载失败，请再试一次。'
   } finally {
-    opening = false
-    updateSave()
+    session.opening = false
+    if (active === session) updateSave()
   }
 }
 
 function workshop(art: Art, DeskClass: typeof Desk) {
+  const session = active
+  const { scene } = session
   const total = scene.pieces.length
   let changingPage = false
   navigate('desk', `
@@ -177,9 +221,10 @@ function workshop(art: Art, DeskClass: typeof Desk) {
           <button class="icon-btn dialog-close" id="reference-close" aria-label="关闭成品参考">${icon('close')}</button>
         </div>
       </div>
-      <div class="reference-scroll" id="reference-scroll" tabindex="0" aria-label="可滚动浏览的成品图">${cover}</div>
+      <div class="reference-scroll" id="reference-scroll" tabindex="0" aria-label="可滚动浏览的成品图">${cover(scene)}</div>
     </dialog>`)
   const change = () => {
+    const state = session.progress
     const count = state.placed.length
     const zoom = desk?.magnification ?? 1
     el<HTMLProgressElement>('progress').value = count
@@ -206,13 +251,13 @@ function workshop(art: Art, DeskClass: typeof Desk) {
     }
   }
   const currentDesk = new DeskClass(el('desk'), el('board-window'), el('sheet-window'), el<HTMLDivElement>('stage'), art, {
-    progress: () => state,
+    progress: () => session.progress,
     act: action => {
-      const wasDone = state.completedAt
-      setState(commit(state, action))
+      const wasDone = session.progress.completedAt
+      setState(commit(scene, session.progress, action))
       desk?.sync()
-      if (state.completedAt && !wasDone) setTimeout(() => {
-        if (view === 'desk' && state.completedAt && !desk?.loose) finished(art)
+      if (session.progress.completedAt && !wasDone) setTimeout(() => {
+        if (desk === currentDesk && session.progress.completedAt && !currentDesk.loose) finished(art)
       }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 210)
     },
     tell, change,
@@ -237,22 +282,22 @@ function workshop(art: Art, DeskClass: typeof Desk) {
   button('finish-edit').onclick = () => finished(art)
   button('undo').onclick = () => {
     desk?.returnPiece()
-    setState(undo(state))
+    setState(undo(scene, session.progress))
     desk?.sync()
     tell('已撤销上一次落贴或揭回。')
   }
   const page = async (delta: number) => {
-    const next = state.page + delta
+    const next = session.progress.page + delta
     if (changingPage || next < 0 || next >= scene.pages.length) return
     changingPage = true
     currentDesk.interrupt()
     change()
     el('page-number').setAttribute('aria-busy', 'true')
     try {
-      await loadStickerPage(next, 'high')
+      await loadStickerPage(scene, next, 'high')
       if (desk !== currentDesk) return
       currentDesk.interrupt()
-      setState({ ...state, page: next, updatedAt: Date.now() })
+      setState({ ...session.progress, page: next, updatedAt: Date.now() })
       currentDesk.sync()
       const loose = currentDesk.loose
       if (loose) el('work-note').textContent = `${loose.name}已暂放，拖向虚线轮廓即可调整。`
@@ -274,31 +319,63 @@ function workshop(art: Art, DeskClass: typeof Desk) {
   button('zoom-in').onclick = () => desk?.changeZoom(1)
   button('zoom-out').onclick = () => desk?.changeZoom(-1)
   button('zoom-reset').onclick = () => desk?.changeZoom(0)
-  referenceDialog()
+  referenceDialog(scene)
   if (!savingData()) window.setTimeout(() => {
     if (desk !== currentDesk) return
+    const state = session.progress
     const next = state.page + 1 < scene.pages.length ? state.page + 1 : state.page - 1
-    if (next >= 0) void loadStickerPage(next, 'low').catch(() => {})
+    if (next >= 0) void loadStickerPage(scene, next, 'low').catch(() => {})
   }, 550)
 }
 
-function referenceDialog() {
+function referenceDialog(scene: Scene) {
   const dialog = el<HTMLDialogElement>('reference-dialog')
   const scroll = el('reference-scroll')
   const img = scroll.querySelector('img')!
   let zoom = 1
   let sharper = false
+  let pan: { id: number; x: number; y: number; left: number; top: number } | undefined
+  img.draggable = false
+
+  const finishPan = (event?: PointerEvent) => {
+    if (!pan || (event && event.pointerId !== pan.id)) return
+    const { id } = pan
+    pan = undefined
+    scroll.classList.remove('reference-panning')
+    if (scroll.hasPointerCapture(id)) scroll.releasePointerCapture(id)
+  }
+  img.onpointerdown = event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || zoom === 1) return
+    if (scroll.scrollWidth <= scroll.clientWidth && scroll.scrollHeight <= scroll.clientHeight) return
+    event.preventDefault()
+    scroll.focus({ preventScroll: true })
+    pan = { id: event.pointerId, x: event.clientX, y: event.clientY, left: scroll.scrollLeft, top: scroll.scrollTop }
+    scroll.setPointerCapture(event.pointerId)
+    scroll.classList.add('reference-panning')
+  }
+  scroll.onpointermove = event => {
+    if (!pan || pan.id !== event.pointerId) return
+    scroll.scrollLeft = pan.left + pan.x - event.clientX
+    scroll.scrollTop = pan.top + pan.y - event.clientY
+  }
+  scroll.onpointerup = finishPan
+  scroll.onpointercancel = finishPan
+  scroll.onlostpointercapture = finishPan
+  dialog.addEventListener('close', () => finishPan())
+
   const change = (next: number) => {
+    finishPan()
     const x = (scroll.scrollLeft + scroll.clientWidth / 2) / zoom
     const y = (scroll.scrollTop + scroll.clientHeight / 2) / zoom
     zoom = Math.max(1, Math.min(next, 3))
     if (zoom > 1 && !sharper) {
       sharper = true
       const full = new Image()
-      full.src = asset(scene.reference)
+      full.src = scene.asset(scene.reference)
       void full.decode().then(() => { if (img.isConnected) img.src = full.src }).catch(() => { sharper = false })
     }
     img.style.width = `${zoom * 100}%`
+    scroll.classList.toggle('reference-zoomed', zoom > 1)
     scroll.scrollLeft = x * zoom - scroll.clientWidth / 2
     scroll.scrollTop = y * zoom - scroll.clientHeight / 2
     el('reference-zoom').textContent = `${Math.round(zoom * 100)}%`
@@ -319,72 +396,76 @@ function referenceDialog() {
   })
 }
 
-function drawWork(art: Art) {
-  const canvas = el<HTMLCanvasElement>('actual-work')
+function drawWork(canvas: HTMLCanvasElement, art: Art, state: Progress) {
   const context = canvas.getContext('2d')!
   context.scale(2, 2)
   paintScene(context, art, new Set(state.placed))
 }
 
-function workInFrame() {
+function workInFrame(scene: Scene, canvasId = 'actual-work') {
   return `<figure class="cover-print complete-print"><div class="print-aperture">
-    <canvas id="actual-work" width="${scene.width * 2}" height="${scene.height * 2}" role="img" aria-label="用已贴零件合成的作品：街角面包店"></canvas>
-    </div><figcaption><span>${icon('check')} ${scene.name}</span><i>Corner Bakery</i></figcaption></figure>`
+    <canvas id="${canvasId}" width="${scene.width * 2}" height="${scene.height * 2}" role="img" aria-label="用已贴零件合成的作品：${scene.name}"></canvas>
+    </div><figcaption><span>${icon('check')} ${scene.name}</span><i>${scene.subtitle}</i></figcaption></figure>`
 }
 
 function finished(art: Art) {
+  const { scene, progress: state } = active
   navigate('finished', `
     <header class="masthead"><div class="site-width mast-inner">
       <button class="btn quiet" id="back">${icon('back')}<span>套装</span></button>
       <button class="btn secondary" id="album">${icon('album')}<span>贴纸册</span></button>
     </div></header>
     <main class="site-width finished">
-      ${workInFrame()}
-      <div class="finish-copy"><h1 tabindex="-1" id="finish-title">面包店开张了</h1><p>你贴好了全部 ${scene.pieces.length} 片贴纸。</p>
+      ${workInFrame(scene)}
+      <div class="finish-copy"><h1 tabindex="-1" id="finish-title">${scene.finishTitle}</h1><p>你贴好了全部 ${scene.pieces.length} 片贴纸。</p>
         <button class="btn primary" id="collect">${icon('album')}${state.collectedAt ? '打开贴纸册' : '收进贴纸册'}</button>
         <button class="btn quiet" id="edit">继续调整</button>
         ${saveMarkup}
       </div>
     </main>`)
-  drawWork(art)
+  drawWork(el<HTMLCanvasElement>('actual-work'), art, state)
   button('back').onclick = () => home(true)
-  button('album').onclick = () => void album()
+  button('album').onclick = album
   button('edit').onclick = () => void enter(true)
   button('collect').onclick = () => {
     if (!state.collectedAt) setState({ ...state, collectedAt: Date.now(), updatedAt: Date.now() })
-    void album()
+    album()
   }
   el('finish-title').focus({ preventScroll: true })
 }
 
-async function album() {
-  const hasWork = Boolean(state.collectedAt)
+function album() {
+  const works = sessions.filter(session => session.progress.collectedAt)
+  const canvasId = (i: number) => i === 0 ? 'actual-work' : `actual-work-${i}`
   navigate('album', `
     <header class="masthead"><div class="site-width mast-inner"><button class="btn quiet" id="back">${icon('back')}<span>套装</span></button></div></header>
     <main class="site-width album"><h1>我的贴纸册</h1>
-      ${hasWork ? workInFrame() : `<div class="empty-album">${icon('album')}<p>贴好一整套，再把它收进这里。</p><button class="btn primary" id="start">${state.completedAt ? '查看作品' : state.placed.length ? '继续贴' : '开始贴'}${icon('arrow')}</button><p class="home-message" id="load-message" aria-live="polite"></p></div>`}
+      ${works.length ? `<div class="album-works">${works.map(({ scene }, i) => workInFrame(scene, canvasId(i))).join('')}</div>` :
+      `<div class="empty-album">${icon('album')}<p>贴好一整套，再把它收进这里。</p><button class="btn primary" id="start">${startLabel(active.progress)}${icon('arrow')}</button></div>`}
+      <p class="home-message" id="load-message" aria-live="polite"></p>
       ${saveMarkup}
     </main>`)
   button('back').onclick = () => home(true)
-  if (hasWork) {
-    const art = await loadArt(state).catch(() => undefined)
-    if (art && view === 'album') drawWork(art)
-  } else button('start').onclick = () => void enter()
+  if (!works.length) button('start').onclick = () => void enter()
+  works.forEach(({ scene, progress }, i) => {
+    const canvas = el<HTMLCanvasElement>(canvasId(i))
+    void loadArt(scene, progress).then(art => {
+      if (canvas.isConnected) drawWork(canvas, art, progress)
+    }).catch(() => {
+      if (canvas.isConnected) el('load-message').textContent = '作品素材加载失败，返回套装后可重新打开贴纸册。'
+    })
+  })
 }
 
-const restoration = saves.read()
-home()
-void restoration.then(loaded => {
-  if (loaded) state = loaded
-  if (view === 'home') {
-    home()
-    const preview = app.querySelector<HTMLImageElement>('.print-aperture img')
-    if (preview && !savingData()) void preview.decode().then(() => {
-      if (preview.isConnected && !opening && !state.completedAt) {
-        void loadArt(state).catch(() => {})
-        void import('./desk').catch(() => {})
-      }
-    }).catch(() => {})
-  }
-  else if (view === 'album') void album()
+window.addEventListener('popstate', () => {
+  active = fromLocation()
+  home()
 })
+for (const session of sessions) {
+  void session.saves.read().then(loaded => {
+    if (loaded) session.progress = loaded
+    if (active === session && view === 'home') home()
+    else if (view === 'album' && (active === session || loaded?.collectedAt)) album()
+  })
+}
+home()
