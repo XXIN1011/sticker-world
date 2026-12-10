@@ -2,11 +2,11 @@ import { readFile, writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 
 const directories = process.argv.slice(2)
-for (const directory of directories.length ? directories : ['bakery', 'flower-stall']) {
+for (const directory of directories.length ? directories : ['bakery', 'flower-stall', 'grocery']) {
   const folder = new URL(`../public/${directory}/`, import.meta.url)
   const scene = JSON.parse(await readFile(new URL(`../src/${directory}/scene.json`, import.meta.url), 'utf8'))
   const atlasFile = new URL(`../src/${directory}/atlases.json`, import.meta.url)
-  const limit = 1280
+  const limit = directory === 'grocery' ? 1536 : 1280
   const gutter = 2
   const channels = 4
   const atlas = []

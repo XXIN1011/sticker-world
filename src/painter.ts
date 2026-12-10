@@ -1,5 +1,5 @@
 import { type Art, type StickerArt } from './pixels'
-import { point, type Piece, type Point, type Rect, type Transform } from './scene'
+import { inverse, point, type Piece, type Point, type Rect, type Transform } from './scene'
 
 export type Draw = (g: CanvasRenderingContext2D) => void
 export type Drawing = { piece: Piece; top: Point; scale: number }
@@ -32,12 +32,17 @@ export function paintScene(g: CanvasRenderingContext2D, art: Art, placed: Readon
   g.restore()
 }
 
-export function paintPlaced(g: CanvasRenderingContext2D, art: Art, placed: ReadonlySet<string>, transform: Transform, skip?: string) {
+export function paintPlaced(g: CanvasRenderingContext2D, art: Art, placed: ReadonlySet<string>, transform: Transform, skip?: string, viewport?: Rect) {
   g.save()
   g.translate(transform.x, transform.y)
   g.scale(transform.scale, transform.scale)
+  const start = viewport && inverse(viewport, transform)
+  const end = viewport && inverse({ x: viewport.x + viewport.width, y: viewport.y + viewport.height }, transform)
   for (const piece of art.scene.layers) {
-    if (placed.has(piece.id) && piece.id !== skip) image(g, art.stickers.get(piece.id)!, { piece, top: point(piece.target), scale: 1 })
+    if (!placed.has(piece.id) || piece.id === skip) continue
+    const top = point(piece.target)
+    if (start && end && (top.x + piece.width < start.x || top.y + piece.height < start.y || top.x > end.x || top.y > end.y)) continue
+    image(g, art.stickers.get(piece.id)!, { piece, top, scale: 1 })
   }
   g.restore()
 }

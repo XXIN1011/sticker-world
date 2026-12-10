@@ -8,6 +8,7 @@ const paths = {
   hint: '<path d="M9 19h6m-5 3h4m-5-6v-2.2A6 6 0 1 1 15 14v2z"/>',
   notice: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5m0 3.1v.4"/>',
   undo: '<path d="M4 11h11a5 5 0 1 1 0 10h-3M8 7l-4 4 4 4"/>',
+  restart: '<path d="M4 11a8 8 0 1 1 2.4 6.7M4 5v6h6"/>',
   return: '<path d="M5 10h14l-1 9H6l-1-9Zm7 4V3m-4 4 4-4 4 4"/>',
   plus: '<path d="M4 12h16m-8-8v16"/>',
   minus: '<path d="M4 12h16"/>',

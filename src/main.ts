@@ -27,6 +27,39 @@ const kitUrl = (scene: Scene) => `?kit=${scene.id}`
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 const button = (id: string) => el<HTMLButtonElement>(id)
 const saveMarkup = `<div class="save-feedback"><span id="save-status" role="status"></span><button class="btn quiet retry" id="retry-save" hidden>重试保存</button></div>`
+const restartMarkup = `<button class="btn quiet restart-kit" id="restart-kit">${icon('restart')}<span>重新贴</span></button>`
+const restartDialog = `<dialog id="restart-dialog" class="restart-dialog" aria-labelledby="restart-title" aria-describedby="restart-note">
+  <h2 id="restart-title">清空杂货铺进度？</h2>
+  <p id="restart-note">这套的贴纸会全部回到素材页，当前作品和撤销记录也会清空。</p>
+  <form method="dialog" class="restart-actions">
+    <button class="btn secondary" value="cancel" autofocus>取消</button>
+    <button class="btn primary" value="restart">清空并重新贴</button>
+  </form>
+</dialog>`
+
+// A touch after a captured drag can reach pointerup without a browser click.
+function afterDragControl(control: HTMLButtonElement, activate: () => void) {
+  let press: { id: number; x: number; y: number } | undefined
+  let tappedAt = -Infinity
+  control.onpointerdown = event => {
+    tappedAt = -Infinity
+    press = event.pointerType === 'touch' && event.isPrimary ? { id: event.pointerId, x: event.clientX, y: event.clientY } : undefined
+  }
+  control.onpointercancel = () => { press = undefined }
+  control.onpointerup = event => {
+    const start = press
+    press = undefined
+    if (start?.id !== event.pointerId || Math.hypot(start.x - event.clientX, start.y - event.clientY) >= 10) return
+    const { left, right, top, bottom } = control.getBoundingClientRect()
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) return
+    tappedAt = performance.now()
+    activate()
+  }
+  control.onclick = event => {
+    if (event.detail && performance.now() - tappedAt < 400) return
+    activate()
+  }
+}
 
 function updateSave() {
   const session = active
@@ -35,6 +68,8 @@ function updateSave() {
   const retry = document.getElementById('retry-save') as HTMLButtonElement | null
   const start = document.getElementById('start') as HTMLButtonElement | null
   if (start) start.disabled = session.opening || saves.status === 'loading'
+  const restart = document.getElementById('restart-kit') as HTMLButtonElement | null
+  if (restart) restart.disabled = session.opening || saves.status === 'loading'
   if (!status || !retry) return
   const messages = {
     idle: view === 'desk' ? '进度保存在此浏览器' : '',
@@ -65,6 +100,26 @@ function setState(progress: Progress) {
   active.saves.enqueue(progress)
 }
 
+function wireRestart() {
+  const dialog = document.querySelector<HTMLDialogElement>('#restart-dialog')
+  if (!dialog) return
+  const session = active
+  afterDragControl(button('restart-kit'), () => {
+    if (dialog.open) return
+    desk?.beforeDialog()
+    dialog.returnValue = ''
+    dialog.showModal()
+  })
+  dialog.onclose = () => {
+    if (dialog.returnValue !== 'restart' || active !== session || !dialog.isConnected) return
+    // Save the blank state as the current version so a refresh cannot restore
+    // one of the older saves from the version-migration fallback.
+    setState({ ...fresh(), updatedAt: Date.now() })
+    home()
+    void enter()
+  }
+}
+
 function startLabel(state: Progress) {
   return state.completedAt ? '查看作品' : state.placed.length ? '继续贴' : '开始贴'
 }
@@ -86,6 +141,7 @@ function home(focus = false) {
   const { scene, progress: state } = active
   const count = state.placed.length
   const total = scene.pieces.length
+  const canRestart = scene.id === 'grocery' && count > 0
   navigate('home', `
     <header class="masthead"><div class="site-width mast-inner">
       <a class="brand" href="./">${mark}<span>造景贴纸</span></a>
@@ -97,10 +153,11 @@ function home(focus = false) {
       </nav>
       <section class="hero" aria-labelledby="title">
         <div class="intro${scene.title[1].length > 3 ? ' intro-long' : ''}">
-          <h1 id="title" aria-label="${scene.name}">${scene.title.join('<br class="title-break">')}</h1>
+          <h1 id="title" aria-label="${scene.name}">${scene.title.join(scene.regions ? '<br class="grocery-title-break">' : '<br class="title-break">')}</h1>
           <p class="lede">${scene.description}</p>
           <div class="kit-meta">${icon('stickers')}<span>${total} 片贴纸</span><span class="meta-divider"></span><span>${scene.pages.length} 页</span></div>
           <div class="intro-action"><button class="btn primary" id="start">${startLabel(state)}${icon('arrow')}</button>
+            ${canRestart ? restartMarkup : ''}
             <span class="resume-text">${count ? `已贴 ${count} / ${total} 片` : ''}</span></div>
           <p class="home-message" aria-live="polite" id="load-message"></p>
           ${saveMarkup}
@@ -115,9 +172,10 @@ function home(focus = false) {
         <div><span class="step-icon">${icon('tools')}</span><p><strong>揭起来</strong><small>从贴纸页拖到画板上</small></p></div>
         <div><span class="step-icon">${icon('layers')}</span><p><strong>对准贴好</strong><small>慢慢比对，贴偏了还能调整</small></p></div>
       </section>
-    </main>`)
+    </main>${canRestart ? restartDialog : ''}`)
   button('start').onclick = () => void enter()
   button('album').onclick = album
+  wireRestart()
   app.querySelectorAll<HTMLAnchorElement>('.kit-link').forEach((link, i) => {
     link.onclick = event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -168,6 +226,8 @@ function workshop(art: Art, DeskClass: typeof Desk) {
   const session = active
   const { scene } = session
   const total = scene.pieces.length
+  const regions = scene.regions
+  const canRestart = scene.id === 'grocery'
   let changingPage = false
   navigate('desk', `
     <main class="workbench">
@@ -178,7 +238,7 @@ function workshop(art: Art, DeskClass: typeof Desk) {
       </header>
       <div class="desk" id="desk">
         <section class="board-panel" aria-label="底卡">
-          <div class="panel-head"><h2>造景底卡</h2><div class="zoom-tools" aria-label="底卡缩放">
+          <div class="panel-head">${regions ? `<select class="work-select" id="region-select" aria-label="前往底卡区域"><option value="">商店全景</option>${regions.map(region => `<option value="${region.id}">${region.label}</option>`).join('')}</select>` : '<h2>造景底卡</h2>'}<div class="zoom-tools" aria-label="底卡缩放">
             <button class="icon-btn" id="zoom-out" aria-label="缩小底卡">${icon('minus')}</button>
             <button class="zoom-reset" id="zoom-reset" aria-label="重置底卡缩放">100%</button>
             <button class="icon-btn" id="zoom-in" aria-label="放大底卡">${icon('plus')}</button>
@@ -189,8 +249,8 @@ function workshop(art: Art, DeskClass: typeof Desk) {
             </div>
           </div>
         </section>
-        <section class="sheet-panel" aria-label="贴纸页">
-          <div class="panel-head"><h2>贴纸页 <span id="sheet-name"></span></h2>
+        <section class="sheet-panel${regions ? ' large-kit-sheet' : ''}" aria-label="贴纸页">
+          <div class="panel-head">${regions ? `<select class="work-select" id="sheet-select" aria-label="跳转到贴纸页">${scene.pages.map((entry, index) => `<option value="${index}">${index + 1}. ${entry.label}</option>`).join('')}</select>` : '<h2>贴纸页 <span id="sheet-name"></span></h2>'}
             <div class="page-controls">
               <button class="icon-btn" id="previous" aria-label="上一页">${icon('left')}</button>
               <span id="page-number"></span>
@@ -205,16 +265,18 @@ function workshop(art: Art, DeskClass: typeof Desk) {
         <div class="work-actions">
           <button class="btn quiet" id="hint">${icon('hint')}<span>提示</span></button>
           <button class="btn quiet" id="undo">${icon('undo')}<span>撤销</span></button>
+          ${canRestart ? restartMarkup : ''}
           <button class="btn quiet" id="return" hidden>${icon('return')}<span>放回贴纸页</span></button>
           <button class="btn quiet" id="finish-edit" hidden>${icon('check')}<span>查看已完成作品</span></button>
         </div>
-        <p class="work-note" role="status" id="work-note">从贴纸页拖起一片，对准底卡上的虚线轮廓再松手。</p>
+        <p class="work-note" role="status" id="work-note">${regions ? '选择区域和贴纸页，拖起贴纸后对准虚线。' : '从贴纸页拖起一片，对准底卡上的虚线轮廓再松手。'}</p>
         ${saveMarkup}
       </div>
     </main>
     <dialog id="reference-dialog" class="reference-dialog" aria-labelledby="reference-title">
       <div class="dialog-head"><h2 id="reference-title">成品参考</h2>
         <div class="zoom-tools">
+          ${regions ? '<button class="btn quiet reference-region" id="reference-region">当前区域</button>' : ''}
           <button class="icon-btn" id="reference-out" aria-label="缩小参考图">${icon('minus')}</button>
           <span id="reference-zoom">100%</span>
           <button class="icon-btn" id="reference-in" aria-label="放大参考图">${icon('plus')}</button>
@@ -222,14 +284,19 @@ function workshop(art: Art, DeskClass: typeof Desk) {
         </div>
       </div>
       <div class="reference-scroll" id="reference-scroll" tabindex="0" aria-label="可滚动浏览的成品图">${cover(scene)}</div>
-    </dialog>`)
+    </dialog>${canRestart ? restartDialog : ''}`)
   const change = () => {
     const state = session.progress
     const count = state.placed.length
     const zoom = desk?.magnification ?? 1
     el<HTMLProgressElement>('progress').value = count
     el('count').textContent = `${count} / ${total}`
-    el('sheet-name').textContent = scene.pages[state.page].label
+    if (regions) {
+      el<HTMLSelectElement>('region-select').value = desk?.area ?? ''
+      const select = el<HTMLSelectElement>('sheet-select')
+      select.value = String(state.page)
+      select.disabled = changingPage
+    } else el('sheet-name').textContent = scene.pages[state.page].label
     el('page-number').textContent = `${state.page + 1} / ${scene.pages.length}`
     button('previous').disabled = changingPage || state.page === 0
     button('next').disabled = changingPage || state.page === scene.pages.length - 1
@@ -237,7 +304,7 @@ function workshop(art: Art, DeskClass: typeof Desk) {
     button('return').hidden = !desk?.loose
     button('finish-edit').hidden = !state.completedAt
     button('zoom-out').disabled = zoom <= 1
-    button('zoom-in').disabled = zoom >= 3.5
+    button('zoom-in').disabled = zoom >= scene.maxZoom
     el('zoom-reset').textContent = `${Math.round(zoom * 100)}%`
   }
   const tell = (message: string, notice?: BoardNotice) => {
@@ -260,34 +327,27 @@ function workshop(art: Art, DeskClass: typeof Desk) {
         if (desk === currentDesk && session.progress.completedAt && !currentDesk.loose) finished(art)
       }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 210)
     },
+    rememberCamera: camera => {
+      if (active !== session) return
+      const previous = session.progress.camera
+      if (previous && previous.x === camera.x && previous.y === camera.y && previous.scale === camera.scale && previous.region === camera.region) return
+      setState({ ...session.progress, camera, updatedAt: Date.now() })
+    },
     tell, change,
   })
   desk = currentDesk
   change()
   button('back').onclick = () => home(true)
   button('hint').onclick = () => desk?.hint()
-  const putBack = button('return')
-  let returnPress: { id: number; x: number; y: number } | undefined
-  putBack.onpointerdown = event => {
-    if (event.pointerType !== 'touch' || !event.isPrimary) return
-    returnPress = { id: event.pointerId, x: event.clientX, y: event.clientY }
-  }
-  putBack.onpointercancel = () => { returnPress = undefined }
-  putBack.onpointerup = event => {
-    const press = returnPress
-    returnPress = undefined
-    if (press?.id === event.pointerId && Math.hypot(press.x - event.clientX, press.y - event.clientY) < 10) currentDesk.returnPiece()
-  }
-  putBack.onclick = () => { if (currentDesk.loose) currentDesk.returnPiece() }
+  afterDragControl(button('return'), () => { if (currentDesk.loose) currentDesk.returnPiece() })
   button('finish-edit').onclick = () => finished(art)
-  button('undo').onclick = () => {
+  afterDragControl(button('undo'), () => {
     desk?.returnPiece()
     setState(undo(scene, session.progress))
     desk?.sync()
     tell('已撤销上一次落贴或揭回。')
-  }
-  const page = async (delta: number) => {
-    const next = session.progress.page + delta
+  })
+  const page = async (next: number) => {
     if (changingPage || next < 0 || next >= scene.pages.length) return
     changingPage = true
     currentDesk.interrupt()
@@ -297,7 +357,13 @@ function workshop(art: Art, DeskClass: typeof Desk) {
       await loadStickerPage(scene, next, 'high')
       if (desk !== currentDesk) return
       currentDesk.interrupt()
-      setState({ ...session.progress, page: next, updatedAt: Date.now() })
+      const previousRegion = scene.pages[session.progress.page].region
+      const nextRegion = scene.pages[next].region
+      const focus = nextRegion && previousRegion !== nextRegion && currentDesk.area !== nextRegion
+      if (focus) currentDesk.focusArea(nextRegion, false)
+      if (next !== session.progress.page) setState({ ...session.progress, page: next, updatedAt: Date.now(),
+        ...(focus && { camera: currentDesk.camera }),
+      })
       currentDesk.sync()
       const loose = currentDesk.loose
       if (loose) el('work-note').textContent = `${loose.name}已暂放，拖向虚线轮廓即可调整。`
@@ -314,12 +380,19 @@ function workshop(art: Art, DeskClass: typeof Desk) {
       }
     }
   }
-  button('previous').onclick = () => void page(-1)
-  button('next').onclick = () => void page(1)
+  button('previous').onclick = () => void page(session.progress.page - 1)
+  button('next').onclick = () => void page(session.progress.page + 1)
+  if (regions) {
+    const areas = el<HTMLSelectElement>('region-select')
+    areas.onchange = () => currentDesk.focusArea(areas.value)
+    const sheets = el<HTMLSelectElement>('sheet-select')
+    sheets.onchange = () => void page(Number(sheets.value))
+  }
   button('zoom-in').onclick = () => desk?.changeZoom(1)
   button('zoom-out').onclick = () => desk?.changeZoom(-1)
   button('zoom-reset').onclick = () => desk?.changeZoom(0)
   referenceDialog(scene)
+  wireRestart()
   if (!savingData()) window.setTimeout(() => {
     if (desk !== currentDesk) return
     const state = session.progress
@@ -334,6 +407,7 @@ function referenceDialog(scene: Scene) {
   const img = scroll.querySelector('img')!
   let zoom = 1
   let sharper = false
+  const maxZoom = scene.regions ? 7 : 3
   let pan: { id: number; x: number; y: number; left: number; top: number } | undefined
   img.draggable = false
 
@@ -363,11 +437,11 @@ function referenceDialog(scene: Scene) {
   scroll.onlostpointercapture = finishPan
   dialog.addEventListener('close', () => finishPan())
 
-  const change = (next: number) => {
+  const change = (next: number, focus?: { x: number; y: number }) => {
     finishPan()
     const x = (scroll.scrollLeft + scroll.clientWidth / 2) / zoom
     const y = (scroll.scrollTop + scroll.clientHeight / 2) / zoom
-    zoom = Math.max(1, Math.min(next, 3))
+    zoom = Math.max(1, Math.min(next, maxZoom))
     if (zoom > 1 && !sharper) {
       sharper = true
       const full = new Image()
@@ -376,20 +450,28 @@ function referenceDialog(scene: Scene) {
     }
     img.style.width = `${zoom * 100}%`
     scroll.classList.toggle('reference-zoomed', zoom > 1)
-    scroll.scrollLeft = x * zoom - scroll.clientWidth / 2
-    scroll.scrollTop = y * zoom - scroll.clientHeight / 2
+    scroll.scrollLeft = (focus ? img.clientWidth * focus.x : x * zoom) - scroll.clientWidth / 2
+    scroll.scrollTop = (focus ? img.clientHeight * focus.y : y * zoom) - scroll.clientHeight / 2
     el('reference-zoom').textContent = `${Math.round(zoom * 100)}%`
     button('reference-out').disabled = zoom === 1
-    button('reference-in').disabled = zoom === 3
+    button('reference-in').disabled = zoom === maxZoom
   }
   button('reference').onclick = () => {
     desk?.beforeDialog()
     dialog.showModal()
+    if (scene.regions) button('reference-region').disabled = !desk?.area
     change(zoom)
     button('reference-close').focus()
   }
   button('reference-in').onclick = () => change(zoom + .5)
   button('reference-out').onclick = () => change(zoom - .5)
+  if (scene.regions) button('reference-region').onclick = () => {
+    const area = scene.regions?.find(region => region.id === desk?.area)?.bounds
+    if (!area) return
+    change(Math.min(scene.width / area.width, scene.height / area.height) * .87, {
+      x: (area.x + area.width / 2) / scene.width, y: (area.y + area.height / 2) / scene.height,
+    })
+  }
   button('reference-close').onclick = () => dialog.close()
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close()
@@ -410,6 +492,7 @@ function workInFrame(scene: Scene, canvasId = 'actual-work') {
 
 function finished(art: Art) {
   const { scene, progress: state } = active
+  const canRestart = scene.id === 'grocery'
   navigate('finished', `
     <header class="masthead"><div class="site-width mast-inner">
       <button class="btn quiet" id="back">${icon('back')}<span>套装</span></button>
@@ -420,13 +503,15 @@ function finished(art: Art) {
       <div class="finish-copy"><h1 tabindex="-1" id="finish-title">${scene.finishTitle}</h1><p>你贴好了全部 ${scene.pieces.length} 片贴纸。</p>
         <button class="btn primary" id="collect">${icon('album')}${state.collectedAt ? '打开贴纸册' : '收进贴纸册'}</button>
         <button class="btn quiet" id="edit">继续调整</button>
+        ${canRestart ? restartMarkup : ''}
         ${saveMarkup}
       </div>
-    </main>`)
+    </main>${canRestart ? restartDialog : ''}`)
   drawWork(el<HTMLCanvasElement>('actual-work'), art, state)
   button('back').onclick = () => home(true)
   button('album').onclick = album
   button('edit').onclick = () => void enter(true)
+  wireRestart()
   button('collect').onclick = () => {
     if (!state.collectedAt) setState({ ...state, collectedAt: Date.now(), updatedAt: Date.now() })
     album()

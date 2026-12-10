@@ -1,23 +1,27 @@
 export type Point = { x: number; y: number }
 export type Rect = Point & { width: number; height: number }
 export type Transform = Point & { scale: number }
+export type Camera = Transform & { region?: string }
+type Region = { id: string; label: string; bounds: Rect }
 export type Piece = {
   id: string; name: string; image: string; width: number; height: number
   target: number[]; anchor: number[]; layer: number; requires: string[]
-  page: number; sheet: number[]; pick: number[]; tolerance?: number; snapLimit?: number
+  page: number; sheet: number[]; pick: number[]; tolerance?: number; snapLimit?: number; region?: string
 }
 type SceneData = {
   id: string; version: number; name: string; width: number; height: number
   cover: string; reference: string; base: string
-  pages: { id: string; label: string; width: number; height: number }[]
+  pages: { id: string; label: string; width: number; height: number; region?: string }[]
   pieces: Piece[]
+  regions?: Region[]
 }
 type Atlas = { file: string; parts: Record<string, number[] | undefined> }
 type Copy = { title: string[]; subtitle: string; description: string; coverAlt: string; finishTitle: string }
+type Upgrade = { fromVersion: number; migrate: (progress: Progress) => Progress }
 
-export function defineScene(data: SceneData, directory: string, atlases: Atlas[], copy: Copy) {
+export function defineScene(data: SceneData, directory: string, atlases: Atlas[], copy: Copy, upgrades: Upgrade[] = []) {
   return {
-    ...data, ...copy, atlases,
+    ...data, ...copy, atlases, upgrades, maxZoom: data.regions ? 14 : 3.5,
     byId: new Map(data.pieces.map(piece => [piece.id, piece])),
     layers: [...data.pieces].sort((a, b) => a.layer - b.layer),
     asset: (file: string) => `${import.meta.env.BASE_URL}${directory}/${file}`,
@@ -63,7 +67,7 @@ export function covering(scene: Scene, piece: Piece, placed: ReadonlySet<string>
 export type Action = { id: string; kind: 'place' | 'remove' }
 export type Progress = {
   placed: string[]; history: Action[]; page: number; completedAt: number | null
-  collectedAt: number | null; updatedAt: number
+  collectedAt: number | null; updatedAt: number; camera?: Camera
 }
 export const fresh = (): Progress => ({ placed: [], history: [], page: 0, completedAt: null, collectedAt: null, updatedAt: 0 })
 
@@ -115,6 +119,13 @@ export function restore(scene: Scene, raw: Partial<Progress> | undefined): Progr
   }
   const time = typeof raw.updatedAt === 'number' && Number.isFinite(raw.updatedAt) ? raw.updatedAt : 0
   const completedAt = rebuilt.placed.length === scene.pieces.length ? raw.completedAt || time || 1 : null
+  const camera = raw.camera
+  const view = scene.regions && camera && [camera.x, camera.y, camera.scale].every(Number.isFinite) ? {
+    x: clamp(camera.x, 0, scene.width), y: clamp(camera.y, 0, scene.height),
+    scale: clamp(camera.scale, 1, scene.maxZoom),
+    region: scene.regions.find(region => region.id === camera.region)?.id,
+  } : undefined
   return { ...rebuilt, page: Number.isInteger(raw.page) ? clamp(raw.page!, 0, scene.pages.length - 1) : 0,
-    updatedAt: time, completedAt, collectedAt: completedAt && raw.collectedAt ? raw.collectedAt : null }
+    updatedAt: time, completedAt, collectedAt: completedAt && raw.collectedAt ? raw.collectedAt : null,
+    ...(view && { camera: view }) }
 }

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "assets:build": "node scripts/art.mjs && node scripts/flower-art.mjs && node scripts/pack-assets.mjs",
+    "assets:build": "node scripts/art.mjs && node scripts/flower-art.mjs && node scripts/grocery-art.mjs && node scripts/pack-assets.mjs",
     "assets:check": "node scripts/check-assets.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",

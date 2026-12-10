@@ -11,9 +11,9 @@ export class Player {
 
   constructor(readonly page: Page, readonly mobile: boolean, private kit = scene) {}
 
-  async start({ navigate = true } = {}) {
+  async start({ navigate = true, label = '开始贴' } = {}) {
     if (navigate) await this.page.goto('./')
-    await this.page.getByRole('button', { name: '开始贴' }).click()
+    await this.page.getByRole('button', { name: label }).click()
     await expect(this.page.locator('#board-window')).toBeVisible()
     await this.page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     if (this.mobile) this.touch = await this.page.context().newCDPSession(this.page)

@@ -4,7 +4,7 @@ import { Painter } from './stage'
 import { followTweezers, type TweezerPose } from './tweezers'
 import {
   add, clamp, contains, covering, distance, fit, forward, heldTop, inverse,
-  midpoint, mix, point, snap, withinSnap, type Action, type Piece, type Point, type Progress, type Rect, type Transform,
+  midpoint, mix, point, snap, withinSnap, type Action, type Camera, type Piece, type Point, type Progress, type Rect, type Transform,
 } from './scene'
 
 type Rest = { piece: Piece; at: Point }
@@ -22,6 +22,7 @@ type Hooks = {
   act: (action: Action) => void
   tell: (message: string, notice?: BoardNotice) => void
   change: () => void
+  rememberCamera: (camera: Camera) => void
 }
 
 const emptyRect = { x: 0, y: 0, width: 1, height: 1 }
@@ -38,6 +39,7 @@ export class Desk {
   private study: Point
   private center: Point
   private zoom = 1
+  private region?: string
   private rest?: Rest
   private gesture?: Gesture
   private pointers = new Map<number, Point>()
@@ -55,8 +57,11 @@ export class Desk {
   constructor(private shell: HTMLElement, private boardWindow: HTMLElement, private sheetWindow: HTMLElement,
     layer: HTMLDivElement, private art: Art, private hooks: Hooks) {
     this.study = { x: art.scene.width / 2, y: art.scene.height / 2 }
-    this.center = this.study
-    this.painter = new Painter(layer, [this.paintBase, this.paintStatic, this.paintActive])
+    const camera = hooks.progress().camera
+    this.center = camera ? { x: camera.x, y: camera.y } : this.study
+    this.zoom = camera?.scale ?? 1
+    this.region = camera?.region
+    this.painter = new Painter(layer, [this.paintBase, this.paintBoard, this.paintSheet, this.paintActive])
     const signal = this.api.signal
     shell.addEventListener('pointerdown', this.down, { signal })
     shell.addEventListener('pointermove', this.move, { signal })
@@ -77,6 +82,8 @@ export class Desk {
 
   get magnification() { return this.zoom }
   get loose() { return this.rest?.piece }
+  get area() { return this.region ?? '' }
+  get camera(): Camera { return { ...this.center, scale: this.zoom, region: this.region } }
 
   private rect(element: HTMLElement, origin: DOMRect): Rect {
     const rect = element.getBoundingClientRect()
@@ -121,8 +128,8 @@ export class Desk {
     }
     const { x, y, width, height } = this.boardRect
     const scale = this.home.scale * this.zoom
-    const marginX = Math.min(scene.width / 2, width / 2 / scale)
-    const marginY = Math.min(scene.height / 2, height / 2 / scale)
+    const marginX = Math.min(scene.width / 2, width * (scene.regions ? .34 : .5) / scale)
+    const marginY = Math.min(scene.height / 2, height * (scene.regions ? .34 : .5) / scale)
     this.center = {
       x: clamp(Number.isFinite(this.center.x) ? this.center.x : this.study.x, marginX, scene.width - marginX),
       y: clamp(Number.isFinite(this.center.y) ? this.center.y : this.study.y, marginY, scene.height - marginY),
@@ -132,10 +139,31 @@ export class Desk {
 
   changeZoom(direction: number) {
     this.interrupt()
-    this.zoom = direction ? clamp(this.zoom * (direction > 0 ? 1.32 : 1 / 1.32), 1, 3.5) : 1
-    if (this.zoom === 1) this.center = this.study
+    this.zoom = direction ? clamp(this.zoom * (direction > 0 ? 1.32 : 1 / 1.32), 1, this.art.scene.maxZoom) : 1
+    if (this.zoom === 1) this.region = undefined
+    this.updateCamera()
+  }
+
+  focusArea(id: string, remember = true) {
+    this.interrupt()
+    const region = this.art.scene.regions?.find(entry => entry.id === id)
+    if (!region) return this.changeZoom(0)
+    const { x, y, width, height } = region.bounds
+    const { width: viewWidth, height: viewHeight } = this.boardRect
+    this.center = { x: x + width / 2, y: y + height / 2 }
+    this.zoom = clamp(Math.min(viewWidth / width, viewHeight / height) * .99 / this.home.scale, 1, this.art.scene.maxZoom)
+    this.region = region.id
+    this.updateCamera(remember)
+  }
+
+  private rememberCamera() {
+    if (this.art.scene.regions) this.hooks.rememberCamera(this.camera)
+  }
+
+  private updateCamera(remember = true) {
     this.positionCamera()
-    this.painter.redraw(true)
+    this.painter.moveCamera()
+    if (remember) this.rememberCamera()
     this.hooks.change()
   }
 
@@ -199,10 +227,14 @@ export class Desk {
     return action?.kind === 'hold' && action.lift ? action.hit : undefined
   }
 
-  private paintStatic = (g: CanvasRenderingContext2D) => {
+  private paintBoard = (g: CanvasRenderingContext2D) => {
     const inHand = this.lifted()
     const skip = this.settling?.entry.piece.id ?? (inHand?.origin === 'board' ? inHand.piece.id : undefined)
-    within(g, this.boardRect, ctx => paintPlaced(ctx, this.art, this.placed, this.board, skip))
+    within(g, this.boardRect, ctx => paintPlaced(ctx, this.art, this.placed, this.board, skip, this.boardRect))
+  }
+
+  private paintSheet = (g: CanvasRenderingContext2D) => {
+    const inHand = this.lifted()
     within(g, this.sheetRect, ctx => {
       for (const entry of this.sheetItems) {
         const id = entry.piece.id
@@ -278,9 +310,10 @@ export class Desk {
   }
 
   private down = (event: PointerEvent) => {
-    if (event.button !== 0 || (event.target as Element).closest('button, a, input')) return
+    if (event.button !== 0 || (event.target as Element).closest('button, a, input, select, label')) return
     event.preventDefault()
     const p = this.local(event)
+    if (!contains(this.boardRect, p) && !contains(this.sheetRect, p)) return
     this.pointers.set(event.pointerId, p)
     this.shell.setPointerCapture(event.pointerId)
     if (this.pointers.size > 1) {
@@ -317,7 +350,7 @@ export class Desk {
       }
       const neutral = touch ? (p.x < this.boardRect.x + this.boardRect.width / 2 ? -.49 : .49) : -.46
       this.gesture = { kind: 'hold', hit, start: p, last: p, touch, neutral, pose: { angle: neutral, shift: 0 } }
-    } else if (this.boardContains(p) && this.zoom > 1) {
+    } else if (contains(this.boardRect, p) && this.zoom > 1) {
       this.gesture = { kind: 'pan', start: p, center: this.center }
     }
   }
@@ -330,21 +363,22 @@ export class Desk {
     if (!motion) return
     if (motion.kind === 'pinch') {
       const [first, second] = [...this.pointers.values()]
-      this.zoom = clamp(motion.scale * distance(first, second) / motion.length, 1, 3.5)
+      this.zoom = clamp(motion.scale * distance(first, second) / motion.length, 1, this.art.scene.maxZoom)
+      if (this.zoom === 1) this.region = undefined
       const mid = midpoint(first, second)
       const { x, y, width, height } = this.boardRect
       const scale = this.home.scale * this.zoom
       this.center = { x: motion.focus.x - (mid.x - x - width / 2) / scale, y: motion.focus.y - (mid.y - y - height / 2) / scale }
       this.positionCamera()
       this.hooks.change()
-      this.painter.redraw(true)
+      this.painter.moveCamera()
       return
     }
     if (this.primary !== event.pointerId) return
     if (motion.kind === 'pan') {
       this.center = { x: motion.center.x + (motion.start.x - p.x) / this.board.scale, y: motion.center.y + (motion.start.y - p.y) / this.board.scale }
       this.positionCamera()
-      this.painter.redraw(true)
+      this.painter.moveCamera()
       return
     }
     this.drag(motion, p)
@@ -367,7 +401,10 @@ export class Desk {
     motion.pose = followTweezers(motion.pose, { x: p.x - motion.last.x, y: p.y - motion.last.y },
       motion.neutral, motion.touch, this.reduced.matches)
     const liftDistance = clamp(peel * 1.5, 0, 1)
-    const tip = { x: p.x + motion.pose.shift * liftDistance, y: p.y - (motion.touch ? 29 * liftDistance : 0) }
+    const tip = {
+      x: p.x + motion.pose.shift * liftDistance * (this.art.scene.regions ? 1 - eased : 1),
+      y: p.y - (motion.touch ? 29 * liftDistance : 0),
+    }
     motion.last = p
     motion.lift = { piece: hit.piece, top: heldTop(tip, hit.grip, scale), scale, tip, peel: hit.origin === 'sheet' ? peel : 1,
       direction: motion.direction, touch: motion.touch, angle: motion.pose.angle }
@@ -385,7 +422,10 @@ export class Desk {
   private up = (event: PointerEvent) => {
     if (!this.pointers.delete(event.pointerId)) return
     const motion = this.gesture
-    if (motion?.kind === 'pinch') this.gesture = undefined
+    if (motion?.kind === 'pinch' || motion?.kind === 'pan' && this.primary === event.pointerId) {
+      this.gesture = undefined
+      this.rememberCamera()
+    }
     if (this.primary !== event.pointerId) return
     this.primary = undefined
     const p = this.local(event)
@@ -461,6 +501,7 @@ export class Desk {
 
   interrupt = () => {
     const hadLift = this.lifted()
+    if (this.gesture?.kind === 'pan' || this.gesture?.kind === 'pinch') this.rememberCamera()
     this.gesture = undefined
     this.primary = undefined
     const ids = [...this.pointers.keys()]

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { bakery as scene } from './kits'
+import { bakery as scene, grocery } from './kits'
+import { upgradeIsland } from './grocery/upgrade'
 import { commit, fit, forward, fresh, heldTop, inverse, restore, snap, undo } from './scene'
 
 const { byId } = scene
@@ -47,6 +48,37 @@ describe('坐标与放置', () => {
 })
 
 describe('确认状态', () => {
+  it('升级已收藏的杂货铺时保留完成标记和所有贴纸', () => {
+    const old = { ...fresh(), placed: grocery.pieces.filter(piece => !piece.id.startsWith('person-')).map(piece => piece.id),
+      completedAt: 80, collectedAt: 90 }
+    const upgraded = restore(grocery, grocery.upgrades.find(upgrade => upgrade.fromVersion === 3)!.migrate(old))
+    expect(upgraded.placed).toHaveLength(grocery.pieces.length)
+    expect(upgraded.completedAt).toBe(80)
+    expect(upgraded.collectedAt).toBe(90)
+  })
+
+  it('旧版已揭掉的苹果篮不会因临时补纸衬而留下挡件', () => {
+    const history = [
+      { id: 'island-crate-1', kind: 'place' }, { id: 'offer-1', kind: 'place' },
+      { id: 'offer-1', kind: 'remove' }, { id: 'island-crate-1', kind: 'remove' },
+      { id: 'front-counter', kind: 'place' },
+    ] as const
+    const current = restore(grocery, upgradeIsland({ ...fresh(), placed: ['front-counter'], history: [...history] }))
+    expect(current.placed).toEqual(['front-counter'])
+    expect(current.history.at(-1)).toEqual(history.at(-1))
+    expect(undo(grocery, current).placed).toEqual([])
+  })
+
+  it('按套装恢复区域视口，并限制过期或损坏的坐标', () => {
+    const camera = { x: 1650, y: 1105, scale: 4.12, region: 'counter' }
+    const state = { ...fresh(), page: 8, camera }
+    expect(restore(grocery, state)).toEqual(state)
+    expect(restore(grocery, { ...state, camera: { x: -50, y: 2900, scale: 200, region: 'unknown' } }).camera)
+      .toEqual({ x: 0, y: grocery.height, scale: grocery.maxZoom, region: undefined })
+    expect(restore(grocery, { ...state, camera: { ...camera, x: NaN } }).camera).toBeUndefined()
+    expect(restore(scene, state).camera).toBeUndefined()
+  })
+
   it('禁止重复放置或揭回载物，撤销按确认顺序执行', () => {
     const init = fresh()
     expect(commit(scene, init, { kind: 'place', id: tray.id })).toBe(init)

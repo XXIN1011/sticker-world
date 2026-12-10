@@ -40,18 +40,31 @@ export class SaveQueue {
     this.flag('loading')
     try {
       this.db = await open()
-      const record = await new Promise<Record | undefined>((resolve, reject) => {
-        const tx = this.db!.transaction(store, 'readonly')
-        const req = tx.objectStore(store).get(this.key)
-        req.onsuccess = () => resolve(req.result)
-        tx.onabort = () => reject(tx.error)
-      })
+      const record = await this.getRecord(this.key)
       this.revision = record?.revision ?? 0
-      this.flag(record ? 'saved' : 'idle')
-      return restore(this.scene, record?.progress)
+      let progress = record?.progress
+      if (!record) {
+        for (const upgrade of this.scene.upgrades) {
+          const legacy = await this.getRecord(`${this.scene.id}:${upgrade.fromVersion}`)
+          if (!legacy) continue
+          progress = upgrade.migrate(legacy.progress)
+          break
+        }
+      }
+      this.flag(progress ? 'saved' : 'idle')
+      return restore(this.scene, progress)
     } catch {
       this.flag('error')
     }
+  }
+
+  private getRecord(key: string) {
+    return new Promise<Record | undefined>((resolve, reject) => {
+      const tx = this.db!.transaction(store, 'readonly')
+      const req = tx.objectStore(store).get(key)
+      req.onsuccess = () => resolve(req.result)
+      tx.onabort = () => reject(tx.error)
+    })
   }
 
   enqueue(progress: Progress) {

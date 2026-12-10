@@ -1,0 +1,8238 @@
+{
+  "id": "grocery",
+  "version": 4,
+  "name": "巷口杂货铺·周末到货",
+  "width": 2160,
+  "height": 1800,
+  "cover": "cover.webp",
+  "base": "base.webp",
+  "reference": "reference.webp",
+  "regions": [
+    {
+      "id": "street",
+      "label": "店面与街沿",
+      "bounds": {
+        "x": 0,
+        "y": 839,
+        "width": 791,
+        "height": 954
+      }
+    },
+    {
+      "id": "candy",
+      "label": "饼干糖果高架",
+      "bounds": {
+        "x": 217,
+        "y": 172,
+        "width": 489,
+        "height": 514
+      }
+    },
+    {
+      "id": "grain",
+      "label": "粮油与干货",
+      "bounds": {
+        "x": 737,
+        "y": 187,
+        "width": 454,
+        "height": 506
+      }
+    },
+    {
+      "id": "cold",
+      "label": "双门饮料冷柜",
+      "bounds": {
+        "x": 1203,
+        "y": 195,
+        "width": 341,
+        "height": 495
+      }
+    },
+    {
+      "id": "daily",
+      "label": "文具与日杂墙",
+      "bounds": {
+        "x": 1534,
+        "y": 297,
+        "width": 515,
+        "height": 547
+      }
+    },
+    {
+      "id": "island",
+      "label": "中央促销岛台",
+      "bounds": {
+        "x": 633,
+        "y": 674,
+        "width": 693,
+        "height": 341
+      }
+    },
+    {
+      "id": "counter",
+      "label": "收银与打包台",
+      "bounds": {
+        "x": 1425,
+        "y": 752,
+        "width": 632,
+        "height": 612
+      }
+    },
+    {
+      "id": "stock",
+      "label": "到货与周转区",
+      "bounds": {
+        "x": 786,
+        "y": 890,
+        "width": 762,
+        "height": 655
+      }
+    }
+  ],
+  "pages": [
+    {
+      "id": "street",
+      "label": "店面与街沿",
+      "color": "#a84942",
+      "region": "street",
+      "width": 660,
+      "height": 462
+    },
+    {
+      "id": "candy-a",
+      "label": "糖果架 A · 高架与后排",
+      "color": "#a65c48",
+      "region": "candy",
+      "width": 660,
+      "height": 462
+    },
+    {
+      "id": "candy-b",
+      "label": "糖果架 B · 前排与罐盖",
+      "color": "#ab6e43",
+      "region": "candy",
+      "width": 660,
+      "height": 462
+    },
+    {
+      "id": "grain",
+      "label": "粮油与干货",
+      "color": "#927047",
+      "region": "grain",
+      "width": 660,
+      "height": 462
+    },
+    {
+      "id": "cold-a",
+      "label": "冷柜 A · 柜体与后排",
+      "color": "#4b7775",
+      "region": "cold",
+      "width": 660,
+      "height": 462
+    },
+    {
+      "id": "cold-b",
+      "label": "冷柜 B · 前排与柜门",
+      "color": "#527687",
+      "region": "cold",
+      "width": 660,
+      "height": 462
+    },
+    {
+      "id": "daily",
+      "label": "文具与挑货顾客",
+      "color": "#937652",
+      "region": "daily",
+      "width": 660,
+      "height": 462
+    },
+    {
+      "id": "island",
+      "label": "果蔬岛 · 木筐与散果",
+      "color": "#967343",
+      "region": "island",
+      "width": 660,
+      "height": 462
+    },
+    {
+      "id": "counter-a",
+      "label": "收银 A · 柜台与包材",
+      "color": "#567b60",
+      "region": "counter",
+      "width": 660,
+      "height": 462
+    },
+    {
+      "id": "counter-b",
+      "label": "收银 B · 收银员与台面",
+      "color": "#7b6e53",
+      "region": "counter",
+      "width": 660,
+      "height": 462
+    },
+    {
+      "id": "stock-a",
+      "label": "到货 A · 搬货人物与推车",
+      "color": "#986b44",
+      "region": "stock",
+      "width": 660,
+      "height": 462
+    },
+    {
+      "id": "stock-b",
+      "label": "到货 B · 开箱与清点",
+      "color": "#92604c",
+      "region": "stock",
+      "width": 660,
+      "height": 462
+    }
+  ],
+  "pieces": [
+    {
+      "id": "side-shop",
+      "name": "街沿切面与橱窗",
+      "image": "pieces/side-shop.png",
+      "layer": 80,
+      "target": [
+        39,
+        1005
+      ],
+      "width": 361,
+      "height": 547,
+      "page": 0,
+      "anchor": [
+        180,
+        426
+      ],
+      "requires": [],
+      "region": "street",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        89,
+        336,
+        0.3669
+      ],
+      "pick": [
+        130,
+        235
+      ]
+    },
+    {
+      "id": "threshold",
+      "name": "木门槛",
+      "image": "pieces/threshold.png",
+      "layer": 81,
+      "target": [
+        355,
+        1504
+      ],
+      "width": 344,
+      "height": 86,
+      "page": 0,
+      "anchor": [
+        172,
+        67
+      ],
+      "requires": [],
+      "region": "street",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        475,
+        113,
+        0.5834
+      ],
+      "pick": [
+        172,
+        46
+      ]
+    },
+    {
+      "id": "store-entry",
+      "name": "青漆门框",
+      "image": "pieces/store-entry.png",
+      "layer": 82,
+      "target": [
+        359,
+        1044
+      ],
+      "width": 336,
+      "height": 489,
+      "page": 0,
+      "anchor": [
+        168,
+        381
+      ],
+      "requires": [
+        "threshold"
+      ],
+      "region": "street",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        91.5,
+        126,
+        0.4104
+      ],
+      "pick": [
+        155,
+        44
+      ]
+    },
+    {
+      "id": "store-door-left",
+      "name": "半开的左扇玻璃门",
+      "image": "pieces/store-door-left.png",
+      "layer": 83,
+      "target": [
+        360,
+        1051
+      ],
+      "width": 167,
+      "height": 520,
+      "page": 0,
+      "anchor": [
+        83,
+        405
+      ],
+      "requires": [
+        "store-entry"
+      ],
+      "region": "street",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        202,
+        126,
+        0.386
+      ],
+      "pick": [
+        50,
+        421
+      ]
+    },
+    {
+      "id": "store-door-right",
+      "name": "半开的右扇玻璃门",
+      "image": "pieces/store-door-right.png",
+      "layer": 83,
+      "target": [
+        525,
+        1051
+      ],
+      "width": 167,
+      "height": 520,
+      "page": 0,
+      "anchor": [
+        83,
+        405
+      ],
+      "requires": [
+        "store-entry"
+      ],
+      "region": "street",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        276,
+        126,
+        0.386
+      ],
+      "pick": [
+        124,
+        426
+      ]
+    },
+    {
+      "id": "awning",
+      "name": "折纹条纹棚",
+      "image": "pieces/awning.png",
+      "layer": 84,
+      "target": [
+        44,
+        951
+      ],
+      "width": 662,
+      "height": 174,
+      "page": 0,
+      "anchor": [
+        332,
+        136
+      ],
+      "requires": [
+        "store-entry",
+        "side-shop"
+      ],
+      "region": "street",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        475,
+        52,
+        0.3032
+      ],
+      "pick": [
+        331,
+        92
+      ]
+    },
+    {
+      "id": "store-sign",
+      "name": "杂货铺长灯箱",
+      "image": "pieces/store-sign.png",
+      "layer": 85,
+      "target": [
+        131,
+        854
+      ],
+      "width": 487,
+      "height": 130,
+      "page": 0,
+      "anchor": [
+        243,
+        100
+      ],
+      "requires": [],
+      "region": "street",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        265,
+        380.5,
+        0.4121
+      ],
+      "pick": [
+        243,
+        69
+      ]
+    },
+    {
+      "id": "open-sign",
+      "name": "营业时间吊牌",
+      "image": "pieces/open-sign.png",
+      "layer": 86,
+      "target": [
+        611,
+        1256
+      ],
+      "width": 38,
+      "height": 32,
+      "page": 0,
+      "anchor": [
+        19,
+        25
+      ],
+      "requires": [
+        "store-door-right"
+      ],
+      "region": "street",
+      "size": "small",
+      "snapLimit": 10,
+      "tolerance": 6,
+      "sheet": [
+        611,
+        48,
+        1.3912
+      ],
+      "pick": [
+        19,
+        17
+      ]
+    },
+    {
+      "id": "welcome-mat",
+      "name": "迎客门垫",
+      "image": "pieces/welcome-mat.png",
+      "layer": 83,
+      "target": [
+        359,
+        1568
+      ],
+      "width": 281,
+      "height": 108,
+      "page": 0,
+      "anchor": [
+        141,
+        84
+      ],
+      "requires": [],
+      "region": "street",
+      "size": "medium",
+      "snapLimit": 27,
+      "tolerance": 4,
+      "sheet": [
+        426.5,
+        393.5,
+        0.3699
+      ],
+      "pick": [
+        140,
+        57
+      ]
+    },
+    {
+      "id": "street-bike",
+      "name": "带藤车篮的自行车",
+      "image": "pieces/street-bike.png",
+      "layer": 82,
+      "target": [
+        45,
+        1527
+      ],
+      "width": 392,
+      "height": 212,
+      "page": 0,
+      "anchor": [
+        196,
+        165
+      ],
+      "requires": [],
+      "region": "street",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        265,
+        290,
+        0.512
+      ],
+      "pick": [
+        207,
+        141
+      ]
+    },
+    {
+      "id": "umbrella-stand",
+      "name": "三把伞与搪瓷伞筒",
+      "image": "pieces/umbrella-stand.png",
+      "layer": 85,
+      "target": [
+        8,
+        1457
+      ],
+      "width": 119,
+      "height": 169,
+      "page": 0,
+      "anchor": [
+        59,
+        132
+      ],
+      "requires": [],
+      "region": "street",
+      "size": "medium",
+      "snapLimit": 30,
+      "tolerance": 4,
+      "sheet": [
+        509.5,
+        312.5,
+        0.615
+      ],
+      "pick": [
+        59,
+        90
+      ]
+    },
+    {
+      "id": "plant-by-door",
+      "name": "门口叶兰陶盆",
+      "image": "pieces/plant-by-door.png",
+      "layer": 83,
+      "target": [
+        646,
+        1509
+      ],
+      "width": 124,
+      "height": 153,
+      "page": 0,
+      "anchor": [
+        62,
+        118
+      ],
+      "requires": [],
+      "region": "street",
+      "size": "medium",
+      "snapLimit": 30,
+      "tolerance": 4,
+      "sheet": [
+        530,
+        199.5,
+        0.6793
+      ],
+      "pick": [
+        62,
+        113
+      ]
+    },
+    {
+      "id": "street-planter",
+      "name": "街沿香草花盆",
+      "image": "pieces/street-planter.png",
+      "layer": 83,
+      "target": [
+        114,
+        1514
+      ],
+      "width": 131,
+      "height": 122,
+      "page": 0,
+      "anchor": [
+        66,
+        94
+      ],
+      "requires": [],
+      "region": "street",
+      "size": "medium",
+      "snapLimit": 30,
+      "tolerance": 4,
+      "sheet": [
+        426.5,
+        196,
+        0.7934
+      ],
+      "pick": [
+        65,
+        65
+      ]
+    },
+    {
+      "id": "small-pot",
+      "name": "小叶陶盆",
+      "image": "pieces/small-pot.png",
+      "layer": 84,
+      "target": [
+        255,
+        1524
+      ],
+      "width": 92,
+      "height": 98,
+      "page": 0,
+      "anchor": [
+        46,
+        76
+      ],
+      "requires": [],
+      "region": "street",
+      "size": "medium",
+      "snapLimit": 27,
+      "tolerance": 4,
+      "sheet": [
+        593.5,
+        300.5,
+        0.8154
+      ],
+      "pick": [
+        46,
+        53
+      ]
+    },
+    {
+      "id": "street-pointer",
+      "name": "折脚导购牌",
+      "image": "pieces/street-pointer.png",
+      "layer": 86,
+      "target": [
+        668,
+        1666
+      ],
+      "width": 108,
+      "height": 112,
+      "page": 0,
+      "anchor": [
+        54,
+        87
+      ],
+      "requires": [],
+      "region": "street",
+      "size": "medium",
+      "snapLimit": 30,
+      "tolerance": 4,
+      "sheet": [
+        419,
+        299.5,
+        0.8154
+      ],
+      "pick": [
+        54,
+        59
+      ]
+    },
+    {
+      "id": "bike-lock",
+      "name": "车锁与铜钥匙",
+      "image": "pieces/bike-lock.png",
+      "layer": 84,
+      "target": [
+        174,
+        1640
+      ],
+      "width": 29,
+      "height": 18,
+      "page": 0,
+      "anchor": [
+        15,
+        14
+      ],
+      "requires": [
+        "street-bike"
+      ],
+      "region": "street",
+      "size": "small",
+      "snapLimit": 10,
+      "tolerance": 6,
+      "sheet": [
+        608,
+        187,
+        1.8229
+      ],
+      "pick": [
+        13,
+        9
+      ]
+    },
+    {
+      "id": "street-poster",
+      "name": "橱窗周末告示",
+      "image": "pieces/street-poster.png",
+      "layer": 86,
+      "target": [
+        215,
+        1282
+      ],
+      "width": 46,
+      "height": 62,
+      "page": 0,
+      "anchor": [
+        23,
+        48
+      ],
+      "requires": [
+        "side-shop"
+      ],
+      "region": "street",
+      "size": "small",
+      "snapLimit": 17,
+      "tolerance": 6,
+      "sheet": [
+        338.5,
+        53.5,
+        0.896
+      ],
+      "pick": [
+        23,
+        33
+      ]
+    },
+    {
+      "id": "bike-parcel",
+      "name": "车篮信件",
+      "image": "pieces/bike-parcel.png",
+      "layer": 84,
+      "target": [
+        323,
+        1598
+      ],
+      "width": 40,
+      "height": 29,
+      "page": 0,
+      "anchor": [
+        20,
+        22
+      ],
+      "requires": [
+        "street-bike"
+      ],
+      "region": "street",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        611,
+        99,
+        1.3216
+      ],
+      "pick": [
+        20,
+        15
+      ]
+    },
+    {
+      "id": "door-bell",
+      "name": "门上的铃扣",
+      "image": "pieces/door-bell.png",
+      "layer": 85,
+      "target": [
+        391,
+        1159
+      ],
+      "width": 24,
+      "height": 31,
+      "page": 0,
+      "anchor": [
+        13,
+        24
+      ],
+      "requires": [
+        "store-door-left"
+      ],
+      "region": "street",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        338,
+        117,
+        1.7053
+      ],
+      "pick": [
+        12,
+        16
+      ]
+    },
+    {
+      "id": "window-hours",
+      "name": "门边手写小牌",
+      "image": "pieces/window-hours.png",
+      "layer": 86,
+      "target": [
+        342,
+        1312
+      ],
+      "width": 34,
+      "height": 46,
+      "page": 0,
+      "anchor": [
+        17,
+        35
+      ],
+      "requires": [
+        "side-shop"
+      ],
+      "region": "street",
+      "size": "small",
+      "snapLimit": 13,
+      "tolerance": 6,
+      "sheet": [
+        337.5,
+        179,
+        1.1492
+      ],
+      "pick": [
+        17,
+        24
+      ]
+    },
+    {
+      "id": "umbrella-tag",
+      "name": "伞柄上的名牌",
+      "image": "pieces/umbrella-tag.png",
+      "layer": 86,
+      "target": [
+        61,
+        1500
+      ],
+      "width": 22,
+      "height": 33,
+      "page": 0,
+      "anchor": [
+        11,
+        25
+      ],
+      "requires": [
+        "umbrella-stand"
+      ],
+      "region": "street",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        505.5,
+        400,
+        1.6019
+      ],
+      "pick": [
+        11,
+        17
+      ]
+    },
+    {
+      "id": "street-receipt",
+      "name": "掉在门槛边的纸条",
+      "image": "pieces/street-receipt.png",
+      "layer": 85,
+      "target": [
+        639,
+        1612
+      ],
+      "width": 27,
+      "height": 17,
+      "page": 0,
+      "anchor": [
+        14,
+        13
+      ],
+      "requires": [],
+      "region": "street",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        611,
+        144.5,
+        1.9579
+      ],
+      "pick": [
+        13,
+        9
+      ]
+    },
+    {
+      "id": "candy-shelf",
+      "name": "胡桃木四层高架",
+      "image": "pieces/candy-shelf.png",
+      "layer": 4,
+      "target": [
+        232,
+        187
+      ],
+      "width": 459,
+      "height": 484,
+      "page": 1,
+      "anchor": [
+        229,
+        396
+      ],
+      "requires": [],
+      "region": "candy",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        145.5,
+        152.5,
+        0.5313
+      ],
+      "pick": [
+        55,
+        329
+      ]
+    },
+    {
+      "id": "grain-shelf",
+      "name": "粮油木架",
+      "image": "pieces/grain-shelf.png",
+      "layer": 4,
+      "target": [
+        752,
+        202
+      ],
+      "width": 424,
+      "height": 476,
+      "page": 3,
+      "anchor": [
+        212,
+        386
+      ],
+      "requires": [],
+      "region": "grain",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        138.5,
+        151.5,
+        0.5402
+      ],
+      "pick": [
+        51,
+        324
+      ]
+    },
+    {
+      "id": "fridge-shell",
+      "name": "双门立式空冷柜",
+      "image": "pieces/fridge-shell.png",
+      "layer": 4,
+      "target": [
+        1218,
+        210
+      ],
+      "width": 311,
+      "height": 465,
+      "page": 4,
+      "anchor": [
+        156,
+        377
+      ],
+      "requires": [],
+      "region": "cold",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        121.5,
+        168,
+        0.6137
+      ],
+      "pick": [
+        155,
+        232
+      ]
+    },
+    {
+      "id": "candy-rear-1-1",
+      "name": "柑皮脆饼方铁盒",
+      "image": "pieces/candy-rear-1-1.png",
+      "layer": 12,
+      "target": [
+        270,
+        319
+      ],
+      "width": 40,
+      "height": 39,
+      "page": 1,
+      "anchor": [
+        21,
+        29
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        167.5,
+        334.5,
+        2.2386
+      ],
+      "pick": [
+        20,
+        20
+      ]
+    },
+    {
+      "id": "candy-rear-1-2",
+      "name": "花纹奶油饼干铁盒",
+      "image": "pieces/candy-rear-1-2.png",
+      "layer": 12,
+      "target": [
+        366,
+        322
+      ],
+      "width": 37,
+      "height": 36,
+      "page": 1,
+      "anchor": [
+        19,
+        28
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        266.5,
+        334.5,
+        2.4201
+      ],
+      "pick": [
+        18,
+        19
+      ]
+    },
+    {
+      "id": "candy-rear-1-3",
+      "name": "盐粒饼干纸盒",
+      "image": "pieces/candy-rear-1-3.png",
+      "layer": 12,
+      "target": [
+        461,
+        316
+      ],
+      "width": 34,
+      "height": 43,
+      "page": 1,
+      "anchor": [
+        18,
+        34
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        601,
+        68.5,
+        2.0824
+      ],
+      "pick": [
+        17,
+        22
+      ]
+    },
+    {
+      "id": "candy-rear-1-4",
+      "name": "燕麦小方罐",
+      "image": "pieces/candy-rear-1-4.png",
+      "layer": 12,
+      "target": [
+        555,
+        325
+      ],
+      "width": 36,
+      "height": 33,
+      "page": 1,
+      "anchor": [
+        18,
+        25
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        517.5,
+        164,
+        2.4873
+      ],
+      "pick": [
+        18,
+        17
+      ]
+    },
+    {
+      "id": "candy-rear-2-1",
+      "name": "黑糖方铁盒",
+      "image": "pieces/candy-rear-2-1.png",
+      "layer": 15,
+      "target": [
+        270,
+        409
+      ],
+      "width": 40,
+      "height": 40,
+      "page": 1,
+      "anchor": [
+        21,
+        31
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        68.5,
+        335.5,
+        2.2386
+      ],
+      "pick": [
+        20,
+        21
+      ]
+    },
+    {
+      "id": "candy-rear-2-2",
+      "name": "山茶图案饼干盒",
+      "image": "pieces/candy-rear-2-2.png",
+      "layer": 15,
+      "target": [
+        366,
+        412
+      ],
+      "width": 36,
+      "height": 37,
+      "page": 1,
+      "anchor": [
+        18,
+        29
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        320.5,
+        68.5,
+        2.4201
+      ],
+      "pick": [
+        18,
+        20
+      ]
+    },
+    {
+      "id": "candy-rear-2-3",
+      "name": "条纹可可饼方铁盒",
+      "image": "pieces/candy-rear-2-3.png",
+      "layer": 15,
+      "target": [
+        458,
+        407
+      ],
+      "width": 40,
+      "height": 42,
+      "page": 1,
+      "anchor": [
+        21,
+        32
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        363.5,
+        266.5,
+        2.132
+      ],
+      "pick": [
+        20,
+        22
+      ]
+    },
+    {
+      "id": "candy-rear-2-4",
+      "name": "松子酥铁盒",
+      "image": "pieces/candy-rear-2-4.png",
+      "layer": 15,
+      "target": [
+        553,
+        409
+      ],
+      "width": 39,
+      "height": 40,
+      "page": 1,
+      "anchor": [
+        19,
+        31
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        320.5,
+        167.5,
+        2.2386
+      ],
+      "pick": [
+        19,
+        21
+      ]
+    },
+    {
+      "id": "candy-rear-3-1",
+      "name": "带挂孔的雾蓝牛奶糖软袋",
+      "image": "pieces/candy-rear-3-1.png",
+      "layer": 18,
+      "target": [
+        270,
+        477
+      ],
+      "width": 39,
+      "height": 51,
+      "page": 1,
+      "anchor": [
+        19,
+        40
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        534,
+        341.5,
+        1.7558
+      ],
+      "pick": [
+        19,
+        27
+      ]
+    },
+    {
+      "id": "candy-rear-3-2",
+      "name": "草莓夹心饼纸盒",
+      "image": "pieces/candy-rear-3-2.png",
+      "layer": 18,
+      "target": [
+        361,
+        498
+      ],
+      "width": 46,
+      "height": 43,
+      "page": 1,
+      "anchor": [
+        24,
+        34
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        418.5,
+        65.5,
+        1.9466
+      ],
+      "pick": [
+        23,
+        23
+      ]
+    },
+    {
+      "id": "candy-rear-3-3",
+      "name": "吊挂的青梅软糖袋",
+      "image": "pieces/candy-rear-3-3.png",
+      "layer": 18,
+      "target": [
+        458,
+        480
+      ],
+      "width": 40,
+      "height": 48,
+      "page": 1,
+      "anchor": [
+        21,
+        37
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        453,
+        259.5,
+        1.8655
+      ],
+      "pick": [
+        20,
+        25
+      ]
+    },
+    {
+      "id": "candy-rear-3-4",
+      "name": "开口的薄荷糖纸盒",
+      "image": "pieces/candy-rear-3-4.png",
+      "layer": 18,
+      "target": [
+        549,
+        498
+      ],
+      "width": 46,
+      "height": 43,
+      "page": 1,
+      "anchor": [
+        24,
+        34
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        418.5,
+        158.5,
+        1.9466
+      ],
+      "pick": [
+        23,
+        22
+      ]
+    },
+    {
+      "id": "candy-rear-4-1",
+      "name": "香葱饼干分享装",
+      "image": "pieces/candy-rear-4-1.png",
+      "layer": 21,
+      "target": [
+        270,
+        587
+      ],
+      "width": 40,
+      "height": 42,
+      "page": 1,
+      "anchor": [
+        21,
+        32
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        363.5,
+        365.5,
+        2.132
+      ],
+      "pick": [
+        20,
+        22
+      ]
+    },
+    {
+      "id": "candy-rear-4-2",
+      "name": "焦糖威化纸盒",
+      "image": "pieces/candy-rear-4-2.png",
+      "layer": 21,
+      "target": [
+        366,
+        587
+      ],
+      "width": 36,
+      "height": 43,
+      "page": 1,
+      "anchor": [
+        18,
+        34
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        453,
+        358.5,
+        2.0824
+      ],
+      "pick": [
+        18,
+        23
+      ]
+    },
+    {
+      "id": "candy-rear-4-3",
+      "name": "海盐曲奇扁铁盒",
+      "image": "pieces/candy-rear-4-3.png",
+      "layer": 21,
+      "target": [
+        458,
+        594
+      ],
+      "width": 42,
+      "height": 34,
+      "page": 1,
+      "anchor": [
+        21,
+        27
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        544.5,
+        251,
+        2.132
+      ],
+      "pick": [
+        21,
+        18
+      ]
+    },
+    {
+      "id": "candy-rear-4-4",
+      "name": "紫苏糖补充袋",
+      "image": "pieces/candy-rear-4-4.png",
+      "layer": 21,
+      "target": [
+        550,
+        584
+      ],
+      "width": 43,
+      "height": 46,
+      "page": 1,
+      "anchor": [
+        22,
+        35
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        514.5,
+        68.5,
+        1.9466
+      ],
+      "pick": [
+        21,
+        24
+      ]
+    },
+    {
+      "id": "candy-rear-label",
+      "name": "方盒价签",
+      "image": "pieces/candy-rear-label.png",
+      "layer": 36,
+      "target": [
+        322,
+        366
+      ],
+      "width": 20,
+      "height": 11,
+      "page": 1,
+      "anchor": [
+        10,
+        7
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        533.5,
+        414.5,
+        3.3866
+      ],
+      "pick": [
+        10,
+        5
+      ]
+    },
+    {
+      "id": "candy-shelf-note",
+      "name": "甜食补货小卡",
+      "image": "pieces/candy-shelf-note.png",
+      "layer": 38,
+      "target": [
+        625,
+        321
+      ],
+      "width": 21,
+      "height": 15,
+      "page": 1,
+      "anchor": [
+        10,
+        12
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        57.5,
+        414,
+        3.2253
+      ],
+      "pick": [
+        10,
+        8
+      ]
+    },
+    {
+      "id": "candy-front-1-1",
+      "name": "柠檬糖圆罐",
+      "image": "pieces/candy-front-1-1.png",
+      "layer": 39,
+      "target": [
+        295,
+        344
+      ],
+      "width": 27,
+      "height": 26,
+      "page": 2,
+      "anchor": [
+        13,
+        19
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        211,
+        194.5,
+        4.1253
+      ],
+      "pick": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "candy-front-1-2",
+      "name": "乌梅糖玻璃罐",
+      "image": "pieces/candy-front-1-2.png",
+      "layer": 39,
+      "target": [
+        385,
+        338
+      ],
+      "width": 34,
+      "height": 33,
+      "page": 2,
+      "anchor": [
+        18,
+        25
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        211,
+        77,
+        3.276
+      ],
+      "pick": [
+        17,
+        17
+      ]
+    },
+    {
+      "id": "candy-front-1-3",
+      "name": "奶油糖纸袋",
+      "image": "pieces/candy-front-1-3.png",
+      "layer": 39,
+      "target": [
+        490,
+        326
+      ],
+      "width": 46,
+      "height": 46,
+      "page": 2,
+      "anchor": [
+        24,
+        35
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        90,
+        78.5,
+        2.4214
+      ],
+      "pick": [
+        23,
+        24
+      ]
+    },
+    {
+      "id": "candy-front-1-4",
+      "name": "薄荷糖小包",
+      "image": "pieces/candy-front-1-4.png",
+      "layer": 39,
+      "target": [
+        583,
+        346
+      ],
+      "width": 27,
+      "height": 23,
+      "page": 2,
+      "anchor": [
+        13,
+        18
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        453,
+        177,
+        4.1253
+      ],
+      "pick": [
+        13,
+        12
+      ]
+    },
+    {
+      "id": "candy-front-2-1",
+      "name": "红色圆饼干罐",
+      "image": "pieces/candy-front-2-1.png",
+      "layer": 42,
+      "target": [
+        311,
+        436
+      ],
+      "width": 27,
+      "height": 24,
+      "page": 2,
+      "anchor": [
+        13,
+        18
+      ],
+      "requires": [
+        "candy-rear-2-1"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        332,
+        183.5,
+        4.1253
+      ],
+      "pick": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "candy-front-2-2",
+      "name": "薄荷糖圆铁盒",
+      "image": "pieces/candy-front-2-2.png",
+      "layer": 42,
+      "target": [
+        404,
+        432
+      ],
+      "width": 29,
+      "height": 29,
+      "page": 2,
+      "anchor": [
+        15,
+        22
+      ],
+      "requires": [
+        "candy-rear-2-2"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        90,
+        199.5,
+        3.8408
+      ],
+      "pick": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "candy-front-2-3",
+      "name": "开盖的散装糖罐",
+      "image": "pieces/candy-front-2-3.png",
+      "layer": 42,
+      "target": [
+        492,
+        428
+      ],
+      "width": 39,
+      "height": 34,
+      "page": 2,
+      "anchor": [
+        19,
+        27
+      ],
+      "requires": [
+        "candy-rear-2-3"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        449,
+        291.5,
+        2.856
+      ],
+      "pick": [
+        19,
+        18
+      ]
+    },
+    {
+      "id": "candy-front-2-4",
+      "name": "橘子糖玻璃瓶",
+      "image": "pieces/candy-front-2-4.png",
+      "layer": 42,
+      "target": [
+        588,
+        429
+      ],
+      "width": 34,
+      "height": 31,
+      "page": 2,
+      "anchor": [
+        18,
+        24
+      ],
+      "requires": [
+        "candy-rear-2-4"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        332,
+        73.5,
+        3.276
+      ],
+      "pick": [
+        17,
+        16
+      ]
+    },
+    {
+      "id": "candy-front-3-1",
+      "name": "挂钩上的杏仁糖分享袋",
+      "image": "pieces/candy-front-3-1.png",
+      "layer": 45,
+      "target": [
+        295,
+        482
+      ],
+      "width": 39,
+      "height": 46,
+      "page": 2,
+      "anchor": [
+        19,
+        35
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        565.5,
+        185.5,
+        2.4214
+      ],
+      "pick": [
+        19,
+        24
+      ]
+    },
+    {
+      "id": "candy-front-3-2",
+      "name": "莓果硬糖玻璃罐",
+      "image": "pieces/candy-front-3-2.png",
+      "layer": 45,
+      "target": [
+        384,
+        518
+      ],
+      "width": 36,
+      "height": 34,
+      "page": 2,
+      "anchor": [
+        18,
+        27
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        328,
+        310.5,
+        3.094
+      ],
+      "pick": [
+        18,
+        18
+      ]
+    },
+    {
+      "id": "candy-front-3-3",
+      "name": "果味糖小包",
+      "image": "pieces/candy-front-3-3.png",
+      "layer": 45,
+      "target": [
+        500,
+        530
+      ],
+      "width": 26,
+      "height": 20,
+      "page": 2,
+      "anchor": [
+        13,
+        15
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        570,
+        395.5,
+        4.284
+      ],
+      "pick": [
+        13,
+        11
+      ]
+    },
+    {
+      "id": "candy-front-3-4",
+      "name": "圆角太妃糖罐",
+      "image": "pieces/candy-front-3-4.png",
+      "layer": 45,
+      "target": [
+        580,
+        520
+      ],
+      "width": 30,
+      "height": 31,
+      "page": 2,
+      "anchor": [
+        15,
+        24
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        209,
+        313.5,
+        3.593
+      ],
+      "pick": [
+        15,
+        16
+      ]
+    },
+    {
+      "id": "candy-front-4-1",
+      "name": "一口方酥铁盒",
+      "image": "pieces/candy-front-4-1.png",
+      "layer": 48,
+      "target": [
+        307,
+        612
+      ],
+      "width": 36,
+      "height": 29,
+      "page": 2,
+      "anchor": [
+        18,
+        22
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        449,
+        394.5,
+        3.094
+      ],
+      "pick": [
+        18,
+        15
+      ]
+    },
+    {
+      "id": "candy-front-4-2",
+      "name": "海盐焦糖软袋",
+      "image": "pieces/candy-front-4-2.png",
+      "layer": 48,
+      "target": [
+        393,
+        595
+      ],
+      "width": 48,
+      "height": 48,
+      "page": 2,
+      "anchor": [
+        24,
+        37
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        90,
+        320.5,
+        2.3205
+      ],
+      "pick": [
+        24,
+        25
+      ]
+    },
+    {
+      "id": "candy-front-4-3",
+      "name": "层叠曲奇圆罐",
+      "image": "pieces/candy-front-4-3.png",
+      "layer": 48,
+      "target": [
+        500,
+        616
+      ],
+      "width": 29,
+      "height": 24,
+      "page": 2,
+      "anchor": [
+        15,
+        18
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        570,
+        297,
+        3.8408
+      ],
+      "pick": [
+        14,
+        13
+      ]
+    },
+    {
+      "id": "candy-front-4-4",
+      "name": "花生牛轧糖纸包",
+      "image": "pieces/candy-front-4-4.png",
+      "layer": 48,
+      "target": [
+        590,
+        612
+      ],
+      "width": 33,
+      "height": 29,
+      "page": 2,
+      "anchor": [
+        16,
+        22
+      ],
+      "requires": [
+        "candy-shelf"
+      ],
+      "region": "candy",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        570,
+        71.5,
+        3.3753
+      ],
+      "pick": [
+        16,
+        15
+      ]
+    },
+    {
+      "id": "candy-open-lid",
+      "name": "搁在罐边的糖罐盖",
+      "image": "pieces/candy-open-lid.png",
+      "layer": 53,
+      "target": [
+        517,
+        441
+      ],
+      "width": 29,
+      "height": 18,
+      "page": 2,
+      "anchor": [
+        15,
+        13
+      ],
+      "requires": [
+        "candy-front-2-3"
+      ],
+      "region": "candy",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        76.5,
+        412,
+        2.9052
+      ],
+      "pick": [
+        14,
+        10
+      ]
+    },
+    {
+      "id": "candy-scoop",
+      "name": "倚在罐口的散装糖铲",
+      "image": "pieces/candy-scoop.png",
+      "layer": 54,
+      "target": [
+        500,
+        423
+      ],
+      "width": 29,
+      "height": 17,
+      "page": 2,
+      "anchor": [
+        15,
+        13
+      ],
+      "requires": [
+        "candy-open-lid"
+      ],
+      "region": "candy",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        170.5,
+        410.5,
+        2.9052
+      ],
+      "pick": [
+        14,
+        9
+      ]
+    },
+    {
+      "id": "candy-sugar-tag",
+      "name": "散装糖手写价签",
+      "image": "pieces/candy-sugar-tag.png",
+      "layer": 55,
+      "target": [
+        496,
+        458
+      ],
+      "width": 20,
+      "height": 11,
+      "page": 2,
+      "anchor": [
+        10,
+        7
+      ],
+      "requires": [
+        "candy-front-2-3"
+      ],
+      "region": "candy",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        264.5,
+        402,
+        4.2126
+      ],
+      "pick": [
+        10,
+        5
+      ]
+    },
+    {
+      "id": "dry-1-1",
+      "name": "折口的粗磨白米纸包",
+      "image": "pieces/dry-1-1.png",
+      "layer": 12,
+      "target": [
+        782,
+        307
+      ],
+      "width": 51,
+      "height": 57,
+      "page": 3,
+      "anchor": [
+        25,
+        44
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 15,
+      "tolerance": 4,
+      "sheet": [
+        303,
+        67.5,
+        1.5709
+      ],
+      "pick": [
+        25,
+        30
+      ]
+    },
+    {
+      "id": "dry-1-2",
+      "name": "牛皮纸面粉包",
+      "image": "pieces/dry-1-2.png",
+      "layer": 12,
+      "target": [
+        867,
+        307
+      ],
+      "width": 53,
+      "height": 58,
+      "page": 3,
+      "anchor": [
+        27,
+        45
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 15,
+      "tolerance": 4,
+      "sheet": [
+        162.5,
+        334.5,
+        1.5439
+      ],
+      "pick": [
+        26,
+        30
+      ]
+    },
+    {
+      "id": "dry-1-3",
+      "name": "薄纸封口的燕麦包",
+      "image": "pieces/dry-1-3.png",
+      "layer": 12,
+      "target": [
+        953,
+        307
+      ],
+      "width": 53,
+      "height": 58,
+      "page": 3,
+      "anchor": [
+        27,
+        45
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 15,
+      "tolerance": 4,
+      "sheet": [
+        253.5,
+        334.5,
+        1.5439
+      ],
+      "pick": [
+        26,
+        30
+      ]
+    },
+    {
+      "id": "dry-1-4",
+      "name": "细盐窄纸盒",
+      "image": "pieces/dry-1-4.png",
+      "layer": 12,
+      "target": [
+        1049,
+        316
+      ],
+      "width": 33,
+      "height": 47,
+      "page": 3,
+      "anchor": [
+        17,
+        37
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        587,
+        340.5,
+        1.9052
+      ],
+      "pick": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "dry-2-1",
+      "name": "花豆玻璃大罐",
+      "image": "pieces/dry-2-1.png",
+      "layer": 15,
+      "target": [
+        787,
+        404
+      ],
+      "width": 41,
+      "height": 51,
+      "page": 3,
+      "anchor": [
+        21,
+        39
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 14,
+      "tolerance": 4,
+      "sheet": [
+        475.5,
+        67.5,
+        1.7558
+      ],
+      "pick": [
+        20,
+        27
+      ]
+    },
+    {
+      "id": "dry-2-2",
+      "name": "圆粒鹰嘴豆宽罐",
+      "image": "pieces/dry-2-2.png",
+      "layer": 15,
+      "target": [
+        873,
+        406
+      ],
+      "width": 40,
+      "height": 47,
+      "page": 3,
+      "anchor": [
+        20,
+        37
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        342,
+        353.5,
+        1.9052
+      ],
+      "pick": [
+        20,
+        24
+      ]
+    },
+    {
+      "id": "dry-2-3",
+      "name": "青豌豆高身玻璃罐",
+      "image": "pieces/dry-2-3.png",
+      "layer": 15,
+      "target": [
+        963,
+        408
+      ],
+      "width": 31,
+      "height": 46,
+      "page": 3,
+      "anchor": [
+        15,
+        35
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        551,
+        67.5,
+        1.9466
+      ],
+      "pick": [
+        15,
+        24
+      ]
+    },
+    {
+      "id": "dry-2-4",
+      "name": "香料玻璃矮罐",
+      "image": "pieces/dry-2-4.png",
+      "layer": 15,
+      "target": [
+        1053,
+        420
+      ],
+      "width": 26,
+      "height": 30,
+      "page": 3,
+      "anchor": [
+        13,
+        23
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        390.5,
+        166.5,
+        2.9848
+      ],
+      "pick": [
+        13,
+        16
+      ]
+    },
+    {
+      "id": "dry-3-1",
+      "name": "长粒扁豆玻璃罐",
+      "image": "pieces/dry-3-1.png",
+      "layer": 18,
+      "target": [
+        789,
+        501
+      ],
+      "width": 37,
+      "height": 43,
+      "page": 3,
+      "anchor": [
+        18,
+        32
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        391.5,
+        67.5,
+        2.0824
+      ],
+      "pick": [
+        18,
+        22
+      ]
+    },
+    {
+      "id": "dry-3-2",
+      "name": "暗红豆粒玻璃罐",
+      "image": "pieces/dry-3-2.png",
+      "layer": 18,
+      "target": [
+        874,
+        500
+      ],
+      "width": 39,
+      "height": 44,
+      "page": 3,
+      "anchor": [
+        20,
+        34
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        302.5,
+        166.5,
+        2.0351
+      ],
+      "pick": [
+        19,
+        23
+      ]
+    },
+    {
+      "id": "dry-3-3",
+      "name": "折边干面纸包",
+      "image": "pieces/dry-3-3.png",
+      "layer": 18,
+      "target": [
+        949,
+        486
+      ],
+      "width": 60,
+      "height": 61,
+      "page": 3,
+      "anchor": [
+        30,
+        48
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 17,
+      "tolerance": 4,
+      "sheet": [
+        68,
+        334.5,
+        1.4679
+      ],
+      "pick": [
+        30,
+        32
+      ]
+    },
+    {
+      "id": "dry-3-4",
+      "name": "深色香菇酱油",
+      "image": "pieces/dry-3-4.png",
+      "layer": 18,
+      "target": [
+        1052,
+        501
+      ],
+      "width": 27,
+      "height": 43,
+      "page": 3,
+      "anchor": [
+        14,
+        32
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        549,
+        166.5,
+        2.0824
+      ],
+      "pick": [
+        13,
+        22
+      ]
+    },
+    {
+      "id": "dry-4-1",
+      "name": "鼓起的粗麻布白米袋",
+      "image": "pieces/dry-4-1.png",
+      "layer": 21,
+      "target": [
+        780,
+        574
+      ],
+      "width": 55,
+      "height": 65,
+      "page": 3,
+      "anchor": [
+        28,
+        51
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 17,
+      "tolerance": 4,
+      "sheet": [
+        427.5,
+        353.5,
+        1.3776
+      ],
+      "pick": [
+        27,
+        34
+      ]
+    },
+    {
+      "id": "dry-4-2",
+      "name": "扎口带印章的糯米麻袋",
+      "image": "pieces/dry-4-2.png",
+      "layer": 21,
+      "target": [
+        866,
+        573
+      ],
+      "width": 55,
+      "height": 68,
+      "page": 3,
+      "anchor": [
+        28,
+        52
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 18,
+      "tolerance": 4,
+      "sheet": [
+        475,
+        166.5,
+        1.3168
+      ],
+      "pick": [
+        27,
+        35
+      ]
+    },
+    {
+      "id": "dry-4-3",
+      "name": "矮铁油罐和圆肩油壶一组",
+      "image": "pieces/dry-4-3.png",
+      "layer": 21,
+      "target": [
+        940,
+        573
+      ],
+      "width": 78,
+      "height": 68,
+      "page": 3,
+      "anchor": [
+        39,
+        52
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 21,
+      "tolerance": 4,
+      "sheet": [
+        348.5,
+        260,
+        1.148
+      ],
+      "pick": [
+        39,
+        35
+      ]
+    },
+    {
+      "id": "dry-4-4",
+      "name": "方身提柄芝麻油罐",
+      "image": "pieces/dry-4-4.png",
+      "layer": 21,
+      "target": [
+        1040,
+        575
+      ],
+      "width": 51,
+      "height": 64,
+      "page": 3,
+      "anchor": [
+        25,
+        49
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 17,
+      "tolerance": 4,
+      "sheet": [
+        510.5,
+        349.5,
+        1.3991
+      ],
+      "pick": [
+        25,
+        33
+      ]
+    },
+    {
+      "id": "grain-scale",
+      "name": "老式机械秤与秤盘",
+      "image": "pieces/grain-scale.png",
+      "layer": 40,
+      "target": [
+        1083,
+        510
+      ],
+      "width": 60,
+      "height": 44,
+      "page": 3,
+      "anchor": [
+        30,
+        34
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 15,
+      "tolerance": 4,
+      "sheet": [
+        546.5,
+        253.5,
+        1.4924
+      ],
+      "pick": [
+        30,
+        23
+      ]
+    },
+    {
+      "id": "grain-cup",
+      "name": "细嘴搪瓷量杯",
+      "image": "pieces/grain-cup.png",
+      "layer": 40,
+      "target": [
+        1098,
+        348
+      ],
+      "width": 24,
+      "height": 20,
+      "page": 3,
+      "anchor": [
+        13,
+        15
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        447.5,
+        258,
+        3.731
+      ],
+      "pick": [
+        12,
+        11
+      ]
+    },
+    {
+      "id": "grain-tie",
+      "name": "粮袋的麻绳团",
+      "image": "pieces/grain-tie.png",
+      "layer": 41,
+      "target": [
+        926,
+        626
+      ],
+      "width": 23,
+      "height": 17,
+      "page": 3,
+      "anchor": [
+        11,
+        13
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        57.5,
+        414,
+        2.9449
+      ],
+      "pick": [
+        11,
+        9
+      ]
+    },
+    {
+      "id": "grain-price",
+      "name": "袋装米手写价签",
+      "image": "pieces/grain-price.png",
+      "layer": 42,
+      "target": [
+        779,
+        641
+      ],
+      "width": 19,
+      "height": 10,
+      "page": 3,
+      "anchor": [
+        10,
+        7
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        508.5,
+        421.5,
+        3.5648
+      ],
+      "pick": [
+        9,
+        5
+      ]
+    },
+    {
+      "id": "grain-order",
+      "name": "干货秤重便笺",
+      "image": "pieces/grain-order.png",
+      "layer": 42,
+      "target": [
+        1116,
+        403
+      ],
+      "width": 24,
+      "height": 36,
+      "page": 3,
+      "anchor": [
+        13,
+        28
+      ],
+      "requires": [
+        "grain-shelf"
+      ],
+      "region": "grain",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        613.5,
+        56.5,
+        1.8814
+      ],
+      "pick": [
+        12,
+        19
+      ]
+    },
+    {
+      "id": "fridge-rail-1",
+      "name": "第一层冷柜层板",
+      "image": "pieces/fridge-rail-1.png",
+      "layer": 7,
+      "target": [
+        1238,
+        396
+      ],
+      "width": 272,
+      "height": 37,
+      "page": 4,
+      "anchor": [
+        136,
+        29
+      ],
+      "requires": [
+        "fridge-shell"
+      ],
+      "region": "cold",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        341,
+        336.5,
+        0.8791
+      ],
+      "pick": [
+        128,
+        26
+      ]
+    },
+    {
+      "id": "fridge-rail-2",
+      "name": "第二层冷柜层板",
+      "image": "pieces/fridge-rail-2.png",
+      "layer": 7,
+      "target": [
+        1238,
+        462
+      ],
+      "width": 272,
+      "height": 37,
+      "page": 4,
+      "anchor": [
+        136,
+        29
+      ],
+      "requires": [
+        "fridge-shell"
+      ],
+      "region": "cold",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        341,
+        378.5,
+        0.8791
+      ],
+      "pick": [
+        128,
+        26
+      ]
+    },
+    {
+      "id": "fridge-rail-3",
+      "name": "第三层冷柜层板",
+      "image": "pieces/fridge-rail-3.png",
+      "layer": 7,
+      "target": [
+        1238,
+        527
+      ],
+      "width": 272,
+      "height": 37,
+      "page": 4,
+      "anchor": [
+        136,
+        29
+      ],
+      "requires": [
+        "fridge-shell"
+      ],
+      "region": "cold",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        341,
+        420.5,
+        0.8791
+      ],
+      "pick": [
+        128,
+        26
+      ]
+    },
+    {
+      "id": "fridge-rail-4",
+      "name": "下层冷柜层板",
+      "image": "pieces/fridge-rail-4.png",
+      "layer": 7,
+      "target": [
+        1238,
+        592
+      ],
+      "width": 272,
+      "height": 37,
+      "page": 4,
+      "anchor": [
+        136,
+        29
+      ],
+      "requires": [
+        "fridge-shell"
+      ],
+      "region": "cold",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        346,
+        41.5,
+        0.8791
+      ],
+      "pick": [
+        128,
+        26
+      ]
+    },
+    {
+      "id": "fridge-back-1-1",
+      "name": "一排红盖莓果小玻璃罐",
+      "image": "pieces/fridge-back-1-1.png",
+      "layer": 18,
+      "target": [
+        1254,
+        378
+      ],
+      "width": 74,
+      "height": 38,
+      "page": 4,
+      "anchor": [
+        37,
+        33
+      ],
+      "requires": [
+        "fridge-rail-1"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        561,
+        296,
+        1.3429
+      ],
+      "pick": [
+        36,
+        25
+      ]
+    },
+    {
+      "id": "fridge-back-1-2",
+      "name": "柚子气泡玻璃瓶",
+      "image": "pieces/fridge-back-1-2.png",
+      "layer": 18,
+      "target": [
+        1303,
+        371
+      ],
+      "width": 37,
+      "height": 44,
+      "page": 4,
+      "anchor": [
+        19,
+        33
+      ],
+      "requires": [
+        "fridge-rail-1"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        517,
+        75,
+        2.2585
+      ],
+      "pick": [
+        18,
+        23
+      ]
+    },
+    {
+      "id": "fridge-back-1-3",
+      "name": "海盐蓝汽水罐",
+      "image": "pieces/fridge-back-1-3.png",
+      "layer": 18,
+      "target": [
+        1366,
+        386
+      ],
+      "width": 21,
+      "height": 27,
+      "page": 4,
+      "anchor": [
+        10,
+        20
+      ],
+      "requires": [
+        "fridge-rail-1"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        354,
+        226,
+        3.6804
+      ],
+      "pick": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "fridge-back-1-4",
+      "name": "一排淡色乳饮纸盒",
+      "image": "pieces/fridge-back-1-4.png",
+      "layer": 18,
+      "target": [
+        1397,
+        370
+      ],
+      "width": 70,
+      "height": 46,
+      "page": 4,
+      "anchor": [
+        35,
+        41
+      ],
+      "requires": [
+        "fridge-rail-1"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        452,
+        209,
+        1.4196
+      ],
+      "pick": [
+        35,
+        30
+      ]
+    },
+    {
+      "id": "fridge-back-2-1",
+      "name": "一排绿瓶柠檬汽水",
+      "image": "pieces/fridge-back-2-1.png",
+      "layer": 21,
+      "target": [
+        1254,
+        433
+      ],
+      "width": 76,
+      "height": 43,
+      "page": 4,
+      "anchor": [
+        38,
+        38
+      ],
+      "requires": [
+        "fridge-rail-2"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        452,
+        279.5,
+        1.3075
+      ],
+      "pick": [
+        36,
+        28
+      ]
+    },
+    {
+      "id": "fridge-back-2-2",
+      "name": "高肩矿泉水瓶",
+      "image": "pieces/fridge-back-2-2.png",
+      "layer": 21,
+      "target": [
+        1308,
+        438
+      ],
+      "width": 27,
+      "height": 43,
+      "page": 4,
+      "anchor": [
+        13,
+        33
+      ],
+      "requires": [
+        "fridge-rail-2"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        434.5,
+        117,
+        2.311
+      ],
+      "pick": [
+        13,
+        23
+      ]
+    },
+    {
+      "id": "fridge-back-2-3",
+      "name": "梅子泡泡饮料瓶",
+      "image": "pieces/fridge-back-2-3.png",
+      "layer": 21,
+      "target": [
+        1362,
+        434
+      ],
+      "width": 31,
+      "height": 47,
+      "page": 4,
+      "anchor": [
+        16,
+        36
+      ],
+      "requires": [
+        "fridge-rail-2"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        601,
+        75,
+        2.1143
+      ],
+      "pick": [
+        15,
+        25
+      ]
+    },
+    {
+      "id": "fridge-back-2-4",
+      "name": "一排瓶装橙汁",
+      "image": "pieces/fridge-back-2-4.png",
+      "layer": 21,
+      "target": [
+        1397,
+        435
+      ],
+      "width": 71,
+      "height": 45,
+      "page": 4,
+      "anchor": [
+        35,
+        40
+      ],
+      "requires": [
+        "fridge-rail-2"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        561,
+        165.5,
+        1.3996
+      ],
+      "pick": [
+        37,
+        30
+      ]
+    },
+    {
+      "id": "fridge-back-3-1",
+      "name": "一排琥珀色橙味汽水",
+      "image": "pieces/fridge-back-3-1.png",
+      "layer": 24,
+      "target": [
+        1254,
+        503
+      ],
+      "width": 78,
+      "height": 43,
+      "page": 4,
+      "anchor": [
+        39,
+        38
+      ],
+      "requires": [
+        "fridge-rail-3"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        561,
+        233.5,
+        1.274
+      ],
+      "pick": [
+        39,
+        28
+      ]
+    },
+    {
+      "id": "fridge-back-3-2",
+      "name": "姜汁汽水矮罐",
+      "image": "pieces/fridge-back-3-2.png",
+      "layer": 24,
+      "target": [
+        1312,
+        516
+      ],
+      "width": 24,
+      "height": 27,
+      "page": 4,
+      "anchor": [
+        12,
+        20
+      ],
+      "requires": [
+        "fridge-rail-3"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        70.5,
+        370,
+        3.6804
+      ],
+      "pick": [
+        12,
+        14
+      ]
+    },
+    {
+      "id": "fridge-back-3-3",
+      "name": "青柠长颈苏打",
+      "image": "pieces/fridge-back-3-3.png",
+      "layer": 24,
+      "target": [
+        1364,
+        502
+      ],
+      "width": 35,
+      "height": 44,
+      "page": 4,
+      "anchor": [
+        17,
+        33
+      ],
+      "requires": [
+        "fridge-rail-3"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        266,
+        184,
+        2.2585
+      ],
+      "pick": [
+        17,
+        23
+      ]
+    },
+    {
+      "id": "fridge-back-4-1",
+      "name": "金桔大罐汽水",
+      "image": "pieces/fridge-back-4-1.png",
+      "layer": 27,
+      "target": [
+        1255,
+        583
+      ],
+      "width": 22,
+      "height": 25,
+      "page": 4,
+      "anchor": [
+        12,
+        19
+      ],
+      "requires": [
+        "fridge-rail-4"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        168,
+        370,
+        3.9749
+      ],
+      "pick": [
+        11,
+        13
+      ]
+    },
+    {
+      "id": "fridge-back-4-2",
+      "name": "深琥珀冷泡瓶",
+      "image": "pieces/fridge-back-4-2.png",
+      "layer": 27,
+      "target": [
+        1306,
+        562
+      ],
+      "width": 38,
+      "height": 48,
+      "page": 4,
+      "anchor": [
+        19,
+        38
+      ],
+      "requires": [
+        "fridge-rail-4"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        354.5,
+        117,
+        2.0702
+      ],
+      "pick": [
+        19,
+        25
+      ]
+    },
+    {
+      "id": "fridge-back-4-3",
+      "name": "一排矮罐果味汽水",
+      "image": "pieces/fridge-back-4-3.png",
+      "layer": 27,
+      "target": [
+        1346,
+        574
+      ],
+      "width": 76,
+      "height": 37,
+      "page": 4,
+      "anchor": [
+        38,
+        32
+      ],
+      "requires": [
+        "fridge-rail-4"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        520,
+        355.5,
+        1.3075
+      ],
+      "pick": [
+        38,
+        24
+      ]
+    },
+    {
+      "id": "fridge-front-1-1",
+      "name": "草莓牛奶小纸盒",
+      "image": "pieces/fridge-front-1-1.png",
+      "layer": 33,
+      "target": [
+        1284,
+        393
+      ],
+      "width": 32,
+      "height": 34,
+      "page": 5,
+      "anchor": [
+        16,
+        26
+      ],
+      "requires": [
+        "fridge-rail-1"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        402.5,
+        73.5,
+        2.7942
+      ],
+      "pick": [
+        16,
+        18
+      ]
+    },
+    {
+      "id": "fridge-front-1-2",
+      "name": "雾绿青茶罐",
+      "image": "pieces/fridge-front-1-2.png",
+      "layer": 33,
+      "target": [
+        1346,
+        401
+      ],
+      "width": 22,
+      "height": 22,
+      "page": 5,
+      "anchor": [
+        12,
+        17
+      ],
+      "requires": [
+        "fridge-rail-1"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        71.5,
+        314.5,
+        4.3184
+      ],
+      "pick": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "fridge-front-1-3",
+      "name": "低温鲜奶小纸盒",
+      "image": "pieces/fridge-front-1-3.png",
+      "layer": 33,
+      "target": [
+        1393,
+        391
+      ],
+      "width": 35,
+      "height": 35,
+      "page": 5,
+      "anchor": [
+        17,
+        28
+      ],
+      "requires": [
+        "fridge-rail-1"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        176.5,
+        314.5,
+        2.7144
+      ],
+      "pick": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "fridge-front-1-4",
+      "name": "蜜桃苏打圆罐",
+      "image": "pieces/fridge-front-1-4.png",
+      "layer": 33,
+      "target": [
+        1456,
+        403
+      ],
+      "width": 22,
+      "height": 21,
+      "page": 5,
+      "anchor": [
+        12,
+        16
+      ],
+      "requires": [
+        "fridge-rail-1"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        386.5,
+        386,
+        4.3184
+      ],
+      "pick": [
+        11,
+        11
+      ]
+    },
+    {
+      "id": "fridge-front-2-1",
+      "name": "米浆小纸盒",
+      "image": "pieces/fridge-front-2-1.png",
+      "layer": 36,
+      "target": [
+        1283,
+        458
+      ],
+      "width": 32,
+      "height": 34,
+      "page": 5,
+      "anchor": [
+        16,
+        26
+      ],
+      "requires": [
+        "fridge-rail-2"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        402.5,
+        178.5,
+        2.7942
+      ],
+      "pick": [
+        16,
+        18
+      ]
+    },
+    {
+      "id": "fridge-front-2-2",
+      "name": "前排琥珀弹珠汽水",
+      "image": "pieces/fridge-front-2-2.png",
+      "layer": 36,
+      "target": [
+        1336,
+        449
+      ],
+      "width": 41,
+      "height": 44,
+      "page": 5,
+      "anchor": [
+        20,
+        33
+      ],
+      "requires": [
+        "fridge-rail-2"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        485,
+        283.5,
+        2.1592
+      ],
+      "pick": [
+        20,
+        23
+      ]
+    },
+    {
+      "id": "fridge-front-2-3",
+      "name": "前排薄荷苏打",
+      "image": "pieces/fridge-front-2-3.png",
+      "layer": 36,
+      "target": [
+        1400,
+        471
+      ],
+      "width": 22,
+      "height": 18,
+      "page": 5,
+      "anchor": [
+        12,
+        13
+      ],
+      "requires": [
+        "fridge-rail-2"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        588.5,
+        251.5,
+        4.3184
+      ],
+      "pick": [
+        11,
+        10
+      ]
+    },
+    {
+      "id": "fridge-front-2-4",
+      "name": "可可牛奶小盒",
+      "image": "pieces/fridge-front-2-4.png",
+      "layer": 36,
+      "target": [
+        1449,
+        452
+      ],
+      "width": 37,
+      "height": 40,
+      "page": 5,
+      "anchor": [
+        19,
+        30
+      ],
+      "requires": [
+        "fridge-rail-2"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        487.5,
+        388.5,
+        2.3751
+      ],
+      "pick": [
+        18,
+        21
+      ]
+    },
+    {
+      "id": "fridge-front-3-1",
+      "name": "前排黑糖汽水罐",
+      "image": "pieces/fridge-front-3-1.png",
+      "layer": 39,
+      "target": [
+        1288,
+        533
+      ],
+      "width": 25,
+      "height": 21,
+      "page": 5,
+      "anchor": [
+        13,
+        16
+      ],
+      "requires": [
+        "fridge-rail-3"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        588.5,
+        163.5,
+        3.8002
+      ],
+      "pick": [
+        12,
+        11
+      ]
+    },
+    {
+      "id": "fridge-front-3-2",
+      "name": "麦芽牛奶小盒",
+      "image": "pieces/fridge-front-3-2.png",
+      "layer": 39,
+      "target": [
+        1341,
+        522
+      ],
+      "width": 34,
+      "height": 35,
+      "page": 5,
+      "anchor": [
+        17,
+        28
+      ],
+      "requires": [
+        "fridge-rail-3"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        302,
+        73.5,
+        2.7144
+      ],
+      "pick": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "fridge-front-3-3",
+      "name": "前排葡萄汽水罐",
+      "image": "pieces/fridge-front-3-3.png",
+      "layer": 39,
+      "target": [
+        1404,
+        532
+      ],
+      "width": 22,
+      "height": 22,
+      "page": 5,
+      "anchor": [
+        12,
+        17
+      ],
+      "requires": [
+        "fridge-rail-3"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        281.5,
+        314.5,
+        4.3184
+      ],
+      "pick": [
+        11,
+        12
+      ]
+    },
+    {
+      "id": "fridge-front-4-1",
+      "name": "椰奶小纸盒",
+      "image": "pieces/fridge-front-4-1.png",
+      "layer": 42,
+      "target": [
+        1285,
+        590
+      ],
+      "width": 31,
+      "height": 32,
+      "page": 5,
+      "anchor": [
+        16,
+        25
+      ],
+      "requires": [
+        "fridge-rail-4"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        302,
+        178.5,
+        2.9689
+      ],
+      "pick": [
+        15,
+        17
+      ]
+    },
+    {
+      "id": "fridge-front-4-2",
+      "name": "前排矮肚柠檬瓶",
+      "image": "pieces/fridge-front-4-2.png",
+      "layer": 42,
+      "target": [
+        1336,
+        581
+      ],
+      "width": 46,
+      "height": 43,
+      "page": 5,
+      "anchor": [
+        23,
+        33
+      ],
+      "requires": [
+        "fridge-rail-4"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        586.5,
+        70,
+        2.0653
+      ],
+      "pick": [
+        23,
+        23
+      ]
+    },
+    {
+      "id": "fridge-front-4-3",
+      "name": "芝麻牛奶小盒",
+      "image": "pieces/fridge-front-4-3.png",
+      "layer": 42,
+      "target": [
+        1397,
+        584
+      ],
+      "width": 37,
+      "height": 38,
+      "page": 5,
+      "anchor": [
+        19,
+        29
+      ],
+      "requires": [
+        "fridge-rail-4"
+      ],
+      "region": "cold",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        385,
+        283.5,
+        2.5001
+      ],
+      "pick": [
+        18,
+        20
+      ]
+    },
+    {
+      "id": "fridge-first-label",
+      "name": "冷柜牛奶价签",
+      "image": "pieces/fridge-first-label.png",
+      "layer": 48,
+      "target": [
+        1279,
+        421
+      ],
+      "width": 19,
+      "height": 11,
+      "page": 5,
+      "anchor": [
+        10,
+        7
+      ],
+      "requires": [
+        "fridge-rail-1"
+      ],
+      "region": "cold",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        492.5,
+        46.5,
+        3.7822
+      ],
+      "pick": [
+        9,
+        5
+      ]
+    },
+    {
+      "id": "fridge-middle-label",
+      "name": "冷柜汽水价签",
+      "image": "pieces/fridge-middle-label.png",
+      "layer": 48,
+      "target": [
+        1444,
+        488
+      ],
+      "width": 19,
+      "height": 11,
+      "page": 5,
+      "anchor": [
+        10,
+        7
+      ],
+      "requires": [
+        "fridge-rail-2"
+      ],
+      "region": "cold",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        492.5,
+        97.5,
+        3.7822
+      ],
+      "pick": [
+        10,
+        6
+      ]
+    },
+    {
+      "id": "fridge-last-label",
+      "name": "冷柜促销价签",
+      "image": "pieces/fridge-last-label.png",
+      "layer": 48,
+      "target": [
+        1324,
+        617
+      ],
+      "width": 19,
+      "height": 11,
+      "page": 5,
+      "anchor": [
+        10,
+        7
+      ],
+      "requires": [
+        "fridge-rail-4"
+      ],
+      "region": "cold",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        492.5,
+        148.5,
+        3.7822
+      ],
+      "pick": [
+        9,
+        5
+      ]
+    },
+    {
+      "id": "fridge-door-left",
+      "name": "左片微反光柜门",
+      "image": "pieces/fridge-door-left.png",
+      "layer": 60,
+      "target": [
+        1240,
+        358
+      ],
+      "width": 127,
+      "height": 276,
+      "page": 5,
+      "anchor": [
+        63,
+        215
+      ],
+      "requires": [
+        "fridge-rail-1",
+        "fridge-rail-2",
+        "fridge-rail-3",
+        "fridge-rail-4",
+        "fridge-back-1-1",
+        "fridge-back-1-2",
+        "fridge-back-2-1",
+        "fridge-back-2-2",
+        "fridge-back-3-1",
+        "fridge-back-3-2",
+        "fridge-back-4-1",
+        "fridge-back-4-2",
+        "fridge-front-1-1",
+        "fridge-front-1-2",
+        "fridge-front-2-1",
+        "fridge-front-2-2",
+        "fridge-front-3-1",
+        "fridge-front-3-2",
+        "fridge-front-4-1",
+        "fridge-front-4-2",
+        "fridge-first-label",
+        "fridge-last-label"
+      ],
+      "region": "cold",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        77,
+        141.5,
+        0.8404
+      ],
+      "pick": [
+        117,
+        149
+      ]
+    },
+    {
+      "id": "fridge-door-right",
+      "name": "右片微反光柜门",
+      "image": "pieces/fridge-door-right.png",
+      "layer": 60,
+      "target": [
+        1362,
+        358
+      ],
+      "width": 127,
+      "height": 276,
+      "page": 5,
+      "anchor": [
+        63,
+        215
+      ],
+      "requires": [
+        "fridge-rail-1",
+        "fridge-rail-2",
+        "fridge-rail-3",
+        "fridge-rail-4",
+        "fridge-back-1-3",
+        "fridge-back-1-4",
+        "fridge-back-2-3",
+        "fridge-back-2-4",
+        "fridge-back-3-3",
+        "fridge-back-4-3",
+        "fridge-front-1-3",
+        "fridge-front-1-4",
+        "fridge-front-2-3",
+        "fridge-front-2-4",
+        "fridge-front-3-3",
+        "fridge-front-4-3",
+        "fridge-middle-label"
+      ],
+      "region": "cold",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        193,
+        141.5,
+        0.8404
+      ],
+      "pick": [
+        10,
+        149
+      ]
+    },
+    {
+      "id": "peg-wall",
+      "name": "文具洞洞板",
+      "image": "pieces/peg-wall.png",
+      "layer": 4,
+      "target": [
+        1549,
+        312
+      ],
+      "width": 485,
+      "height": 358,
+      "page": 6,
+      "anchor": [
+        243,
+        280
+      ],
+      "requires": [],
+      "region": "daily",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        153,
+        119,
+        0.5302
+      ],
+      "pick": [
+        242,
+        190
+      ]
+    },
+    {
+      "id": "stationery-ledge",
+      "name": "木边文具搁板",
+      "image": "pieces/stationery-ledge.png",
+      "layer": 11,
+      "target": [
+        1561,
+        531
+      ],
+      "width": 455,
+      "height": 37,
+      "page": 6,
+      "anchor": [
+        228,
+        29
+      ],
+      "requires": [
+        "peg-wall"
+      ],
+      "region": "daily",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        153,
+        233.5,
+        0.5652
+      ],
+      "pick": [
+        227,
+        20
+      ]
+    },
+    {
+      "id": "wall-hook-0",
+      "name": "洞板挂钩 1",
+      "image": "pieces/wall-hook-0.png",
+      "layer": 12,
+      "target": [
+        1596,
+        404
+      ],
+      "width": 18,
+      "height": 19,
+      "page": 6,
+      "anchor": [
+        9,
+        14
+      ],
+      "requires": [
+        "peg-wall"
+      ],
+      "region": "daily",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        603.5,
+        256,
+        3.5648
+      ],
+      "pick": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "wall-pack-0",
+      "name": "纸套成束色铅笔",
+      "image": "pieces/wall-pack-0.png",
+      "layer": 18,
+      "target": [
+        1593,
+        419
+      ],
+      "width": 25,
+      "height": 36,
+      "page": 6,
+      "anchor": [
+        13,
+        29
+      ],
+      "requires": [
+        "wall-hook-0"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        431.5,
+        248,
+        2.4873
+      ],
+      "pick": [
+        12,
+        19
+      ]
+    },
+    {
+      "id": "wall-hook-1",
+      "name": "洞板挂钩 2",
+      "image": "pieces/wall-hook-1.png",
+      "layer": 12,
+      "target": [
+        1685,
+        417
+      ],
+      "width": 18,
+      "height": 19,
+      "page": 6,
+      "anchor": [
+        9,
+        14
+      ],
+      "requires": [
+        "peg-wall"
+      ],
+      "region": "daily",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        504.5,
+        326,
+        3.5648
+      ],
+      "pick": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "wall-pack-1",
+      "name": "网袋橡皮与回形针",
+      "image": "pieces/wall-pack-1.png",
+      "layer": 18,
+      "target": [
+        1682,
+        431
+      ],
+      "width": 25,
+      "height": 28,
+      "page": 6,
+      "anchor": [
+        13,
+        21
+      ],
+      "requires": [
+        "wall-hook-1"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        351,
+        330,
+        3.198
+      ],
+      "pick": [
+        12,
+        15
+      ]
+    },
+    {
+      "id": "wall-hook-2",
+      "name": "洞板挂钩 3",
+      "image": "pieces/wall-hook-2.png",
+      "layer": 12,
+      "target": [
+        1773,
+        408
+      ],
+      "width": 18,
+      "height": 19,
+      "page": 6,
+      "anchor": [
+        9,
+        14
+      ],
+      "requires": [
+        "peg-wall"
+      ],
+      "region": "daily",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        432.5,
+        403,
+        3.5648
+      ],
+      "pick": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "wall-pack-2",
+      "name": "票根书签挂包",
+      "image": "pieces/wall-pack-2.png",
+      "layer": 18,
+      "target": [
+        1774,
+        420
+      ],
+      "width": 16,
+      "height": 21,
+      "page": 6,
+      "anchor": [
+        9,
+        16
+      ],
+      "requires": [
+        "wall-hook-2"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        533.5,
+        69,
+        4.264
+      ],
+      "pick": [
+        8,
+        11
+      ]
+    },
+    {
+      "id": "wall-hook-3",
+      "name": "洞板挂钩 4",
+      "image": "pieces/wall-hook-3.png",
+      "layer": 12,
+      "target": [
+        1862,
+        422
+      ],
+      "width": 18,
+      "height": 19,
+      "page": 6,
+      "anchor": [
+        9,
+        14
+      ],
+      "requires": [
+        "peg-wall"
+      ],
+      "region": "daily",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        506.5,
+        403,
+        3.5648
+      ],
+      "pick": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "wall-pack-3",
+      "name": "吊卡纸胶带",
+      "image": "pieces/wall-pack-3.png",
+      "layer": 18,
+      "target": [
+        1863,
+        435
+      ],
+      "width": 16,
+      "height": 21,
+      "page": 6,
+      "anchor": [
+        9,
+        16
+      ],
+      "requires": [
+        "wall-hook-3"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        434.5,
+        149,
+        4.264
+      ],
+      "pick": [
+        8,
+        11
+      ]
+    },
+    {
+      "id": "wall-hook-4",
+      "name": "洞板挂钩 5",
+      "image": "pieces/wall-hook-4.png",
+      "layer": 12,
+      "target": [
+        1950,
+        409
+      ],
+      "width": 18,
+      "height": 19,
+      "page": 6,
+      "anchor": [
+        9,
+        14
+      ],
+      "requires": [
+        "peg-wall"
+      ],
+      "region": "daily",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        580.5,
+        333,
+        3.5648
+      ],
+      "pick": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "wall-pack-4",
+      "name": "挂装麻花棉线",
+      "image": "pieces/wall-pack-4.png",
+      "layer": 18,
+      "target": [
+        1951,
+        422
+      ],
+      "width": 16,
+      "height": 23,
+      "page": 6,
+      "anchor": [
+        9,
+        17
+      ],
+      "requires": [
+        "wall-hook-4"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        583.5,
+        168,
+        3.8932
+      ],
+      "pick": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "daily-0",
+      "name": "红封皮作业本",
+      "image": "pieces/daily-0.png",
+      "layer": 22,
+      "target": [
+        1597,
+        518
+      ],
+      "width": 39,
+      "height": 43,
+      "page": 6,
+      "anchor": [
+        20,
+        33
+      ],
+      "requires": [
+        "stationery-ledge"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        162,
+        330,
+        2.0824
+      ],
+      "pick": [
+        19,
+        23
+      ]
+    },
+    {
+      "id": "daily-1",
+      "name": "牛皮纸信封叠",
+      "image": "pieces/daily-1.png",
+      "layer": 22,
+      "target": [
+        1681,
+        527
+      ],
+      "width": 42,
+      "height": 33,
+      "page": 6,
+      "anchor": [
+        21,
+        26
+      ],
+      "requires": [
+        "stationery-ledge"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        445,
+        59.5,
+        2.132
+      ],
+      "pick": [
+        21,
+        17
+      ]
+    },
+    {
+      "id": "daily-2",
+      "name": "青枝笔记簿",
+      "image": "pieces/daily-2.png",
+      "layer": 22,
+      "target": [
+        1764,
+        518
+      ],
+      "width": 42,
+      "height": 43,
+      "page": 6,
+      "anchor": [
+        21,
+        33
+      ],
+      "requires": [
+        "stationery-ledge"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        68,
+        330,
+        2.0824
+      ],
+      "pick": [
+        21,
+        23
+      ]
+    },
+    {
+      "id": "daily-3",
+      "name": "窗边炭笔筒",
+      "image": "pieces/daily-3.png",
+      "layer": 22,
+      "target": [
+        1852,
+        524
+      ],
+      "width": 26,
+      "height": 36,
+      "page": 6,
+      "anchor": [
+        13,
+        29
+      ],
+      "requires": [
+        "stationery-ledge"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        510.5,
+        168,
+        2.4873
+      ],
+      "pick": [
+        13,
+        19
+      ]
+    },
+    {
+      "id": "daily-4",
+      "name": "蓝布面胶带",
+      "image": "pieces/daily-4.png",
+      "layer": 22,
+      "target": [
+        1945,
+        538
+      ],
+      "width": 21,
+      "height": 19,
+      "page": 6,
+      "anchor": [
+        10,
+        14
+      ],
+      "requires": [
+        "stationery-ledge"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        257,
+        326,
+        4.264
+      ],
+      "pick": [
+        10,
+        10
+      ]
+    },
+    {
+      "id": "daily-5",
+      "name": "黑白纽扣纸包",
+      "image": "pieces/daily-5.png",
+      "layer": 22,
+      "target": [
+        1627,
+        614
+      ],
+      "width": 28,
+      "height": 16,
+      "page": 6,
+      "anchor": [
+        14,
+        13
+      ],
+      "requires": [
+        "peg-wall"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        69,
+        410,
+        3.198
+      ],
+      "pick": [
+        14,
+        8
+      ]
+    },
+    {
+      "id": "daily-6",
+      "name": "方形彩色信笺",
+      "image": "pieces/daily-6.png",
+      "layer": 22,
+      "target": [
+        1750,
+        603
+      ],
+      "width": 42,
+      "height": 29,
+      "page": 6,
+      "anchor": [
+        21,
+        23
+      ],
+      "requires": [
+        "peg-wall"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        257,
+        407,
+        2.132
+      ],
+      "pick": [
+        21,
+        15
+      ]
+    },
+    {
+      "id": "daily-7",
+      "name": "手缝灰紫账本",
+      "image": "pieces/daily-7.png",
+      "layer": 22,
+      "target": [
+        1892,
+        603
+      ],
+      "width": 43,
+      "height": 29,
+      "page": 6,
+      "anchor": [
+        21,
+        23
+      ],
+      "requires": [
+        "peg-wall"
+      ],
+      "region": "daily",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        517,
+        252.5,
+        2.0824
+      ],
+      "pick": [
+        21,
+        15
+      ]
+    },
+    {
+      "id": "daily-8",
+      "name": "铅笔试色签",
+      "image": "pieces/daily-8.png",
+      "layer": 22,
+      "target": [
+        1951,
+        484
+      ],
+      "width": 18,
+      "height": 21,
+      "page": 6,
+      "anchor": [
+        9,
+        16
+      ],
+      "requires": [
+        "peg-wall"
+      ],
+      "region": "daily",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        606.5,
+        58,
+        3.2253
+      ],
+      "pick": [
+        9,
+        11
+      ]
+    },
+    {
+      "id": "island-crate-0",
+      "name": "架高的橘子周转箱",
+      "image": "pieces/island-crate-0.png",
+      "layer": 7,
+      "target": [
+        648,
+        689
+      ],
+      "width": 271,
+      "height": 241,
+      "page": 7,
+      "anchor": [
+        135,
+        187
+      ],
+      "requires": [],
+      "region": "island",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        128,
+        114.5,
+        0.7631
+      ],
+      "pick": [
+        84,
+        84
+      ]
+    },
+    {
+      "id": "island-crate-1",
+      "name": "倾斜的空苹果木筐",
+      "image": "pieces/island-crate-1.png",
+      "layer": 8,
+      "target": [
+        840,
+        757
+      ],
+      "width": 297,
+      "height": 218,
+      "page": 7,
+      "anchor": [
+        148,
+        170
+      ],
+      "requires": [],
+      "region": "island",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        138,
+        299,
+        0.7631
+      ],
+      "pick": [
+        146,
+        89
+      ]
+    },
+    {
+      "id": "island-crate-2",
+      "name": "趴低的散卖柳条篮",
+      "image": "pieces/island-crate-2.png",
+      "layer": 9,
+      "target": [
+        1082,
+        889
+      ],
+      "width": 228,
+      "height": 111,
+      "page": 7,
+      "anchor": [
+        114,
+        86
+      ],
+      "requires": [],
+      "region": "island",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        327.5,
+        65,
+        0.7631
+      ],
+      "pick": [
+        135,
+        54
+      ]
+    },
+    {
+      "id": "offer-0",
+      "name": "刚摆满的橘子",
+      "image": "pieces/offer-0.png",
+      "layer": 19,
+      "target": [
+        671,
+        693
+      ],
+      "width": 225,
+      "height": 100,
+      "page": 7,
+      "anchor": [
+        112,
+        78
+      ],
+      "requires": [
+        "island-crate-0"
+      ],
+      "region": "island",
+      "size": "medium",
+      "snapLimit": 30,
+      "tolerance": 4,
+      "sheet": [
+        443,
+        145.5,
+        0.5702
+      ],
+      "pick": [
+        112,
+        67
+      ]
+    },
+    {
+      "id": "offer-1",
+      "name": "挑剩的半筐青苹果",
+      "image": "pieces/offer-1.png",
+      "layer": 20,
+      "target": [
+        886,
+        780
+      ],
+      "width": 163,
+      "height": 93,
+      "page": 7,
+      "anchor": [
+        82,
+        72
+      ],
+      "requires": [
+        "island-crate-1",
+        "offer-12"
+      ],
+      "region": "island",
+      "size": "medium",
+      "snapLimit": 30,
+      "tolerance": 4,
+      "sheet": [
+        305,
+        153.5,
+        0.7871
+      ],
+      "pick": [
+        81,
+        62
+      ]
+    },
+    {
+      "id": "offer-2",
+      "name": "散放的五只梨",
+      "image": "pieces/offer-2.png",
+      "layer": 20,
+      "target": [
+        1109,
+        902
+      ],
+      "width": 106,
+      "height": 72,
+      "page": 7,
+      "anchor": [
+        53,
+        56
+      ],
+      "requires": [
+        "island-crate-2"
+      ],
+      "region": "island",
+      "size": "medium",
+      "snapLimit": 29,
+      "tolerance": 4,
+      "sheet": [
+        477,
+        59,
+        1.0065
+      ],
+      "pick": [
+        53,
+        48
+      ]
+    },
+    {
+      "id": "offer-3",
+      "name": "滚到木筐边的一只橘子",
+      "image": "pieces/offer-3.png",
+      "layer": 24,
+      "target": [
+        1049,
+        832
+      ],
+      "width": 35,
+      "height": 36,
+      "page": 7,
+      "anchor": [
+        17,
+        29
+      ],
+      "requires": [
+        "island-crate-1"
+      ],
+      "region": "island",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        292.5,
+        406.5,
+        1.8126
+      ],
+      "pick": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "offer-4",
+      "name": "压在筐前的带梗苹果",
+      "image": "pieces/offer-4.png",
+      "layer": 25,
+      "target": [
+        979,
+        839
+      ],
+      "width": 44,
+      "height": 45,
+      "page": 7,
+      "anchor": [
+        22,
+        35
+      ],
+      "requires": [
+        "island-crate-1"
+      ],
+      "region": "island",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        365.5,
+        406.5,
+        1.4501
+      ],
+      "pick": [
+        22,
+        24
+      ]
+    },
+    {
+      "id": "offer-5",
+      "name": "当季散卖手写立牌",
+      "image": "pieces/offer-5.png",
+      "layer": 17,
+      "target": [
+        1180,
+        823
+      ],
+      "width": 81,
+      "height": 94,
+      "page": 7,
+      "anchor": [
+        40,
+        73
+      ],
+      "requires": [
+        "island-crate-2"
+      ],
+      "region": "island",
+      "size": "medium",
+      "snapLimit": 26,
+      "tolerance": 4,
+      "sheet": [
+        580.5,
+        70,
+        1.0065
+      ],
+      "pick": [
+        40,
+        50
+      ]
+    },
+    {
+      "id": "offer-6",
+      "name": "折口敞开的牛皮称重袋",
+      "image": "pieces/offer-6.png",
+      "layer": 21,
+      "target": [
+        1213,
+        896
+      ],
+      "width": 67,
+      "height": 65,
+      "page": 7,
+      "anchor": [
+        33,
+        50
+      ],
+      "requires": [
+        "island-crate-2"
+      ],
+      "region": "island",
+      "size": "medium",
+      "snapLimit": 17,
+      "tolerance": 4,
+      "sheet": [
+        560,
+        168.5,
+        1.2876
+      ],
+      "pick": [
+        33,
+        34
+      ]
+    },
+    {
+      "id": "offer-7",
+      "name": "一份黄纸包好的果干",
+      "image": "pieces/offer-7.png",
+      "layer": 22,
+      "target": [
+        1202,
+        927
+      ],
+      "width": 42,
+      "height": 35,
+      "page": 7,
+      "anchor": [
+        22,
+        27
+      ],
+      "requires": [
+        "island-crate-2"
+      ],
+      "region": "island",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        512,
+        255.5,
+        2.054
+      ],
+      "pick": [
+        21,
+        19
+      ]
+    },
+    {
+      "id": "offer-8",
+      "name": "叠在篮边的扎口纸包",
+      "image": "pieces/offer-8.png",
+      "layer": 23,
+      "target": [
+        1244,
+        925
+      ],
+      "width": 45,
+      "height": 48,
+      "page": 7,
+      "anchor": [
+        23,
+        37
+      ],
+      "requires": [
+        "island-crate-2"
+      ],
+      "region": "island",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        419,
+        227,
+        1.7972
+      ],
+      "pick": [
+        22,
+        25
+      ]
+    },
+    {
+      "id": "offer-9",
+      "name": "露在开放格里的果干纸盒",
+      "image": "pieces/offer-9.png",
+      "layer": 21,
+      "target": [
+        692,
+        832
+      ],
+      "width": 61,
+      "height": 57,
+      "page": 7,
+      "anchor": [
+        30,
+        43
+      ],
+      "requires": [
+        "island-crate-0"
+      ],
+      "region": "island",
+      "size": "medium",
+      "snapLimit": 16,
+      "tolerance": 4,
+      "sheet": [
+        304,
+        240,
+        1.4142
+      ],
+      "pick": [
+        30,
+        30
+      ]
+    },
+    {
+      "id": "offer-10",
+      "name": "开放格里的一网备用橘子",
+      "image": "pieces/offer-10.png",
+      "layer": 22,
+      "target": [
+        753,
+        840
+      ],
+      "width": 67,
+      "height": 58,
+      "page": 7,
+      "anchor": [
+        33,
+        45
+      ],
+      "requires": [
+        "island-crate-0"
+      ],
+      "region": "island",
+      "size": "medium",
+      "snapLimit": 17,
+      "tolerance": 4,
+      "sheet": [
+        304,
+        327,
+        1.2876
+      ],
+      "pick": [
+        33,
+        31
+      ]
+    },
+    {
+      "id": "offer-11",
+      "name": "低篮侧面的轻编收纳篮",
+      "image": "pieces/offer-11.png",
+      "layer": 22,
+      "target": [
+        1262,
+        957
+      ],
+      "width": 49,
+      "height": 41,
+      "page": 7,
+      "anchor": [
+        24,
+        32
+      ],
+      "requires": [
+        "island-crate-2"
+      ],
+      "region": "island",
+      "size": "small",
+      "snapLimit": 13,
+      "tolerance": 6,
+      "sheet": [
+        597.5,
+        247,
+        1.3317
+      ],
+      "pick": [
+        24,
+        22
+      ]
+    },
+    {
+      "id": "offer-12",
+      "name": "折角露出来的牛皮纸衬",
+      "image": "pieces/offer-12.png",
+      "layer": 15,
+      "target": [
+        869,
+        788
+      ],
+      "width": 225,
+      "height": 78,
+      "page": 7,
+      "anchor": [
+        113,
+        60
+      ],
+      "requires": [
+        "island-crate-1"
+      ],
+      "region": "island",
+      "size": "medium",
+      "snapLimit": 30,
+      "tolerance": 4,
+      "sheet": [
+        89,
+        414,
+        0.5702
+      ],
+      "pick": [
+        157,
+        48
+      ]
+    },
+    {
+      "id": "offer-13",
+      "name": "散卖梨手写牌",
+      "image": "pieces/offer-13.png",
+      "layer": 31,
+      "target": [
+        1169,
+        953
+      ],
+      "width": 64,
+      "height": 45,
+      "page": 7,
+      "anchor": [
+        32,
+        35
+      ],
+      "requires": [
+        "island-crate-2"
+      ],
+      "region": "island",
+      "size": "small",
+      "snapLimit": 17,
+      "tolerance": 6,
+      "sheet": [
+        600,
+        308.5,
+        1.106
+      ],
+      "pick": [
+        32,
+        24
+      ]
+    },
+    {
+      "id": "offer-14",
+      "name": "橘子筐沿的手写价牌",
+      "image": "pieces/offer-14.png",
+      "layer": 31,
+      "target": [
+        790,
+        787
+      ],
+      "width": 64,
+      "height": 45,
+      "page": 7,
+      "anchor": [
+        32,
+        35
+      ],
+      "requires": [
+        "island-crate-0"
+      ],
+      "region": "island",
+      "size": "small",
+      "snapLimit": 17,
+      "tolerance": 6,
+      "sheet": [
+        392,
+        325.5,
+        1.106
+      ],
+      "pick": [
+        32,
+        24
+      ]
+    },
+    {
+      "id": "offer-15",
+      "name": "夹到苹果筐沿的手写价牌",
+      "image": "pieces/offer-15.png",
+      "layer": 31,
+      "target": [
+        1034,
+        859
+      ],
+      "width": 64,
+      "height": 45,
+      "page": 7,
+      "anchor": [
+        32,
+        35
+      ],
+      "requires": [
+        "island-crate-1"
+      ],
+      "region": "island",
+      "size": "small",
+      "snapLimit": 17,
+      "tolerance": 6,
+      "sheet": [
+        442,
+        384.5,
+        1.106
+      ],
+      "pick": [
+        32,
+        24
+      ]
+    },
+    {
+      "id": "offer-16",
+      "name": "搁在筐右耳边的小铁夹",
+      "image": "pieces/offer-16.png",
+      "layer": 27,
+      "target": [
+        1069,
+        820
+      ],
+      "width": 42,
+      "height": 29,
+      "page": 7,
+      "anchor": [
+        22,
+        23
+      ],
+      "requires": [
+        "island-crate-1"
+      ],
+      "region": "island",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        195.5,
+        414.5,
+        1.5537
+      ],
+      "pick": [
+        21,
+        15
+      ]
+    },
+    {
+      "id": "offer-17",
+      "name": "卷起来的散卖补货便签",
+      "image": "pieces/offer-17.png",
+      "layer": 26,
+      "target": [
+        1219,
+        942
+      ],
+      "width": 31,
+      "height": 42,
+      "page": 7,
+      "anchor": [
+        16,
+        33
+      ],
+      "requires": [
+        "island-crate-2"
+      ],
+      "region": "island",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        511,
+        333.5,
+        1.5537
+      ],
+      "pick": [
+        15,
+        22
+      ]
+    },
+    {
+      "id": "front-counter",
+      "name": "青漆收银柜台",
+      "image": "pieces/front-counter.png",
+      "layer": 5,
+      "target": [
+        1440,
+        1102
+      ],
+      "width": 554,
+      "height": 247,
+      "page": 8,
+      "anchor": [
+        277,
+        192
+      ],
+      "requires": [],
+      "region": "counter",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        460.5,
+        86.5,
+        0.5151
+      ],
+      "pick": [
+        277,
+        131
+      ]
+    },
+    {
+      "id": "packing-table",
+      "name": "后侧木打包台",
+      "image": "pieces/packing-table.png",
+      "layer": 6,
+      "target": [
+        1683,
+        776
+      ],
+      "width": 359,
+      "height": 210,
+      "page": 8,
+      "anchor": [
+        180,
+        164
+      ],
+      "requires": [],
+      "region": "counter",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        165.5,
+        106,
+        0.7949
+      ],
+      "pick": [
+        179,
+        111
+      ]
+    },
+    {
+      "id": "cash-step",
+      "name": "收银员脚边矮踏凳",
+      "image": "pieces/cash-step.png",
+      "layer": 5,
+      "target": [
+        1906,
+        1000
+      ],
+      "width": 95,
+      "height": 74,
+      "page": 8,
+      "anchor": [
+        47,
+        57
+      ],
+      "requires": [],
+      "region": "counter",
+      "size": "large",
+      "snapLimit": 26,
+      "tolerance": 4,
+      "sheet": [
+        87.5,
+        388.5,
+        1.3679
+      ],
+      "pick": [
+        47,
+        33
+      ]
+    },
+    {
+      "id": "bag-rack",
+      "name": "柜侧挂袋支架",
+      "image": "pieces/bag-rack.png",
+      "layer": 8,
+      "target": [
+        1902,
+        1186
+      ],
+      "width": 101,
+      "height": 109,
+      "page": 8,
+      "anchor": [
+        50,
+        84
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "large",
+      "snapLimit": 33,
+      "tolerance": 4,
+      "sheet": [
+        83,
+        263.5,
+        1.1922
+      ],
+      "pick": [
+        38,
+        24
+      ]
+    },
+    {
+      "id": "cash-a-0",
+      "name": "牛皮纸打包卷",
+      "image": "pieces/cash-a-0.png",
+      "layer": 20,
+      "target": [
+        1715,
+        774
+      ],
+      "width": 66,
+      "height": 44,
+      "page": 8,
+      "anchor": [
+        33,
+        33
+      ],
+      "requires": [
+        "packing-table"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 17,
+      "tolerance": 4,
+      "sheet": [
+        502.5,
+        193,
+        1.5056
+      ],
+      "pick": [
+        33,
+        23
+      ]
+    },
+    {
+      "id": "cash-a-1",
+      "name": "宽条纹包装纸",
+      "image": "pieces/cash-a-1.png",
+      "layer": 21,
+      "target": [
+        1816,
+        767
+      ],
+      "width": 66,
+      "height": 45,
+      "page": 8,
+      "anchor": [
+        33,
+        35
+      ],
+      "requires": [
+        "packing-table"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 17,
+      "tolerance": 4,
+      "sheet": [
+        393.5,
+        193.5,
+        1.5056
+      ],
+      "pick": [
+        33,
+        24
+      ]
+    },
+    {
+      "id": "cash-a-2",
+      "name": "备用纸袋压叠",
+      "image": "pieces/cash-a-2.png",
+      "layer": 22,
+      "target": [
+        1947,
+        782
+      ],
+      "width": 41,
+      "height": 25,
+      "page": 8,
+      "anchor": [
+        21,
+        20
+      ],
+      "requires": [
+        "packing-table"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        393.5,
+        267,
+        2.4237
+      ],
+      "pick": [
+        20,
+        13
+      ]
+    },
+    {
+      "id": "cash-a-3",
+      "name": "宽面牛皮纸胶带",
+      "image": "pieces/cash-a-3.png",
+      "layer": 23,
+      "target": [
+        1832,
+        807
+      ],
+      "width": 20,
+      "height": 17,
+      "page": 8,
+      "anchor": [
+        10,
+        12
+      ],
+      "requires": [
+        "packing-table"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 10,
+      "tolerance": 6,
+      "sheet": [
+        526.5,
+        361.5,
+        3.7583
+      ],
+      "pick": [
+        10,
+        9
+      ]
+    },
+    {
+      "id": "cash-a-4",
+      "name": "绕线球与打包棉绳",
+      "image": "pieces/cash-a-4.png",
+      "layer": 24,
+      "target": [
+        1898,
+        806
+      ],
+      "width": 23,
+      "height": 18,
+      "page": 8,
+      "anchor": [
+        11,
+        14
+      ],
+      "requires": [
+        "packing-table"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 10,
+      "tolerance": 4,
+      "sheet": [
+        211.5,
+        394.5,
+        4.3205
+      ],
+      "pick": [
+        11,
+        10
+      ]
+    },
+    {
+      "id": "cash-a-5",
+      "name": "待系绳小包裹",
+      "image": "pieces/cash-a-5.png",
+      "layer": 21,
+      "target": [
+        1966,
+        793
+      ],
+      "width": 58,
+      "height": 34,
+      "page": 8,
+      "anchor": [
+        29,
+        26
+      ],
+      "requires": [
+        "packing-table"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 15,
+      "tolerance": 4,
+      "sheet": [
+        502.5,
+        265,
+        1.7133
+      ],
+      "pick": [
+        29,
+        18
+      ]
+    },
+    {
+      "id": "cash-a-6",
+      "name": "打包用长清单",
+      "image": "pieces/cash-a-6.png",
+      "layer": 26,
+      "target": [
+        1730,
+        808
+      ],
+      "width": 29,
+      "height": 35,
+      "page": 8,
+      "anchor": [
+        15,
+        27
+      ],
+      "requires": [
+        "packing-table"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 10,
+      "tolerance": 6,
+      "sheet": [
+        605,
+        367.5,
+        2.1476
+      ],
+      "pick": [
+        14,
+        19
+      ]
+    },
+    {
+      "id": "cash-a-7",
+      "name": "打包铅笔",
+      "image": "pieces/cash-a-7.png",
+      "layer": 27,
+      "target": [
+        1801,
+        818
+      ],
+      "width": 27,
+      "height": 13,
+      "page": 8,
+      "anchor": [
+        14,
+        10
+      ],
+      "requires": [
+        "packing-table"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 10,
+      "tolerance": 6,
+      "sheet": [
+        502.5,
+        421,
+        2.7839
+      ],
+      "pick": [
+        13,
+        6
+      ]
+    },
+    {
+      "id": "cash-a-8",
+      "name": "包裹名签",
+      "image": "pieces/cash-a-8.png",
+      "layer": 28,
+      "target": [
+        1982,
+        824
+      ],
+      "width": 20,
+      "height": 15,
+      "page": 8,
+      "anchor": [
+        10,
+        11
+      ],
+      "requires": [
+        "packing-table"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 10,
+      "tolerance": 6,
+      "sheet": [
+        417.5,
+        405,
+        3.7583
+      ],
+      "pick": [
+        10,
+        8
+      ]
+    },
+    {
+      "id": "cash-a-9",
+      "name": "柜侧回收零钱篮",
+      "image": "pieces/cash-a-9.png",
+      "layer": 29,
+      "target": [
+        1451,
+        1224
+      ],
+      "width": 78,
+      "height": 56,
+      "page": 8,
+      "anchor": [
+        39,
+        44
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 20,
+      "tolerance": 4,
+      "sheet": [
+        320.5,
+        343.5,
+        1.274
+      ],
+      "pick": [
+        39,
+        30
+      ]
+    },
+    {
+      "id": "cash-a-10",
+      "name": "牛皮手提袋",
+      "image": "pieces/cash-a-10.png",
+      "layer": 30,
+      "target": [
+        1953,
+        1238
+      ],
+      "width": 62,
+      "height": 75,
+      "page": 8,
+      "anchor": [
+        31,
+        58
+      ],
+      "requires": [
+        "bag-rack"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 20,
+      "tolerance": 4,
+      "sheet": [
+        293,
+        248.5,
+        1.325
+      ],
+      "pick": [
+        31,
+        40
+      ]
+    },
+    {
+      "id": "cash-a-11",
+      "name": "纸袋柜侧夹签",
+      "image": "pieces/cash-a-11.png",
+      "layer": 31,
+      "target": [
+        1947,
+        1215
+      ],
+      "width": 22,
+      "height": 25,
+      "page": 8,
+      "anchor": [
+        11,
+        19
+      ],
+      "requires": [
+        "bag-rack"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        595,
+        282.5,
+        3.0066
+      ],
+      "pick": [
+        11,
+        13
+      ]
+    },
+    {
+      "id": "cash-a-12",
+      "name": "蓝边找零信封",
+      "image": "pieces/cash-a-12.png",
+      "layer": 32,
+      "target": [
+        1534,
+        1267
+      ],
+      "width": 49,
+      "height": 30,
+      "page": 8,
+      "anchor": [
+        24,
+        23
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 14,
+      "tolerance": 4,
+      "sheet": [
+        429.5,
+        337,
+        2.028
+      ],
+      "pick": [
+        24,
+        16
+      ]
+    },
+    {
+      "id": "cash-a-13",
+      "name": "柜台边的白花陶瓶",
+      "image": "pieces/cash-a-13.png",
+      "layer": 34,
+      "target": [
+        1935,
+        1005
+      ],
+      "width": 77,
+      "height": 142,
+      "page": 8,
+      "anchor": [
+        38,
+        110
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 29,
+      "tolerance": 4,
+      "sheet": [
+        202,
+        272.5,
+        1.0407
+      ],
+      "pick": [
+        38,
+        98
+      ]
+    },
+    {
+      "id": "cash-a-14",
+      "name": "纸卷上的铁夹",
+      "image": "pieces/cash-a-14.png",
+      "layer": 34,
+      "target": [
+        1766,
+        801
+      ],
+      "width": 9,
+      "height": 9,
+      "page": 8,
+      "anchor": [
+        5,
+        6
+      ],
+      "requires": [
+        "packing-table"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 10,
+      "tolerance": 6,
+      "sheet": [
+        599.5,
+        197.5,
+        8.3518
+      ],
+      "pick": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "cash-b-0",
+      "name": "可见金额的老收银机",
+      "image": "pieces/cash-b-0.png",
+      "layer": 20,
+      "target": [
+        1516,
+        1095
+      ],
+      "width": 90,
+      "height": 67,
+      "page": 9,
+      "anchor": [
+        45,
+        52
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 24,
+      "tolerance": 4,
+      "sheet": [
+        306,
+        297.5,
+        1.2613
+      ],
+      "pick": [
+        45,
+        36
+      ]
+    },
+    {
+      "id": "cash-b-1",
+      "name": "找零搪瓷碟",
+      "image": "pieces/cash-b-1.png",
+      "layer": 21,
+      "target": [
+        1677,
+        1135
+      ],
+      "width": 49,
+      "height": 29,
+      "page": 9,
+      "anchor": [
+        24,
+        22
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 14,
+      "tolerance": 4,
+      "sheet": [
+        303.5,
+        381,
+        2.2063
+      ],
+      "pick": [
+        24,
+        15
+      ]
+    },
+    {
+      "id": "cash-b-2",
+      "name": "撕下来的长票据",
+      "image": "pieces/cash-b-2.png",
+      "layer": 22,
+      "target": [
+        1737,
+        1132
+      ],
+      "width": 33,
+      "height": 43,
+      "page": 9,
+      "anchor": [
+        16,
+        33
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        413.5,
+        196.5,
+        2.5141
+      ],
+      "pick": [
+        16,
+        23
+      ]
+    },
+    {
+      "id": "cash-b-3",
+      "name": "柜台边海蓝胶纸座",
+      "image": "pieces/cash-b-3.png",
+      "layer": 23,
+      "target": [
+        1810,
+        1136
+      ],
+      "width": 25,
+      "height": 25,
+      "page": 9,
+      "anchor": [
+        12,
+        19
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        185.5,
+        78.5,
+        4.3243
+      ],
+      "pick": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "cash-b-4",
+      "name": "收银员的红笔",
+      "image": "pieces/cash-b-4.png",
+      "layer": 24,
+      "target": [
+        1847,
+        1163
+      ],
+      "width": 32,
+      "height": 13,
+      "page": 9,
+      "anchor": [
+        16,
+        10
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        517.5,
+        282,
+        3.3784
+      ],
+      "pick": [
+        16,
+        6
+      ]
+    },
+    {
+      "id": "cash-b-5",
+      "name": "小号奶油条纹购物袋",
+      "image": "pieces/cash-b-5.png",
+      "layer": 25,
+      "target": [
+        1911,
+        1230
+      ],
+      "width": 64,
+      "height": 75,
+      "page": 9,
+      "anchor": [
+        33,
+        58
+      ],
+      "requires": [
+        "bag-rack"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 20,
+      "tolerance": 4,
+      "sheet": [
+        525.5,
+        78.5,
+        1.4414
+      ],
+      "pick": [
+        32,
+        40
+      ]
+    },
+    {
+      "id": "cash-b-6",
+      "name": "柜侧青标提袋",
+      "image": "pieces/cash-b-6.png",
+      "layer": 26,
+      "target": [
+        1860,
+        1220
+      ],
+      "width": 71,
+      "height": 75,
+      "page": 9,
+      "anchor": [
+        35,
+        58
+      ],
+      "requires": [
+        "bag-rack"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 20,
+      "tolerance": 4,
+      "sheet": [
+        418.5,
+        78.5,
+        1.4414
+      ],
+      "pick": [
+        35,
+        40
+      ]
+    },
+    {
+      "id": "cash-b-7",
+      "name": "柜上口香糖盒",
+      "image": "pieces/cash-b-7.png",
+      "layer": 27,
+      "target": [
+        1857,
+        1102
+      ],
+      "width": 51,
+      "height": 49,
+      "page": 9,
+      "anchor": [
+        26,
+        38
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 14,
+      "tolerance": 4,
+      "sheet": [
+        303.5,
+        76,
+        2.1198
+      ],
+      "pick": [
+        25,
+        26
+      ]
+    },
+    {
+      "id": "cash-b-8",
+      "name": "收银台小饼干铁盒",
+      "image": "pieces/cash-b-8.png",
+      "layer": 28,
+      "target": [
+        1912,
+        1110
+      ],
+      "width": 41,
+      "height": 44,
+      "page": 9,
+      "anchor": [
+        20,
+        34
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 12,
+      "tolerance": 4,
+      "sheet": [
+        299.5,
+        191.5,
+        2.457
+      ],
+      "pick": [
+        20,
+        23
+      ]
+    },
+    {
+      "id": "cash-b-9",
+      "name": "收银台糖果标价",
+      "image": "pieces/cash-b-9.png",
+      "layer": 29,
+      "target": [
+        1866,
+        1144
+      ],
+      "width": 22,
+      "height": 14,
+      "page": 9,
+      "anchor": [
+        11,
+        11
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        526,
+        339.5,
+        3.717
+      ],
+      "pick": [
+        11,
+        7
+      ]
+    },
+    {
+      "id": "cash-b-10",
+      "name": "柜面整理付款小票",
+      "image": "pieces/cash-b-10.png",
+      "layer": 30,
+      "target": [
+        1614,
+        1156
+      ],
+      "width": 25,
+      "height": 17,
+      "page": 9,
+      "anchor": [
+        12,
+        12
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        596,
+        170,
+        3.271
+      ],
+      "pick": [
+        12,
+        9
+      ]
+    },
+    {
+      "id": "cash-b-11",
+      "name": "压在柜角的备用钥匙",
+      "image": "pieces/cash-b-11.png",
+      "layer": 31,
+      "target": [
+        1487,
+        1160
+      ],
+      "width": 15,
+      "height": 11,
+      "page": 9,
+      "anchor": [
+        8,
+        8
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        152,
+        408,
+        5.4516
+      ],
+      "pick": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "cash-b-12",
+      "name": "小票夹",
+      "image": "pieces/cash-b-12.png",
+      "layer": 32,
+      "target": [
+        1799,
+        1166
+      ],
+      "width": 11,
+      "height": 10,
+      "page": 9,
+      "anchor": [
+        5,
+        7
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        413,
+        297.5,
+        7.434
+      ],
+      "pick": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "cash-b-13",
+      "name": "柜台桌面的搪瓷杯",
+      "image": "pieces/cash-b-13.png",
+      "layer": 33,
+      "target": [
+        1486,
+        1125
+      ],
+      "width": 29,
+      "height": 29,
+      "page": 9,
+      "anchor": [
+        15,
+        22
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        185.5,
+        196.5,
+        3.7279
+      ],
+      "pick": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "cash-b-14",
+      "name": "开账用的小方本",
+      "image": "pieces/cash-b-14.png",
+      "layer": 34,
+      "target": [
+        1590,
+        1128
+      ],
+      "width": 51,
+      "height": 30,
+      "page": 9,
+      "anchor": [
+        26,
+        23
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 14,
+      "tolerance": 4,
+      "sheet": [
+        421.5,
+        381,
+        2.1198
+      ],
+      "pick": [
+        25,
+        16
+      ]
+    },
+    {
+      "id": "cash-b-15",
+      "name": "大号袋上留的手写标签",
+      "image": "pieces/cash-b-15.png",
+      "layer": 35,
+      "target": [
+        1941,
+        1264
+      ],
+      "width": 24,
+      "height": 25,
+      "page": 9,
+      "anchor": [
+        12,
+        19
+      ],
+      "requires": [
+        "cash-b-5"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        62.5,
+        385,
+        3.271
+      ],
+      "pick": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "cash-b-16",
+      "name": "柜前挂包零嘴",
+      "image": "pieces/cash-b-16.png",
+      "layer": 36,
+      "target": [
+        1755,
+        1234
+      ],
+      "width": 33,
+      "height": 33,
+      "page": 9,
+      "anchor": [
+        16,
+        26
+      ],
+      "requires": [
+        "front-counter"
+      ],
+      "region": "counter",
+      "size": "medium",
+      "snapLimit": 11,
+      "tolerance": 4,
+      "sheet": [
+        185.5,
+        314.5,
+        3.276
+      ],
+      "pick": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "cash-b-17",
+      "name": "零嘴挂包小价签",
+      "image": "pieces/cash-b-17.png",
+      "layer": 37,
+      "target": [
+        1773,
+        1256
+      ],
+      "width": 25,
+      "height": 18,
+      "page": 9,
+      "anchor": [
+        12,
+        14
+      ],
+      "requires": [
+        "cash-b-16"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        505,
+        171.5,
+        3.271
+      ],
+      "pick": [
+        12,
+        10
+      ]
+    },
+    {
+      "id": "cash-b-18",
+      "name": "找零碟下的小票角",
+      "image": "pieces/cash-b-18.png",
+      "layer": 38,
+      "target": [
+        1712,
+        1159
+      ],
+      "width": 25,
+      "height": 14,
+      "page": 9,
+      "anchor": [
+        12,
+        11
+      ],
+      "requires": [
+        "cash-b-1"
+      ],
+      "region": "counter",
+      "size": "small",
+      "snapLimit": 11,
+      "tolerance": 6,
+      "sheet": [
+        526,
+        398,
+        3.271
+      ],
+      "pick": [
+        12,
+        7
+      ]
+    },
+    {
+      "id": "delivery-cart",
+      "name": "送货用绿漆手推车",
+      "image": "pieces/delivery-cart.png",
+      "layer": 8,
+      "target": [
+        858,
+        1265
+      ],
+      "width": 229,
+      "height": 237,
+      "page": 10,
+      "anchor": [
+        114,
+        185
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        118.5,
+        105.5,
+        0.6859
+      ],
+      "pick": [
+        85,
+        168
+      ]
+    },
+    {
+      "id": "delivery-crate",
+      "name": "手推车上的板条木箱",
+      "image": "pieces/delivery-crate.png",
+      "layer": 12,
+      "target": [
+        926,
+        1322
+      ],
+      "width": 166,
+      "height": 103,
+      "page": 10,
+      "anchor": [
+        83,
+        80
+      ],
+      "requires": [
+        "delivery-cart"
+      ],
+      "region": "stock",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        263.5,
+        145.5,
+        0.6859
+      ],
+      "pick": [
+        83,
+        55
+      ]
+    },
+    {
+      "id": "soda-crate",
+      "name": "周转汽水木箱",
+      "image": "pieces/soda-crate.png",
+      "layer": 10,
+      "target": [
+        1140,
+        1373
+      ],
+      "width": 147,
+      "height": 105,
+      "page": 10,
+      "anchor": [
+        73,
+        82
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        548.5,
+        143.5,
+        0.6897
+      ],
+      "pick": [
+        73,
+        56
+      ]
+    },
+    {
+      "id": "stock-pallet",
+      "name": "门边周转木托板",
+      "image": "pieces/stock-pallet.png",
+      "layer": 5,
+      "target": [
+        1285,
+        1399
+      ],
+      "width": 248,
+      "height": 111,
+      "page": 10,
+      "anchor": [
+        124,
+        86
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        292,
+        62.5,
+        0.6859
+      ],
+      "pick": [
+        124,
+        59
+      ]
+    },
+    {
+      "id": "loose-crate",
+      "name": "门边矮木框",
+      "image": "pieces/loose-crate.png",
+      "layer": 9,
+      "target": [
+        1337,
+        1286
+      ],
+      "width": 129,
+      "height": 93,
+      "page": 10,
+      "anchor": [
+        64,
+        72
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "large",
+      "snapLimit": 34,
+      "tolerance": 4,
+      "sheet": [
+        548.5,
+        61,
+        0.786
+      ],
+      "pick": [
+        64,
+        49
+      ]
+    },
+    {
+      "id": "cart-case",
+      "name": "推车上待卸的封口纸箱",
+      "image": "pieces/cart-case.png",
+      "layer": 14,
+      "target": [
+        928,
+        1225
+      ],
+      "width": 144,
+      "height": 132,
+      "page": 10,
+      "anchor": [
+        72,
+        103
+      ],
+      "requires": [
+        "delivery-crate"
+      ],
+      "region": "stock",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        437.5,
+        70.5,
+        0.7041
+      ],
+      "pick": [
+        72,
+        70
+      ]
+    },
+    {
+      "id": "stock-a-0",
+      "name": "卸下的棉线米袋",
+      "image": "pieces/stock-a-0.png",
+      "layer": 22,
+      "target": [
+        1041,
+        1398
+      ],
+      "width": 87,
+      "height": 96,
+      "page": 10,
+      "anchor": [
+        43,
+        75
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 25,
+      "tolerance": 4,
+      "sheet": [
+        494,
+        232.5,
+        0.9045
+      ],
+      "pick": [
+        43,
+        51
+      ]
+    },
+    {
+      "id": "stock-a-1",
+      "name": "木框旁的备用油壶",
+      "image": "pieces/stock-a-1.png",
+      "layer": 23,
+      "target": [
+        1379,
+        1239
+      ],
+      "width": 50,
+      "height": 69,
+      "page": 10,
+      "anchor": [
+        25,
+        54
+      ],
+      "requires": [
+        "loose-crate"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 18,
+      "tolerance": 4,
+      "sheet": [
+        370,
+        389,
+        1.1237
+      ],
+      "pick": [
+        25,
+        37
+      ]
+    },
+    {
+      "id": "stock-a-2",
+      "name": "推车束箱绳",
+      "image": "pieces/stock-a-2.png",
+      "layer": 24,
+      "target": [
+        989,
+        1301
+      ],
+      "width": 94,
+      "height": 56,
+      "page": 10,
+      "anchor": [
+        48,
+        43
+      ],
+      "requires": [
+        "cart-case"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 25,
+      "tolerance": 4,
+      "sheet": [
+        398.5,
+        292.5,
+        0.9045
+      ],
+      "pick": [
+        46,
+        29
+      ]
+    },
+    {
+      "id": "stock-a-3",
+      "name": "夹在手推车上的送货回执",
+      "image": "pieces/stock-a-3.png",
+      "layer": 25,
+      "target": [
+        875,
+        1300
+      ],
+      "width": 59,
+      "height": 72,
+      "page": 10,
+      "anchor": [
+        30,
+        55
+      ],
+      "requires": [
+        "delivery-cart"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 19,
+      "tolerance": 4,
+      "sheet": [
+        300.5,
+        389,
+        1.0768
+      ],
+      "pick": [
+        29,
+        38
+      ]
+    },
+    {
+      "id": "stock-a-4",
+      "name": "木框上的易碎小挂牌",
+      "image": "pieces/stock-a-4.png",
+      "layer": 26,
+      "target": [
+        1184,
+        1428
+      ],
+      "width": 51,
+      "height": 39,
+      "page": 10,
+      "anchor": [
+        25,
+        30
+      ],
+      "requires": [
+        "soda-crate"
+      ],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 13,
+      "tolerance": 6,
+      "sheet": [
+        505,
+        399.5,
+        1.1499
+      ],
+      "pick": [
+        25,
+        21
+      ]
+    },
+    {
+      "id": "stock-a-5",
+      "name": "托板边半卷封箱胶带",
+      "image": "pieces/stock-a-5.png",
+      "layer": 27,
+      "target": [
+        1369,
+        1437
+      ],
+      "width": 60,
+      "height": 50,
+      "page": 10,
+      "anchor": [
+        30,
+        39
+      ],
+      "requires": [
+        "stock-pallet"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 16,
+      "tolerance": 4,
+      "sheet": [
+        581.5,
+        308.5,
+        1.2922
+      ],
+      "pick": [
+        30,
+        26
+      ]
+    },
+    {
+      "id": "stock-a-6",
+      "name": "卸货篮里的青柠",
+      "image": "pieces/stock-a-6.png",
+      "layer": 28,
+      "target": [
+        1342,
+        1268
+      ],
+      "width": 87,
+      "height": 66,
+      "page": 10,
+      "anchor": [
+        43,
+        51
+      ],
+      "requires": [
+        "loose-crate"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 24,
+      "tolerance": 4,
+      "sheet": [
+        381,
+        228,
+        0.9045
+      ],
+      "pick": [
+        43,
+        35
+      ]
+    },
+    {
+      "id": "stock-a-7",
+      "name": "绑车绳标记笔",
+      "image": "pieces/stock-a-7.png",
+      "layer": 29,
+      "target": [
+        1033,
+        1335
+      ],
+      "width": 59,
+      "height": 38,
+      "page": 10,
+      "anchor": [
+        30,
+        30
+      ],
+      "requires": [
+        "delivery-crate"
+      ],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 16,
+      "tolerance": 6,
+      "sheet": [
+        573,
+        419,
+        0.994
+      ],
+      "pick": [
+        29,
+        20
+      ]
+    },
+    {
+      "id": "stock-a-8",
+      "name": "周转箱退回信封",
+      "image": "pieces/stock-a-8.png",
+      "layer": 30,
+      "target": [
+        1133,
+        1471
+      ],
+      "width": 50,
+      "height": 38,
+      "page": 10,
+      "anchor": [
+        25,
+        30
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        307.5,
+        296.5,
+        1.5506
+      ],
+      "pick": [
+        25,
+        20
+      ]
+    },
+    {
+      "id": "stock-a-9",
+      "name": "落在纸箱边的备货面袋",
+      "image": "pieces/stock-a-9.png",
+      "layer": 31,
+      "target": [
+        1460,
+        1420
+      ],
+      "width": 68,
+      "height": 81,
+      "page": 10,
+      "anchor": [
+        34,
+        63
+      ],
+      "requires": [
+        "stock-pallet"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 22,
+      "tolerance": 4,
+      "sheet": [
+        575.5,
+        228,
+        0.9572
+      ],
+      "pick": [
+        34,
+        43
+      ]
+    },
+    {
+      "id": "stock-a-10",
+      "name": "周转区的旧搪瓷杯",
+      "image": "pieces/stock-a-10.png",
+      "layer": 32,
+      "target": [
+        1263,
+        1407
+      ],
+      "width": 35,
+      "height": 36,
+      "page": 10,
+      "anchor": [
+        18,
+        28
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        297.5,
+        227.5,
+        1.6291
+      ],
+      "pick": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "stock-a-11",
+      "name": "木托板编号牌",
+      "image": "pieces/stock-a-11.png",
+      "layer": 33,
+      "target": [
+        1433,
+        1468
+      ],
+      "width": 48,
+      "height": 33,
+      "page": 10,
+      "anchor": [
+        24,
+        25
+      ],
+      "requires": [
+        "stock-pallet"
+      ],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 13,
+      "tolerance": 6,
+      "sheet": [
+        573,
+        370.5,
+        1.2218
+      ],
+      "pick": [
+        24,
+        17
+      ]
+    },
+    {
+      "id": "stock-a-12",
+      "name": "未绕好的散绳带",
+      "image": "pieces/stock-a-12.png",
+      "layer": 34,
+      "target": [
+        919,
+        1450
+      ],
+      "width": 97,
+      "height": 45,
+      "page": 10,
+      "anchor": [
+        49,
+        34
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 27,
+      "tolerance": 4,
+      "sheet": [
+        451.5,
+        347.5,
+        0.9045
+      ],
+      "pick": [
+        47,
+        23
+      ]
+    },
+    {
+      "id": "stock-a-13",
+      "name": "从周转箱取出的试货包",
+      "image": "pieces/stock-a-13.png",
+      "layer": 35,
+      "target": [
+        1095,
+        1408
+      ],
+      "width": 36,
+      "height": 29,
+      "page": 10,
+      "anchor": [
+        18,
+        22
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        437,
+        401,
+        1.6291
+      ],
+      "pick": [
+        18,
+        15
+      ]
+    },
+    {
+      "id": "delivery-box",
+      "name": "露出箱底的空到货箱",
+      "image": "pieces/delivery-box.png",
+      "layer": 14,
+      "target": [
+        1081,
+        1270
+      ],
+      "width": 139,
+      "height": 106,
+      "page": 11,
+      "anchor": [
+        70,
+        82
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        100,
+        80,
+        1.0787
+      ],
+      "pick": [
+        69,
+        56
+      ]
+    },
+    {
+      "id": "delivery-second",
+      "name": "留着一侧封条的第二箱",
+      "image": "pieces/delivery-second.png",
+      "layer": 14,
+      "target": [
+        1372,
+        1386
+      ],
+      "width": 133,
+      "height": 91,
+      "page": 11,
+      "anchor": [
+        67,
+        72
+      ],
+      "requires": [
+        "stock-pallet"
+      ],
+      "region": "stock",
+      "size": "large",
+      "snapLimit": 35,
+      "tolerance": 4,
+      "sheet": [
+        100,
+        198,
+        1.1274
+      ],
+      "pick": [
+        66,
+        48
+      ]
+    },
+    {
+      "id": "delivery-bottles",
+      "name": "露出六个瓶口的玻璃汽水",
+      "image": "pieces/delivery-bottles.png",
+      "layer": 36,
+      "target": [
+        1093,
+        1267
+      ],
+      "width": 108,
+      "height": 51,
+      "page": 11,
+      "anchor": [
+        54,
+        40
+      ],
+      "requires": [
+        "delivery-box"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 28,
+      "tolerance": 4,
+      "sheet": [
+        256.5,
+        181,
+        1.3377
+      ],
+      "pick": [
+        57,
+        36
+      ]
+    },
+    {
+      "id": "delivery-cartons",
+      "name": "箱内成排的四盒奶",
+      "image": "pieces/delivery-cartons.png",
+      "layer": 36,
+      "target": [
+        1382,
+        1393
+      ],
+      "width": 106,
+      "height": 57,
+      "page": 11,
+      "anchor": [
+        54,
+        45
+      ],
+      "requires": [
+        "delivery-second"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 28,
+      "tolerance": 4,
+      "sheet": [
+        214,
+        297,
+        1.3377
+      ],
+      "pick": [
+        49,
+        30
+      ]
+    },
+    {
+      "id": "delivery-flap",
+      "name": "朝前翻下的瓦楞纸箱盖",
+      "image": "pieces/delivery-flap.png",
+      "layer": 40,
+      "target": [
+        1092,
+        1310
+      ],
+      "width": 121,
+      "height": 48,
+      "page": 11,
+      "anchor": [
+        61,
+        37
+      ],
+      "requires": [
+        "delivery-bottles"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 31,
+      "tolerance": 4,
+      "sheet": [
+        348,
+        377,
+        1.3377
+      ],
+      "pick": [
+        60,
+        25
+      ]
+    },
+    {
+      "id": "delivery-fold",
+      "name": "半搭纸箱盖",
+      "image": "pieces/delivery-fold.png",
+      "layer": 40,
+      "target": [
+        1384,
+        1423
+      ],
+      "width": 108,
+      "height": 42,
+      "page": 11,
+      "anchor": [
+        54,
+        33
+      ],
+      "requires": [
+        "delivery-cartons"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 28,
+      "tolerance": 4,
+      "sheet": [
+        410.5,
+        175,
+        1.3377
+      ],
+      "pick": [
+        54,
+        22
+      ]
+    },
+    {
+      "id": "delivery-note",
+      "name": "压在开箱角上的周末送货单",
+      "image": "pieces/delivery-note.png",
+      "layer": 50,
+      "target": [
+        1168,
+        1303
+      ],
+      "width": 41,
+      "height": 47,
+      "page": 11,
+      "anchor": [
+        21,
+        36
+      ],
+      "requires": [
+        "delivery-flap"
+      ],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        456,
+        256,
+        1.8453
+      ],
+      "pick": [
+        20,
+        25
+      ]
+    },
+    {
+      "id": "delivery-marker",
+      "name": "搁在纸箱沿上的粗记号笔",
+      "image": "pieces/delivery-marker.png",
+      "layer": 52,
+      "target": [
+        1125,
+        1332
+      ],
+      "width": 41,
+      "height": 27,
+      "page": 11,
+      "anchor": [
+        21,
+        21
+      ],
+      "requires": [
+        "delivery-flap"
+      ],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        546.5,
+        221.5,
+        2.1154
+      ],
+      "pick": [
+        20,
+        14
+      ]
+    },
+    {
+      "id": "delivery-clip",
+      "name": "送货单的一枚铁夹",
+      "image": "pieces/delivery-clip.png",
+      "layer": 52,
+      "target": [
+        1186,
+        1303
+      ],
+      "width": 23,
+      "height": 17,
+      "page": 11,
+      "anchor": [
+        12,
+        13
+      ],
+      "requires": [
+        "delivery-note"
+      ],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        535.5,
+        151,
+        3.7709
+      ],
+      "pick": [
+        11,
+        9
+      ]
+    },
+    {
+      "id": "delivery-box-tape",
+      "name": "掀起的第二箱胶带",
+      "image": "pieces/delivery-box-tape.png",
+      "layer": 51,
+      "target": [
+        1446,
+        1437
+      ],
+      "width": 57,
+      "height": 36,
+      "page": 11,
+      "anchor": [
+        28,
+        28
+      ],
+      "requires": [
+        "delivery-fold"
+      ],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 15,
+      "tolerance": 6,
+      "sheet": [
+        68.5,
+        410,
+        1.5216
+      ],
+      "pick": [
+        28,
+        17
+      ]
+    },
+    {
+      "id": "stock-b-0",
+      "name": "六瓶汽水的到货挂牌",
+      "image": "pieces/stock-b-0.png",
+      "layer": 47,
+      "target": [
+        1098,
+        1353
+      ],
+      "width": 32,
+      "height": 32,
+      "page": 11,
+      "anchor": [
+        16,
+        24
+      ],
+      "requires": [
+        "delivery-flap"
+      ],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        500.5,
+        66,
+        2.7103
+      ],
+      "pick": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "stock-b-1",
+      "name": "刚拿出的青柠汽水",
+      "image": "pieces/stock-b-1.png",
+      "layer": 48,
+      "target": [
+        1228,
+        1300
+      ],
+      "width": 38,
+      "height": 57,
+      "page": 11,
+      "anchor": [
+        19,
+        45
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 15,
+      "tolerance": 4,
+      "sheet": [
+        409.5,
+        80,
+        2.0116
+      ],
+      "pick": [
+        19,
+        30
+      ]
+    },
+    {
+      "id": "stock-b-2",
+      "name": "从木周转箱露出的橘子汽水",
+      "image": "pieces/stock-b-2.png",
+      "layer": 49,
+      "target": [
+        1193,
+        1370
+      ],
+      "width": 48,
+      "height": 63,
+      "page": 11,
+      "anchor": [
+        24,
+        49
+      ],
+      "requires": [
+        "soda-crate"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 16,
+      "tolerance": 4,
+      "sheet": [
+        228,
+        80,
+        1.82
+      ],
+      "pick": [
+        24,
+        33
+      ]
+    },
+    {
+      "id": "stock-b-3",
+      "name": "周转木箱里的汽水圆罐",
+      "image": "pieces/stock-b-3.png",
+      "layer": 50,
+      "target": [
+        1230,
+        1371
+      ],
+      "width": 56,
+      "height": 59,
+      "page": 11,
+      "anchor": [
+        28,
+        45
+      ],
+      "requires": [
+        "soda-crate"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 16,
+      "tolerance": 4,
+      "sheet": [
+        79.5,
+        316,
+        1.9434
+      ],
+      "pick": [
+        28,
+        31
+      ]
+    },
+    {
+      "id": "stock-b-4",
+      "name": "待验货的软糖小袋",
+      "image": "pieces/stock-b-4.png",
+      "layer": 51,
+      "target": [
+        1392,
+        1310
+      ],
+      "width": 57,
+      "height": 47,
+      "page": 11,
+      "anchor": [
+        28,
+        36
+      ],
+      "requires": [
+        "loose-crate"
+      ],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 15,
+      "tolerance": 4,
+      "sheet": [
+        200.5,
+        392,
+        2.0116
+      ],
+      "pick": [
+        28,
+        25
+      ]
+    },
+    {
+      "id": "stock-b-5",
+      "name": "木箱上的清点贴条",
+      "image": "pieces/stock-b-5.png",
+      "layer": 52,
+      "target": [
+        1175,
+        1456
+      ],
+      "width": 48,
+      "height": 27,
+      "page": 11,
+      "anchor": [
+        24,
+        21
+      ],
+      "requires": [
+        "soda-crate"
+      ],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 13,
+      "tolerance": 6,
+      "sheet": [
+        546.5,
+        284,
+        1.8069
+      ],
+      "pick": [
+        24,
+        14
+      ]
+    },
+    {
+      "id": "stock-b-6",
+      "name": "箱侧批次纸签",
+      "image": "pieces/stock-b-6.png",
+      "layer": 53,
+      "target": [
+        1250,
+        1441
+      ],
+      "width": 44,
+      "height": 24,
+      "page": 11,
+      "anchor": [
+        22,
+        18
+      ],
+      "requires": [
+        "soda-crate"
+      ],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 12,
+      "tolerance": 6,
+      "sheet": [
+        481.5,
+        341.5,
+        1.9711
+      ],
+      "pick": [
+        22,
+        13
+      ]
+    },
+    {
+      "id": "stock-b-7",
+      "name": "刚下车的提手油壶",
+      "image": "pieces/stock-b-7.png",
+      "layer": 54,
+      "target": [
+        1040,
+        1250
+      ],
+      "width": 44,
+      "height": 63,
+      "page": 11,
+      "anchor": [
+        22,
+        49
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 16,
+      "tolerance": 4,
+      "sheet": [
+        321.5,
+        80,
+        1.82
+      ],
+      "pick": [
+        22,
+        33
+      ]
+    },
+    {
+      "id": "stock-b-8",
+      "name": "折角进货包单",
+      "image": "pieces/stock-b-8.png",
+      "layer": 55,
+      "target": [
+        1326,
+        1492
+      ],
+      "width": 53,
+      "height": 38,
+      "page": 11,
+      "anchor": [
+        27,
+        30
+      ],
+      "requires": [],
+      "region": "stock",
+      "size": "medium",
+      "snapLimit": 13,
+      "tolerance": 4,
+      "sheet": [
+        351.5,
+        266,
+        2.1634
+      ],
+      "pick": [
+        26,
+        20
+      ]
+    },
+    {
+      "id": "stock-b-9",
+      "name": "散开的束箱绳团",
+      "image": "pieces/stock-b-9.png",
+      "layer": 56,
+      "target": [
+        1312,
+        1458
+      ],
+      "width": 45,
+      "height": 48,
+      "page": 11,
+      "anchor": [
+        22,
+        37
+      ],
+      "requires": [
+        "stock-pallet"
+      ],
+      "region": "stock",
+      "size": "small",
+      "snapLimit": 13,
+      "tolerance": 6,
+      "sheet": [
+        594,
+        66,
+        1.8069
+      ],
+      "pick": [
+        22,
+        25
+      ]
+    },
+    {
+      "id": "person-shopper",
+      "name": "挑文具的顾客",
+      "page": 6,
+      "image": "pieces/person-shopper.png",
+      "target": [
+        1594,
+        512
+      ],
+      "width": 121,
+      "height": 317,
+      "anchor": [
+        61,
+        259
+      ],
+      "layer": 66,
+      "requires": [],
+      "size": "large",
+      "snapLimit": 31,
+      "tolerance": 5,
+      "region": "daily",
+      "sheet": [
+        339,
+        150,
+        0.7921
+      ],
+      "pick": [
+        64,
+        98
+      ]
+    },
+    {
+      "id": "person-clerk",
+      "name": "柜台后的收银员",
+      "page": 9,
+      "image": "pieces/person-clerk.png",
+      "target": [
+        1537,
+        893
+      ],
+      "width": 110,
+      "height": 347,
+      "anchor": [
+        55,
+        285
+      ],
+      "layer": 4.5,
+      "requires": [],
+      "size": "large",
+      "snapLimit": 31,
+      "tolerance": 5,
+      "region": "counter",
+      "sheet": [
+        72.5,
+        179.5,
+        0.8947
+      ],
+      "pick": [
+        58,
+        108
+      ]
+    },
+    {
+      "id": "person-loader",
+      "name": "戴灰帽的送货员",
+      "page": 10,
+      "image": "pieces/person-loader.png",
+      "target": [
+        801,
+        905
+      ],
+      "width": 189,
+      "height": 373,
+      "anchor": [
+        95,
+        307
+      ],
+      "layer": 35,
+      "requires": [],
+      "size": "large",
+      "snapLimit": 31,
+      "tolerance": 5,
+      "region": "stock",
+      "sheet": [
+        96,
+        307.5,
+        0.5969
+      ],
+      "pick": [
+        100,
+        116
+      ]
+    },
+    {
+      "id": "person-grocer",
+      "name": "系围裙的杂货铺店员",
+      "page": 10,
+      "image": "pieces/person-grocer.png",
+      "target": [
+        1061,
+        905
+      ],
+      "width": 163,
+      "height": 373,
+      "anchor": [
+        82,
+        307
+      ],
+      "layer": 36,
+      "requires": [],
+      "size": "large",
+      "snapLimit": 31,
+      "tolerance": 5,
+      "region": "stock",
+      "sheet": [
+        210.5,
+        307.5,
+        0.5969
+      ],
+      "pick": [
+        86,
+        116
+      ]
+    },
+    {
+      "id": "person-fruit-crate",
+      "name": "两位店员抬着的橘子木箱",
+      "page": 10,
+      "image": "pieces/person-fruit-crate.png",
+      "target": [
+        931,
+        1019
+      ],
+      "width": 166,
+      "height": 90,
+      "anchor": [
+        83,
+        77
+      ],
+      "layer": 34,
+      "requires": [],
+      "size": "medium",
+      "snapLimit": 31,
+      "tolerance": 5,
+      "region": "stock",
+      "sheet": [
+        387.5,
+        157.5,
+        0.6946
+      ],
+      "pick": [
+        88,
+        54
+      ]
+    }
+  ]
+}
