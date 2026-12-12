@@ -3,3 +3,8 @@ dist/
 test-results/
 playwright-report/
 art-check/
+
+.kit-cache/
+.kit-stage-*/
+public/__kits/
+src/content/generated.ts

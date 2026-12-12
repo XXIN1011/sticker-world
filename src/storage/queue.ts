@@ -1,4 +1,4 @@
-import { restore, type Progress, type Scene } from './scene'
+import { fresh, type Progress } from '../engine/core/rules'
 
 export type SaveStatus = 'idle' | 'loading' | 'saving' | 'saved' | 'error'
 const database = 'sticker-atelier'
@@ -27,7 +27,8 @@ export class SaveQueue {
   status: SaveStatus = 'idle'
   conflict = false
 
-  constructor(private scene: Scene, private notify: () => void) {
+  constructor(private scene: { id: string; version: number }, private notify: () => void,
+    private decode: (current: Progress | undefined, previous: (version: number) => Promise<Progress | undefined>) => Promise<Progress>) {
     this.key = `${scene.id}:${scene.version}`
   }
 
@@ -42,20 +43,24 @@ export class SaveQueue {
       this.db = await open()
       const record = await this.getRecord(this.key)
       this.revision = record?.revision ?? 0
-      let progress = record?.progress
-      if (!record) {
-        for (const upgrade of this.scene.upgrades) {
-          const legacy = await this.getRecord(`${this.scene.id}:${upgrade.fromVersion}`)
-          if (!legacy) continue
-          progress = upgrade.migrate(legacy.progress)
-          break
-        }
-      }
+      const prefix = this.scene.id + ':'
+      const progress = record || await this.hasPrevious(prefix)
+        ? await this.decode(record?.progress, async version => (await this.getRecord(prefix + version))?.progress)
+        : undefined
       this.flag(progress ? 'saved' : 'idle')
-      return restore(this.scene, progress)
+      return progress ?? fresh()
     } catch {
       this.flag('error')
     }
+  }
+
+  private hasPrevious(prefix: string) {
+    return new Promise<boolean>((resolve, reject) => {
+      const tx = this.db!.transaction(store, 'readonly')
+      const req = tx.objectStore(store).count(IDBKeyRange.bound(prefix, prefix + '\uffff'))
+      req.onsuccess = () => resolve(req.result > 0)
+      tx.onabort = () => reject(tx.error)
+    })
   }
 
   private getRecord(key: string) {

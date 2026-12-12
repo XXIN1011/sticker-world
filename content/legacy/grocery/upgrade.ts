@@ -1,4 +1,4 @@
-import type { Action, Progress } from '../scene'
+import type { Action, Progress } from '../../../src/engine/core/rules'
 
 const apples = 'offer-1'
 const liner = 'offer-12'

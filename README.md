@@ -1,6 +1,6 @@
 # 造景贴纸
 
-在手机或电脑浏览器里对照成品，用镊子拖贴零件。街角面包店有 28 片，雨后街角花摊有 26 片，各有两张贴纸页。《巷口杂货铺·周末到货》有 245 片、12 张贴纸页和八个可直达区域。《乐意效劳》有 378 片、33 页和 29 个可直达区域。
+在手机或电脑浏览器里对照成品，用镊子拖贴零件。街角面包店有 28 片，雨后街角花摊有 26 片，各有两张贴纸页。《巷口杂货铺·周末到货》有 245 片、12 张贴纸页和八个可直达区域。《乐意效劳》有 378 片、33 页和 29 个可直达区域。《秋日精灵野餐会》有 293 片、3 张整页和 12 个区域。五套合计 970 片、52 页。
 
 [GitHub Pages](https://xxin1011.github.io/sticker-world/) · [面包店操作演示](https://xxin1011.github.io/sticker-world/demo/StickerWorld-demo.mp4)
 
@@ -15,13 +15,34 @@ npm run dev
 
 打开终端显示的地址，在首页选套装。地址后加 `?kit=rain-flower-stall` 可直达花摊，`?kit=grocery` 可直达杂货铺。用同一局域网中的手机打开时，可以运行 `npm run dev -- --host 0.0.0.0`，再访问终端显示的 Network 地址。
 
+## 十分钟接入第一套样例
+
+已安装依赖后，在仓库根目录执行。命令适用于 PowerShell 和 Linux。
+
+~~~sh
+npm run kit:new -- window-garden
+npm run kit:build -- window-garden
+npm run kit:check -- window-garden
+npm run kit:preview -- window-garden
+npm run kit:play -- window-garden
+~~~
+
+1. new 把[两片可玩模板](templates/window-garden/)复制到 `content/kits/window-garden/`。同名目录不会被覆盖。用自己的 kit.json、layout.json、base.png 和 stickers/ 下的独立透明 PNG 替换示例内容。
+2. build 单套打包，check 校验源图和图集。preview 生成 `art-check/kits/window-garden/index.html`，包含整页、合成、目标 ID 和黑白底独立图片。play 在开发服务器中显式打开草稿，使用终端给出的地址，结束按 Ctrl+C。
+3. 审核通过后将 kit.json 的 `status` 改为 `published`，再运行 `npm run kit:build -- window-garden`、`npm run assets:check`、`npm run build`。用 `npm run dev` 或 `npm run preview` 验证首页和 `?kit=window-garden`。保留 draft 时正常构建会排除这套。
+4. 在干净检出执行 `npm ci`、`npx playwright install chromium webkit` 和 `npm run test:kit`，即可在临时副本复现随机 ID 的八片双页套装接入、实际拖贴、换图、负例、自动排页和移除。证据保存在 `art-check/upgrade/proof-*/`。
+
+旧套装使用公开 ID。corner-bakery 与 rain-flower-stall 也接受目录别名 bakery 和 flower-stall，其余为 grocery、service、picnic。未指定 URL 时按顺序打开面包店。
+
+[架构与存档](docs/架构.md) · [制作手册](docs/制作手册.md) · [美术交付清单](docs/美术交付清单.md) · [本地验收记录](docs/验收报告.md)
+
 ## 秋日精灵野餐会
 
 通过 `?kit=picnic` 打开。竖版底卡和成品为 2624 × 3656，三张整页共 293 片。用「分区放大」浏览当前区域的贴纸，左右翻组，点「整页」回到原排版。写生素材跨两页，12 个底卡位置对应 13 组取件视图。分区、视角、撤销记录和作品按套装独立保存。
 
 [重绘原稿和构建脚本](scripts/picnic/)包含内置 ImageGen 生成的空景、三张独立原稿和[生成提示词](scripts/picnic/prompts.md)。照片只用于比对，新素材由重绘稿分离。运行 `node scripts/picnic/ink.mjs index` 可在 `art-check/picnic` 查看原稿编号。[摆放表](scripts/picnic/layout.txt)依次指定原稿图案编号、名称、成品坐标、宽高、叠放顺序和同页前置编号。小配件按重绘后的边界分组，五官、包装字样和局部轮廓与实物照片有差异。
 
-运行 `node scripts/picnic/build.mjs` 生成素材和整页预览，`node scripts/check-assets.mjs picnic` 核对合成，`npx playwright test picnic` 从整页逐片拖放。
+运行 `npm run kit:build -- picnic` 生成素材，`npm run kit:preview -- picnic` 检查整页和合成，`npx playwright test picnic` 从整页逐片拖放。
 
 ## 乐意效劳
 
@@ -31,8 +52,8 @@ npm run dev
 
 [摆放表](scripts/service-source/layout.txt)按区域分组。每行依次记录原始序号、名称、水平中心、底边、尺寸、叠放顺序、前置贴纸序号和可选的水平翻转标记。尺寸为正数时指定高度，负数时指定宽度，宽高同时指定用斜杠分隔。原始序号保留空缺，供存档和插画映射使用。底卡和摆放表共用 1600 × 1120 的设计坐标。使用 `node scripts/service-art.mjs --preview` 可预览摆放结果并在 `art-check/service/rebuilt/issues.txt` 中检查遮挡。
 
-1. `node scripts/service-art.mjs` 读取布局尺寸和独立画稿，生成透明 PNG、无损页图集、底卡与成品。每片贴纸用 density 记录像素密度，纸页、镊尖和已贴图层共用同一张图。
-2. `node scripts/check-assets.mjs service` 核对每片的图集像素、透明通道、夹取点与依赖关系，按图层叠放并对比成品。`node scripts/service-visibility.mjs` 检查遮挡。
+1. `npm run kit:build -- service` 读取布局尺寸和独立画稿，生成透明 PNG、无损页图集、底卡与成品。每片贴纸用 density 记录像素密度，纸页、镊尖和已贴图层共用同一张图。
+2. `npm run kit:check -- service` 核对每片的图集像素、透明通道、夹取点与依赖关系，按图层叠放并对比成品。`node scripts/service-visibility.mjs` 检查遮挡。
 3. `node scripts/service-poster.mjs` 生成总览、底卡、三张排版纸页与坐标表，保存在 `art-check/service/`。
 4. `npx playwright test e2e/service.spec.ts` 检查桌面全部 378 片和手机模拟触摸抽样。
 
@@ -40,10 +61,12 @@ npm run dev
 
 | 命令 | 用途 |
 | --- | --- |
-| `npm run assets:check` | 检查四套的图片、排布、前置及关键接缝，输出合成、差异图和杂货铺分区片数 |
+| `npm run assets:build` | 在暂存目录逐套重建正式内容，验证成功后替换各套产物 |
+| `npm run test:kit` | 在隔离副本实测新套装的增改、回滚和移除 |
+| `npm run assets:check` | 检查五套的图片、排布、前置及关键接缝，输出合成、差异图和杂货铺分区片数 |
 | `npm test` | 用 Vitest 验证规则、坐标和状态恢复 |
 | `npx playwright install chromium webkit` | 安装首次运行浏览器测试所需的引擎 |
-| `npm run test:e2e` | 测桌面鼠标、模拟手机触摸、WebKit、四套完整游玩路径及存档 |
+| `npm run test:e2e` | 测桌面鼠标、模拟手机触摸、WebKit、五套完整游玩路径及存档 |
 | `npm run build` | 类型检查并生成 `dist/` |
 | `npm run preview` | 预览生产构建 |
 | `npm run test:production` | 构建后从两层子路径加载资源、真实拖贴并检查控制台 |
@@ -53,7 +76,7 @@ npm run dev
 ## 套装和存档
 
 - 套装配置定义底卡尺寸、各页固定排布、零件的图形、锚点、目标、层级与前置件。每个零件的 `target` 是它左上角在底卡中的设计坐标，`anchor` 是零件内部的锚点，`sheet` 表示页内中心坐标和展示比例。吸附判定结合屏幕误差和零件设计尺度。[面包店配置](src/bakery/scene.json) · [花摊配置](src/flower-stall/scene.json) · [杂货铺配置](src/grocery/scene.json)
-- `npm run assets:build` 可重绘并打包三套原创插画。单独重绘杂货铺可依次运行 `node scripts/grocery-art.mjs` 和 `node scripts/pack-assets.mjs grocery`。图稿、半成品和素材页总览会生成到 `art-check/grocery/`。[杂货铺排布稿](scripts/grocery-plan.mjs) · [杂货铺原画脚本](scripts/grocery-art.mjs)
+- 单独重建杂货铺运行 `npm run kit:build -- grocery`，生成校样运行 `npm run kit:preview -- grocery`。制作原稿见[杂货铺排布稿](scripts/grocery-plan.mjs) · [杂货铺原画脚本](scripts/grocery-art.mjs)
 - 杂货铺的空店室内、合抬果箱的店员、糖果干货、果蔬和陈列装饰使用内置 ImageGen 按用户提供的水彩插画制作。四位人物和两位搬货员手里的橘子箱分别切成可揭贴的独立素材。[绘画源图](scripts/grocery-source/) · [人物拆件](scripts/grocery-people.mjs)
 - 素材以货架、台面和地砖上的接触点重排。柜体与门框沿所在平面调整，瓶罐、袋装货和人物保留自身的高宽比。[尺寸基准](scripts/grocery-scale.mjs) · [场景投影](scripts/grocery-composition.mjs)
 - 界面标题使用随项目提供的马善政字体子集。[字体原始版本](https://github.com/googlefonts/mashanzheng/tree/6bfdbe288f5935c6e9072cdd6ab1aa102a006aab) · [OFL 许可](public/fonts/OFL-Ma-Shan-Zheng.txt)

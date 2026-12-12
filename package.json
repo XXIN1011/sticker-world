@@ -8,13 +8,22 @@
   },
   "scripts": {
     "dev": "vite",
-    "assets:build": "node scripts/art.mjs && node scripts/flower-art.mjs && node scripts/grocery-art.mjs && node scripts/pack-assets.mjs && node scripts/service-art.mjs && node scripts/picnic/build.mjs",
-    "assets:check": "node scripts/check-assets.mjs",
+    "assets:build": "node scripts/kits/cli.mjs all",
+    "assets:check": "node scripts/kits/cli.mjs audit",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:production": "npm run build && playwright test --config playwright.production.config.ts",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "build": "tsc --noEmit && vite build && node scripts/kits/release.mjs",
+    "preview": "vite preview",
+    "kit:new": "node scripts/kits/cli.mjs new",
+    "kit:build": "node scripts/kits/cli.mjs build",
+    "kit:preview": "node scripts/kits/cli.mjs preview",
+    "kit:play": "node scripts/kits/cli.mjs play",
+    "kit:check": "node scripts/kits/cli.mjs check",
+    "predev": "node scripts/kits/cli.mjs prepare",
+    "prebuild": "node scripts/kits/cli.mjs prepare",
+    "pretest": "node scripts/kits/cli.mjs prepare",
+    "test:kit": "node scripts/acceptance/sixth.mjs"
   },
   "dependencies": {
     "konva": "^10.13.0"

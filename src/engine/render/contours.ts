@@ -1,4 +1,4 @@
-import type { Point } from './scene'
+import type { Point } from '../core/rules'
 
 const cutoff = 96.5
 // Marching squares. Edges are numbered clockwise from the top.

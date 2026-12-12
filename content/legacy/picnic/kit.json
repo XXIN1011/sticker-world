@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "picnic",
+  "name": "秋日精灵野餐会",
+  "version": 1,
+  "order": 50,
+  "status": "published",
+  "title": [
+    "秋日精灵",
+    "野餐会"
+  ],
+  "subtitle": "Autumn Picnic",
+  "description": "树屋里藏着松鼠，烤炉上的玉米刚刚烤好。翻开三张贴纸，找找谁在偷吃牛排，谁钻进了笔袋。",
+  "coverAlt": "秋日树下的精灵野餐会，围着烤炉、野餐篮、画板和披萨忙碌的小精灵们",
+  "finishTitle": "野餐会开始啦",
+  "inspect": true,
+  "format": "portrait",
+  "navigation": true,
+  "restart": true,
+  "maxZoom": 14,
+  "referenceZoom": 7,
+  "compactTitle": true,
+  "panorama": "野餐全景",
+  "sheetMode": "groups"
+}

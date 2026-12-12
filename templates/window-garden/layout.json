@@ -1,0 +1,27 @@
+{
+  "width": 400,
+  "height": 320,
+  "pieces": [
+    {
+      "id": "ring",
+      "name": "圆窗",
+      "target": [
+        100,
+        100
+      ],
+      "layer": 1
+    },
+    {
+      "id": "star",
+      "name": "星星",
+      "target": [
+        210,
+        160
+      ],
+      "layer": 2,
+      "requires": [
+        "ring"
+      ]
+    }
+  ]
+}

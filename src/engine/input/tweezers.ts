@@ -1,4 +1,4 @@
-import { clamp, mix, type Point } from './scene'
+import { clamp, mix, type Point } from '../core/rules'
 
 export type TweezerPose = { angle: number; shift: number }
 

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "corner-bakery",
+  "name": "街角面包店",
+  "version": 1,
+  "order": 10,
+  "status": "published",
+  "title": [
+    "街角",
+    "面包店"
+  ],
+  "subtitle": "Corner Bakery",
+  "description": "掀起格纹窗帘，把刚出炉的面包摆进橱窗。用贴纸亲手布置街角的小店。",
+  "coverAlt": "开着绿窗、摆好面包的街角面包店",
+  "finishTitle": "面包店开张了",
+  "sheetMode": "plain"
+}

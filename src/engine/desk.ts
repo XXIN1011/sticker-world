@@ -1,26 +1,26 @@
-import { hitPixel, type Art } from './pixels'
-import { hintArea, liftItem, paintPlaced, placementOutline, restItem, sheetItem, within, type Drawing, type Lift } from './painter'
-import { Painter } from './stage'
-import { followTweezers, type TweezerPose } from './tweezers'
+import { hitPixel } from './render/pixels'
+import type { Art } from './render/art'
+import { Settlement } from './render/settlement'
+import { position, focus, arrangeSection } from './camera/layout'
+import { hintArea, liftItem, paintPlaced, placementOutline, restItem, sheetItem, within, type Drawing, type Lift } from './render/painter'
+import { Painter } from './render/stage'
+import { bindInput, carry, type Gesture, type Hit } from './input/gestures'
 import {
   add, clamp, contains, covering, distance, fit, forward, heldTop, inverse,
   midpoint, mix, point, snap, withinSnap, type Action, type Camera, type Piece, type Point, type Progress, type Rect, type Transform,
-} from './scene'
+} from './core/rules'
 
 type Rest = { piece: Piece; at: Point }
-type Hit = Drawing & { origin: 'sheet' | 'board' | 'rest'; grip: Point; gap: number }
-type Guide = 'aim' | 'aligned'
-type Gesture =
-  | { kind: 'hold'; hit: Hit; start: Point; last: Point; touch: boolean; neutral: number; pose: TweezerPose; lift?: Lift; direction?: Point; guide?: Guide }
-  | { kind: 'pan'; start: Point; center: Point }
-  | { kind: 'pinch'; focus: Point; length: number; scale: number }
-type Settlement = { entry: Lift; start: number }
-export type BoardNotice = { title: string; detail: string; edge?: 'top' | 'bottom' }
-const adjustmentNotice: BoardNotice = { title: '位置还没对上', detail: '贴纸已暂放，拖向虚线轮廓再试。' }
+export type Feedback =
+  | { kind: 'return' | 'aim' | 'suggest' | 'placed' | 'lift'; name: string }
+  | { kind: 'empty' | 'cancel' | 'busy' | 'outside' | 'aligned' | 'guide' }
+  | { kind: 'next'; page?: number }
+  | { kind: 'covered'; name: string; blocker: string }
+  | { kind: 'blocked' | 'rest'; name: string; edge: 'top' | 'bottom' }
 type Hooks = {
   progress: () => Progress
   act: (action: Action) => void
-  tell: (message: string, notice?: BoardNotice) => void
+  tell: (event: Feedback) => void
   change: () => void
   rememberCamera: (camera: Camera) => void
 }
@@ -28,24 +28,6 @@ type Hooks = {
 const emptyRect = { x: 0, y: 0, width: 1, height: 1 }
 const sameRect = (a: Rect, b: Rect) => Math.abs(a.x - b.x) < .1 && Math.abs(a.y - b.y) < .1 &&
   Math.abs(a.width - b.width) < .1 && Math.abs(a.height - b.height) < .1
-
-// In detail view, use the same artwork and grip coordinates as the full sheet.
-// Maximize the smallest cell over both portrait and landscape viewports.
-function arrangeSection(items: Piece[], rect: Rect): Drawing[] {
-  let columns = 1, size = 0
-  for (let n = 1; n <= items.length; n++) {
-    const cell = Math.min(rect.width / n, rect.height / Math.ceil(items.length / n))
-    if (cell > size) { columns = n; size = cell }
-  }
-  const cw = rect.width / columns, ch = rect.height / Math.ceil(items.length / columns)
-  return items.map((piece, i) => {
-    const scale = Math.min(.88 * Math.min(cw / piece.width, ch / piece.height),
-      Math.max(1.25, 42 / Math.max(piece.width, piece.height)))
-    const x = rect.x + (i % columns + .5) * cw - piece.width * scale / 2
-    const y = rect.y + (Math.floor(i / columns) + .5) * ch - piece.height * scale / 2
-    return { piece, scale, top: { x, y } }
-  })
-}
 
 export class Desk {
   private boardRect = emptyRect
@@ -68,8 +50,7 @@ export class Desk {
   private reduced = matchMedia('(prefers-reduced-motion: reduce)')
   private hinted?: { id: string; where: 'sheet' | 'board' }
   private hintTimer = 0
-  private settling?: Settlement
-  private frame = 0
+  private animation = new Settlement(all => this.painter.redraw(all))
   private placed = new Set<string>()
 
   constructor(private shell: HTMLElement, private boardWindow: HTMLElement, private sheetWindow: HTMLElement,
@@ -80,17 +61,8 @@ export class Desk {
     this.zoom = camera?.scale ?? 1
     this.region = camera?.region
     this.painter = new Painter(layer, [this.paintBase, this.paintBoard, this.paintSheet, this.paintActive])
-    const signal = this.api.signal
-    shell.addEventListener('pointerdown', this.down, { signal })
-    shell.addEventListener('pointermove', this.move, { signal })
-    shell.addEventListener('pointerup', this.up, { signal })
-    shell.addEventListener('pointercancel', this.cancel, { signal })
-    shell.addEventListener('lostpointercapture', this.cancel, { signal })
-    shell.addEventListener('dragstart', event => event.preventDefault(), { signal })
-    shell.addEventListener('contextmenu', event => event.preventDefault(), { signal })
-    window.addEventListener('blur', this.interrupt, { signal })
-    window.addEventListener('pagehide', this.interrupt, { signal })
-    document.addEventListener('visibilitychange', () => { if (document.hidden) this.interrupt() }, { signal })
+
+    bindInput(shell, this.api.signal, { down: this.down, move: this.move, up: this.up, cancel: this.cancel, interrupt: this.interrupt })
     this.observer = new ResizeObserver(this.resize)
     this.observer.observe(shell)
     this.observer.observe(boardWindow)
@@ -141,21 +113,9 @@ export class Desk {
 
   private positionCamera() {
     const { scene } = this.art
-    if (this.zoom === 1) {
-      this.center = this.study
-      this.board = this.home
-      return
-    }
-    const { x, y, width, height } = this.boardRect
-    const scale = this.home.scale * this.zoom
-    const margin = scene.regions && !scene.groupedSheets ? .34 : .5
-    const marginX = Math.min(scene.width / 2, width * margin / scale)
-    const marginY = Math.min(scene.height / 2, height * margin / scale)
-    this.center = {
-      x: clamp(Number.isFinite(this.center.x) ? this.center.x : this.study.x, marginX, scene.width - marginX),
-      y: clamp(Number.isFinite(this.center.y) ? this.center.y : this.study.y, marginY, scene.height - marginY),
-    }
-    this.board = { x: x + width / 2 - this.center.x * scale, y: y + height / 2 - this.center.y * scale, scale }
+    const next = position(scene, this.boardRect, this.zoom, this.center, this.study, this.home)
+    this.center = next.center
+    this.board = next.board
   }
 
   changeZoom(direction: number) {
@@ -169,10 +129,9 @@ export class Desk {
     this.interrupt()
     const region = this.art.scene.regions?.find(entry => entry.id === id)
     if (!region) return this.changeZoom(0)
-    const { x, y, width, height } = region.bounds
-    const { width: viewWidth, height: viewHeight } = this.boardRect
-    this.center = { x: x + width / 2, y: y + height / 2 }
-    this.zoom = clamp(Math.min(viewWidth / width, viewHeight / height) * .99 / this.home.scale, 1, this.art.scene.maxZoom)
+    const next = focus(region.bounds, this.boardRect, this.home, this.art.scene.maxZoom)
+    this.center = next.center
+    this.zoom = next.zoom
     this.region = region.id
     this.updateCamera(remember)
   }
@@ -200,7 +159,7 @@ export class Desk {
     const name = this.rest.piece.name
     this.rest = undefined
     this.clearHint()
-    this.hooks.tell(`${name}已放回贴纸页。`)
+    this.hooks.tell({ kind: 'return', name })
     this.hooks.change()
     this.painter.redraw(true)
   }
@@ -217,21 +176,21 @@ export class Desk {
         this.center = target
         this.positionCamera()
       }
-      this.hooks.tell(`试试把${hand.name}移到虚线圈附近。`)
+      this.hooks.tell({ kind: 'aim', name: hand.name })
     } else {
       const currentPage = this.hooks.progress().page
       const ready = this.art.scene.pieces.filter(piece => !this.placed.has(piece.id) && piece.requires.every(id => this.placed.has(id)))
       const here = ready.find(piece => this.sheetItems.some(entry => entry.piece === piece))
       if (!here && this.hooks.progress().section && ready.some(p => p.page === currentPage)) {
-        this.hooks.tell('这一区暂时没有可贴的零件，切换分区或返回整页看看。')
+        this.hooks.tell({ kind: 'empty' })
         return
       }
       if (!here) {
-        this.hooks.tell(ready[0] ? `翻到第 ${ready[0].page + 1} 页，有一片可以贴的零件。` : '这套贴纸已经贴好了。')
+        this.hooks.tell({ kind: 'next', page: ready[0]?.page })
         return
       }
       this.hinted = { id: here.id, where: 'sheet' }
-      this.hooks.tell(`可以先试试${here.name}。`)
+      this.hooks.tell({ kind: 'suggest', name: here.name })
     }
     this.painter.redraw(true)
     this.hintTimer = window.setTimeout(() => { this.clearHint(); this.painter.redraw(true) }, 4600)
@@ -254,7 +213,7 @@ export class Desk {
 
   private paintBoard = (g: CanvasRenderingContext2D) => {
     const inHand = this.lifted()
-    const skip = this.settling?.entry.piece.id ?? (inHand?.origin === 'board' ? inHand.piece.id : undefined)
+    const skip = this.animation.current?.entry.piece.id ?? (inHand?.origin === 'board' ? inHand.piece.id : undefined)
     within(g, this.boardRect, ctx => paintPlaced(ctx, this.art, this.placed, this.board, skip, this.boardRect))
   }
 
@@ -294,7 +253,7 @@ export class Desk {
       const target = { piece: guide, top: forward(point(guide.target), this.board), scale: this.board.scale }
       within(g, this.boardRect, ctx => placementOutline(ctx, art, target, motion?.guide === 'aligned'))
     }
-    const settlement = this.settling
+    const settlement = this.animation.current
     if (settlement) {
       const t = clamp((performance.now() - settlement.start) / 145, 0, 1)
       const ease = 1 - (1 - t) ** 3
@@ -348,7 +307,7 @@ export class Desk {
     this.pointers.set(event.pointerId, p)
     this.shell.setPointerCapture(event.pointerId)
     if (this.pointers.size > 1) {
-      if (this.lifted()) this.hooks.tell('已回到刚才的位置。')
+      if (this.lifted()) this.hooks.tell({ kind: 'cancel' })
       this.gesture = undefined
       this.primary = undefined
       this.shell.classList.remove('holding')
@@ -361,22 +320,18 @@ export class Desk {
       this.painter.redraw(true)
       return
     }
-    this.finishSettlement()
+    this.animation.finish()
     this.primary = event.pointerId
     const touch = event.pointerType === 'touch'
     const hit = this.select(p, touch)
     if (hit) {
       if (this.rest && hit.origin !== 'rest') {
-        this.hooks.tell('先调整暂放的贴纸，或点「放回贴纸页」。', {
-          title: '有一片贴纸还没贴好', detail: '先对准虚线轮廓，或选择放回贴纸页。',
-        })
+        this.hooks.tell({ kind: 'busy' })
         return
       }
       const blocker = hit.origin === 'board' ? covering(this.art.scene, hit.piece, this.placed) : undefined
       if (blocker) {
-        this.hooks.tell(`先揭下${blocker.name}。`, {
-          title: `先揭下${blocker.name}`, detail: `揭下后就能移动${hit.piece.name}。`,
-        })
+        this.hooks.tell({ kind: 'covered', blocker: blocker.name, name: hit.piece.name })
         return
       }
       const neutral = touch ? (p.x < this.boardRect.x + this.boardRect.width / 2 ? -.49 : .49) : -.46
@@ -416,34 +371,13 @@ export class Desk {
   }
 
   private drag(motion: Extract<Gesture, { kind: 'hold' }>, p: Point, announce = true) {
-    const length = distance(motion.start, p)
-    if (!motion.lift && length < (motion.touch ? 5 : 3)) return
-    const started = !motion.lift
-    const { hit } = motion
-    if (!motion.direction) motion.direction = { x: (p.x - motion.start.x) / length, y: (p.y - motion.start.y) / length }
-    const { x, y, width, height } = this.boardRect
-    const outside = Math.hypot(Math.max(x - p.x, 0, p.x - x - width), Math.max(y - p.y, 0, p.y - y - height))
-    const entering = 1 - clamp(outside / 74, 0, 1)
-    const eased = entering * entering * (3 - 2 * entering)
-    const sheetScale = hit.origin === 'sheet' ? hit.scale : hit.piece.sheet[2] * this.sheet.scale
-    const scale = mix(sheetScale, this.board.scale, eased)
-    const carried = Math.max(length, distance(motion.start, motion.last))
-    const peel = Math.max(motion.lift?.peel ?? 0, clamp(carried / 44, 0, 1))
-    motion.pose = followTweezers(motion.pose, { x: p.x - motion.last.x, y: p.y - motion.last.y },
-      motion.neutral, motion.touch, this.reduced.matches)
-    const liftDistance = clamp(peel * 1.5, 0, 1)
-    const tip = {
-      x: p.x + motion.pose.shift * liftDistance * (this.art.scene.regions ? 1 - eased : 1),
-      y: p.y - (motion.touch ? 29 * liftDistance : 0),
-    }
-    motion.last = p
-    motion.lift = { piece: hit.piece, top: heldTop(tip, hit.grip, scale), scale, tip, peel: hit.origin === 'sheet' ? peel : 1,
-      direction: motion.direction, touch: motion.touch, angle: motion.pose.angle }
-    const at = this.dropPoint(hit, motion.lift, p)
+    const result = carry(motion, p, this.boardRect, this.sheet.scale, this.board.scale, this.reduced.matches, !!this.art.scene.regions)
+    if (!result) return
+    const { hit, started, lift } = result
+    const at = this.dropPoint(hit, lift, p)
     const guide = at ? (withinSnap(hit.piece, at, this.board, motion.touch) ? 'aligned' : 'aim') : undefined
     if (announce && (started || guide !== motion.guide)) {
-      this.hooks.tell(guide === 'aligned' ? '已对准，松手确认。' :
-        guide === 'aim' ? '沿着虚线轮廓对准贴纸。' : `拿起了${hit.piece.name}。`)
+      this.hooks.tell({ kind: guide === 'aligned' ? 'aligned' : guide === 'aim' ? 'guide' : 'lift', name: hit.piece.name })
     }
     motion.guide = guide
     if (started) this.shell.classList.add('holding')
@@ -481,49 +415,27 @@ export class Desk {
       if (attempt.kind === 'place') {
         this.rest = undefined
         if (hit.origin !== 'board') {
-          if (!this.reduced.matches) this.settle(lift)
+          if (!this.reduced.matches) this.animation.begin(lift)
           this.hooks.act({ kind: 'place', id: piece.id })
         }
-        this.hooks.tell(`${piece.name}贴好了。`)
+        this.hooks.tell({ kind: 'placed', name: piece.name })
       } else {
         this.rest = { piece, at }
         if (hit.origin === 'board') this.hooks.act({ kind: 'remove', id: piece.id })
         const edge = lift.tip.y > this.boardRect.y + this.boardRect.height / 2 ? 'top' : 'bottom'
         if (attempt.kind === 'blocked') {
           const prerequisite = this.art.scene.byId.get(attempt.prerequisite)!.name
-          this.hooks.tell(`先贴${prerequisite}。这片可以先放回。`, {
-            title: `先贴${prerequisite}`, detail: `把这片放回后先贴${prerequisite}。`, edge,
-          })
-        } else this.hooks.tell(`${piece.name}已暂放，拖向虚线轮廓即可调整。`, { ...adjustmentNotice, edge })
+          this.hooks.tell({ kind: 'blocked', name: prerequisite, edge })
+        } else this.hooks.tell({ kind: 'rest', name: piece.name, edge })
       }
     } else if (contains(this.sheetRect, release)) {
       this.rest = undefined
       if (hit.origin === 'board') this.hooks.act({ kind: 'remove', id: piece.id })
-      this.hooks.tell(`${piece.name}已放回贴纸页。`)
+      this.hooks.tell({ kind: 'return', name: piece.name })
     } else {
-      this.hooks.tell('已回到刚才的位置。', { title: '贴纸没有落在底卡上', detail: '已回到拖动前的位置。' })
+      this.hooks.tell({ kind: 'outside' })
     }
     this.hooks.change()
-  }
-
-  private settle(lift: Lift) {
-    this.settling = { entry: lift, start: performance.now() }
-    const tick = () => {
-      if (!this.settling) return
-      if (performance.now() - this.settling.start >= 145) {
-        this.finishSettlement()
-        this.painter.redraw(true)
-        return
-      }
-      this.painter.redraw(false)
-      this.frame = requestAnimationFrame(tick)
-    }
-    this.frame = requestAnimationFrame(tick)
-  }
-
-  private finishSettlement() {
-    this.settling = undefined
-    cancelAnimationFrame(this.frame)
   }
 
   private cancel = (event: PointerEvent) => {
@@ -539,7 +451,7 @@ export class Desk {
     this.pointers.clear()
     for (const id of ids) if (this.shell.hasPointerCapture(id)) this.shell.releasePointerCapture(id)
     this.shell.classList.remove('holding')
-    if (hadLift) this.hooks.tell('已回到刚才的位置。')
+    if (hadLift) this.hooks.tell({ kind: 'cancel' })
     this.painter.redraw(true)
   }
 
@@ -548,7 +460,7 @@ export class Desk {
     this.api.abort()
     this.observer.disconnect()
     this.clearHint()
-    this.finishSettlement()
+    this.animation.finish()
     this.painter.destroy()
   }
 }

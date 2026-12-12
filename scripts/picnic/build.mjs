@@ -1,3 +1,4 @@
+import {writeAtlas} from '../kits/atlas.mjs'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
@@ -87,17 +88,7 @@ for(const [page,plan] of plans.entries()) {
     paper.push({left:Math.round(sheet[0]*2-sw/2),top:Math.round(sheet[1]*2-sh/2),input:await sharp(input).resize(sw,sh,{fit:'fill'}).png().toBuffer()})
   }
   console.log(num,plan.length,'unused',parts.map((_,i)=>i).filter(i=>i&&!used.has(i)),bottom)
-  // Copy RGBA directly. Compositing onto transparent black would round off
-  // partially transparent ink at the edges of every sticker.
-  const raw={width:1536,height:bottom+3,channels:4}
-  const packed=Buffer.alloc(raw.width*raw.height*4)
-  for(const {left,top,input} of atlas) {
-    const {data,info}=await sharp(input).ensureAlpha().raw().toBuffer({resolveWithObject:true})
-    for(let row=0;row<info.height;row++) {
-      data.copy(packed,((top+row)*raw.width+left)*4,row*info.width*4,(row+1)*info.width*4)
-    }
-  }
-  await sharp(packed,{raw}).webp(lossless).toFile(root+pack.file)
+  await writeAtlas(root+pack.file,1536,bottom+3,atlas,3)
   const backingFile='paper-'+num+'.webp'
   scene.pages[page].paper=backingFile
   // Print a fine die line a few pixels outside the artwork on the backing paper.

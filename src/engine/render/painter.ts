@@ -1,5 +1,6 @@
-import { type Art, type StickerArt } from './pixels'
-import { inverse, point, type Piece, type Point, type Rect, type Transform } from './scene'
+import type { Art } from './art'
+import type { StickerArt } from './pixels'
+import { inverse, point, type Piece, type Point, type Rect, type Transform } from '../core/rules'
 
 export type Draw = (g: CanvasRenderingContext2D) => void
 export type Drawing = { piece: Piece; top: Point; scale: number }

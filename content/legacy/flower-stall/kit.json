@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "rain-flower-stall",
+  "name": "雨后街角花摊",
+  "version": 1,
+  "order": 20,
+  "status": "published",
+  "title": [
+    "雨后",
+    "街角花摊"
+  ],
+  "subtitle": "Flowers After Rain",
+  "description": "把盆栽摆上木花架，让花枝探出小车。雨刚停，石板路上还留着浅浅的水痕。",
+  "coverAlt": "雨后石板路上的三层花架与斜停的木花车",
+  "finishTitle": "雨后的花摊摆好了",
+  "sheetMode": "plain"
+}

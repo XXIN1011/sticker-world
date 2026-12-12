@@ -8,26 +8,15 @@ export type Piece = {
   target: number[]; anchor: number[]; layer: number; requires: string[]
   page: number; sheet: number[]; pick: number[]; density?: number; tolerance?: number; snapLimit?: number; region?: string
 }
-type SceneData = {
+export type SceneData = {
   id: string; version: number; name: string; width: number; height: number
-  cover: string; reference: string; base: string
   pages: { id: string; label: string; width: number; height: number; region?: string; paper?: string }[]
   pieces: Piece[]
   regions?: Region[]
 }
-type Atlas = { file: string; parts: Record<string, number[] | undefined> }
-type Copy = { title: string[]; subtitle: string; description: string; coverAlt: string; finishTitle: string; inspect?: boolean; groupedSheets?: boolean }
-type Upgrade = { fromVersion: number; migrate: (progress: Progress) => Progress }
-
-export function defineScene(data: SceneData, directory: string, atlases: Atlas[], copy: Copy, upgrades: Upgrade[] = []) {
-  return {
-    ...data, ...copy, atlases, upgrades, maxZoom: data.regions ? 14 : 3.5,
-    byId: new Map(data.pieces.map(piece => [piece.id, piece])),
-    layers: [...data.pieces].sort((a, b) => a.layer - b.layer),
-    asset: (file: string) => `${import.meta.env.BASE_URL}${directory}/${file}`,
-  }
+export type Scene = SceneData & {
+  layers: Piece[]; byId: Map<string, Piece>; maxZoom: number; groupedSheets: boolean
 }
-export type Scene = ReturnType<typeof defineScene>
 export const point = ([x, y]: number[]): Point => ({ x, y })
 export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 export const forward = (p: Point, t: Transform): Point => ({ x: t.x + p.x * t.scale, y: t.y + p.y * t.scale })

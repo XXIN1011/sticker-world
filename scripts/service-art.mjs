@@ -1,3 +1,4 @@
+import {writeAtlas} from './kits/atlas.mjs'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
@@ -134,13 +135,7 @@ async function pack(key,batch){
     aw=max(aw,x)
   }
   const file='v3-'+key+'.webp'
-  // Copy straight RGBA so the atlas preserves the antialiased edge colours.
-  const ah=y+rowHeight+3,buffer=Buffer.alloc(aw*ah*4)
-  for(const {input,raw,left,top} of tiles)for(let row=0;row<raw.height;row++){
-    const stride=raw.width*4
-    input.copy(buffer,((top+row)*aw+left)*4,row*stride,(row+1)*stride)
-  }
-  await sharp(buffer,{raw:{width:aw,height:ah,channels:4}}).webp({lossless:true,effort:2}).toFile(folder+file)
+  await writeAtlas(folder+file,aw,y+rowHeight+3,tiles,2)
   atlases.push({file,parts})
 }
 

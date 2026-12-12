@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "window-garden",
+  "version": 1,
+  "name": "窗边小景",
+  "status": "draft",
+  "title": [
+    "窗边",
+    "小景"
+  ],
+  "description": "把小圆窗和星星贴到卡片上。",
+  "coverAlt": "圆窗与星星",
+  "finishTitle": "窗边小景贴好了"
+}
+

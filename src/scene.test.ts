@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { bakery as scene, grocery } from './kits'
-import { upgradeIsland } from './grocery/upgrade'
-import { commit, fit, forward, fresh, heldTop, inverse, restore, snap, undo } from './scene'
+import { kits } from './content/catalog'
+import { upgradeIsland } from '../content/legacy/grocery/upgrade'
+import { commit, fit, forward, fresh, heldTop, inverse, restore, snap, undo } from './engine/core/rules'
 
+const scene = await kits.find(k => k.id === 'corner-bakery')!.open()
+const grocery = await kits.find(k => k.id === 'grocery')!.open()
 const { byId } = scene
 const cup = byId.get('cup')!
 const tray = byId.get('tray')!
