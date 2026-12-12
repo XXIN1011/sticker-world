@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "tide-town",
+  "version": 1,
+  "status": "published",
+  "name": "潮汐小镇",
+  "title": [
+    "潮汐小镇"
+  ],
+  "subtitle": "海风吹过的早市",
+  "description": "给岬角安上灯塔，等渔船靠岸。趁着退潮，去找举着海星的小姑娘吧。",
+  "coverAlt": "红白灯塔下，渔船驶向鱼市，咖啡馆前的沙滩上有人正在拾贝。",
+  "finishTitle": "退潮时的小镇，贴好啦！",
+  "inspect": true,
+  "navigation": true,
+  "panorama": "小镇全景",
+  "restart": true,
+  "sheetMode": "groups",
+  "format": "wide",
+  "maxZoom": 9,
+  "referenceZoom": 6,
+  "paperColor": "#FFF9EB",
+  "order": 60
+}

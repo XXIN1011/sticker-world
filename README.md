@@ -1,6 +1,6 @@
 # 造景贴纸
 
-在手机或电脑浏览器里对照成品，用镊子拖贴零件。街角面包店有 28 片，雨后街角花摊有 26 片，各有两张贴纸页。《巷口杂货铺·周末到货》有 245 片、12 张贴纸页和八个可直达区域。《乐意效劳》有 378 片、33 页和 29 个可直达区域。《秋日精灵野餐会》有 293 片、3 张整页和 12 个区域。五套合计 970 片、52 页。
+在手机或电脑浏览器里对照成品，用镊子拖贴零件。街角面包店有 28 片，雨后街角花摊有 26 片，各有两张贴纸页。《巷口杂货铺·周末到货》有 245 片、12 张贴纸页和八个可直达区域。《乐意效劳》有 378 片、33 页和 29 个可直达区域。《秋日精灵野餐会》有 293 片、3 张整页和 12 个区域。[《潮汐小镇》](https://xxin1011.github.io/sticker-world/?kit=tide-town)有 200 片、22 张贴纸页和 13 个区域。六套合计 1170 片、74 页。
 
 [GitHub Pages](https://xxin1011.github.io/sticker-world/) · [面包店操作演示](https://xxin1011.github.io/sticker-world/demo/StickerWorld-demo.mp4)
 
@@ -63,7 +63,7 @@ npm run kit:play -- window-garden
 | --- | --- |
 | `npm run assets:build` | 在暂存目录逐套重建正式内容，验证成功后替换各套产物 |
 | `npm run test:kit` | 在隔离副本实测新套装的增改、回滚和移除 |
-| `npm run assets:check` | 检查五套的图片、排布、前置及关键接缝，输出合成、差异图和杂货铺分区片数 |
+| `npm run assets:check` | 检查所有已收录套装的图片、排布、前置及关键接缝，输出合成、差异图和杂货铺分区片数 |
 | `npm test` | 用 Vitest 验证规则、坐标和状态恢复 |
 | `npx playwright install chromium webkit` | 安装首次运行浏览器测试所需的引擎 |
 | `npm run test:e2e` | 测桌面鼠标、模拟手机触摸、WebKit、五套完整游玩路径及存档 |

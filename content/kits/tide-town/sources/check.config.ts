@@ -1,0 +1,2 @@
+import {defineConfig,devices} from '@playwright/test'
+export default defineConfig({testDir:'.',testMatch:'play.spec.ts',outputDir:'../../../../art-check/tide-test',timeout:320000,use:{baseURL:process.env.TIDE_URL||'http://127.0.0.1:5173/',screenshot:'only-on-failure'},projects:[{name:'desktop',use:{...devices['Desktop Chrome'],viewport:{width:1440,height:900}}},{name:'touch',use:{...devices['Pixel 7']}}]})

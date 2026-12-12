@@ -1,0 +1,4040 @@
+{
+  "width": 768,
+  "height": 512,
+  "boardScale": 2,
+  "regions": [
+    {
+      "id": "cove-0",
+      "label": "灯塔岬",
+      "x": 0,
+      "y": 0,
+      "width": 204,
+      "height": 150
+    },
+    {
+      "id": "cove-1",
+      "label": "云上来信",
+      "x": 142,
+      "y": 0,
+      "width": 626,
+      "height": 92
+    },
+    {
+      "id": "cove-2",
+      "label": "出海",
+      "x": 113,
+      "y": 43,
+      "width": 330,
+      "height": 169
+    },
+    {
+      "id": "cove-3",
+      "label": "归港",
+      "x": 356,
+      "y": 43,
+      "width": 412,
+      "height": 194
+    },
+    {
+      "id": "cove-4",
+      "label": "鱼市早集",
+      "x": 0,
+      "y": 110,
+      "width": 187,
+      "height": 244
+    },
+    {
+      "id": "cove-5",
+      "label": "码头小摊",
+      "x": 124,
+      "y": 149,
+      "width": 272,
+      "height": 206
+    },
+    {
+      "id": "cove-6",
+      "label": "柠檬广场",
+      "x": 318,
+      "y": 154,
+      "width": 240,
+      "height": 200
+    },
+    {
+      "id": "cove-7",
+      "label": "海风咖啡",
+      "x": 498,
+      "y": 111,
+      "width": 270,
+      "height": 244
+    },
+    {
+      "id": "cove-8",
+      "label": "西堤",
+      "x": 0,
+      "y": 297,
+      "width": 311,
+      "height": 108
+    },
+    {
+      "id": "cove-9",
+      "label": "东堤",
+      "x": 407,
+      "y": 292,
+      "width": 361,
+      "height": 105
+    },
+    {
+      "id": "cove-10",
+      "label": "挖蛤蜊",
+      "x": 0,
+      "y": 339,
+      "width": 327,
+      "height": 173
+    },
+    {
+      "id": "cove-11",
+      "label": "潮汐石阶",
+      "x": 267,
+      "y": 296,
+      "width": 268,
+      "height": 216
+    },
+    {
+      "id": "cove-12",
+      "label": "拾海星",
+      "x": 461,
+      "y": 333,
+      "width": 307,
+      "height": 179
+    }
+  ],
+  "pages": [
+    {
+      "id": "cove-0-0",
+      "label": "灯塔岬",
+      "regionId": "cove-0"
+    },
+    {
+      "id": "cove-1-0",
+      "label": "云上来信",
+      "regionId": "cove-1"
+    },
+    {
+      "id": "cove-2-0",
+      "label": "出海 · 1",
+      "regionId": "cove-2"
+    },
+    {
+      "id": "cove-2-1",
+      "label": "出海 · 2",
+      "regionId": "cove-2"
+    },
+    {
+      "id": "cove-3-0",
+      "label": "归港 · 1",
+      "regionId": "cove-3"
+    },
+    {
+      "id": "cove-3-1",
+      "label": "归港 · 2",
+      "regionId": "cove-3"
+    },
+    {
+      "id": "cove-4-0",
+      "label": "鱼市早集 · 1",
+      "regionId": "cove-4"
+    },
+    {
+      "id": "cove-4-1",
+      "label": "鱼市早集 · 2",
+      "regionId": "cove-4"
+    },
+    {
+      "id": "cove-5-0",
+      "label": "码头小摊 · 1",
+      "regionId": "cove-5"
+    },
+    {
+      "id": "cove-5-1",
+      "label": "码头小摊 · 2",
+      "regionId": "cove-5"
+    },
+    {
+      "id": "cove-6-0",
+      "label": "柠檬广场 · 1",
+      "regionId": "cove-6"
+    },
+    {
+      "id": "cove-6-1",
+      "label": "柠檬广场 · 2",
+      "regionId": "cove-6"
+    },
+    {
+      "id": "cove-7-0",
+      "label": "海风咖啡 · 1",
+      "regionId": "cove-7"
+    },
+    {
+      "id": "cove-7-1",
+      "label": "海风咖啡 · 2",
+      "regionId": "cove-7"
+    },
+    {
+      "id": "cove-8-0",
+      "label": "西堤",
+      "regionId": "cove-8"
+    },
+    {
+      "id": "cove-9-0",
+      "label": "东堤",
+      "regionId": "cove-9"
+    },
+    {
+      "id": "cove-10-0",
+      "label": "挖蛤蜊 · 1",
+      "regionId": "cove-10"
+    },
+    {
+      "id": "cove-10-1",
+      "label": "挖蛤蜊 · 2",
+      "regionId": "cove-10"
+    },
+    {
+      "id": "cove-11-0",
+      "label": "潮汐石阶 · 1",
+      "regionId": "cove-11"
+    },
+    {
+      "id": "cove-11-1",
+      "label": "潮汐石阶 · 2",
+      "regionId": "cove-11"
+    },
+    {
+      "id": "cove-12-0",
+      "label": "拾海星 · 1",
+      "regionId": "cove-12"
+    },
+    {
+      "id": "cove-12-1",
+      "label": "拾海星 · 2",
+      "regionId": "cove-12"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "bay-5-13",
+      "name": "丝柏",
+      "density": 5,
+      "width": 21,
+      "height": 56,
+      "target": [
+        144,
+        47
+      ],
+      "layer": 205,
+      "regionId": "cove-0",
+      "pageId": "cove-0-0",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        1.369
+      ]
+    },
+    {
+      "id": "bay-2-2",
+      "name": "守塔人家",
+      "density": 6,
+      "width": 60,
+      "height": 47,
+      "target": [
+        98,
+        56
+      ],
+      "layer": 206,
+      "regionId": "cove-0",
+      "pageId": "cove-0-0",
+      "sheet": [
+        200,
+        49.333333333333336,
+        1.631
+      ]
+    },
+    {
+      "id": "bay-5-20",
+      "name": "风向袋",
+      "density": 11,
+      "width": 21,
+      "height": 25,
+      "target": [
+        159,
+        81
+      ],
+      "layer": 211,
+      "regionId": "cove-0",
+      "pageId": "cove-0-0",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        3.067
+      ]
+    },
+    {
+      "id": "bay-2-1",
+      "name": "白塔",
+      "density": 4,
+      "width": 46,
+      "height": 91,
+      "target": [
+        59,
+        15
+      ],
+      "layer": 212,
+      "regionId": "cove-0",
+      "pageId": "cove-0-0",
+      "sheet": [
+        69.33333333333334,
+        140,
+        0.842
+      ]
+    },
+    {
+      "id": "bay-5-11",
+      "name": "海松",
+      "density": 5,
+      "width": 56,
+      "height": 53,
+      "target": [
+        9,
+        55
+      ],
+      "layer": 216,
+      "regionId": "cove-0",
+      "pageId": "cove-0-0",
+      "sheet": [
+        200,
+        140,
+        1.447
+      ]
+    },
+    {
+      "id": "bay-5-16",
+      "name": "草石",
+      "density": 10,
+      "width": 28,
+      "height": 20,
+      "target": [
+        127,
+        98
+      ],
+      "layer": 236,
+      "regionId": "cove-0",
+      "pageId": "cove-0-0",
+      "sheet": [
+        330.66666666666663,
+        140,
+        3.833
+      ]
+    },
+    {
+      "id": "bay-5-12",
+      "name": "白木栅",
+      "density": 8,
+      "width": 33,
+      "height": 19,
+      "target": [
+        92,
+        100
+      ],
+      "layer": 238,
+      "regionId": "cove-0",
+      "pageId": "cove-0-0",
+      "sheet": [
+        69.33333333333334,
+        230.66666666666669,
+        3.535
+      ]
+    },
+    {
+      "id": "bay-5-14",
+      "name": "绣球花",
+      "density": 8,
+      "width": 36,
+      "height": 30,
+      "target": [
+        33,
+        92
+      ],
+      "layer": 243,
+      "regionId": "cove-0",
+      "pageId": "cove-0-0",
+      "sheet": [
+        200,
+        230.66666666666669,
+        2.556
+      ]
+    },
+    {
+      "id": "bay-5-17",
+      "name": "雏菊",
+      "density": 16,
+      "width": 16,
+      "height": 15,
+      "target": [
+        73,
+        109
+      ],
+      "layer": 247,
+      "regionId": "cove-0",
+      "pageId": "cove-0-0",
+      "sheet": [
+        330.66666666666663,
+        230.66666666666669,
+        5.111
+      ]
+    },
+    {
+      "id": "bay-5-2",
+      "name": "滑翔海鸥",
+      "density": 9,
+      "width": 31,
+      "height": 19,
+      "target": [
+        259,
+        15
+      ],
+      "layer": 68,
+      "regionId": "cove-1",
+      "pageId": "cove-1-0",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        3.763
+      ]
+    },
+    {
+      "id": "bay-5-4",
+      "name": "家燕",
+      "density": 15,
+      "width": 18,
+      "height": 17,
+      "target": [
+        377,
+        28
+      ],
+      "layer": 89,
+      "regionId": "cove-1",
+      "pageId": "cove-1-0",
+      "sheet": [
+        200,
+        49.333333333333336,
+        4.51
+      ]
+    },
+    {
+      "id": "bay-5-8",
+      "name": "绿气球",
+      "density": 7,
+      "width": 25,
+      "height": 35,
+      "target": [
+        623,
+        12
+      ],
+      "layer": 94,
+      "regionId": "cove-1",
+      "pageId": "cove-1-0",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        2.19
+      ]
+    },
+    {
+      "id": "bay-5-6",
+      "name": "黄色飞机",
+      "density": 6,
+      "width": 46,
+      "height": 34,
+      "target": [
+        317,
+        14
+      ],
+      "layer": 96,
+      "regionId": "cove-1",
+      "pageId": "cove-1-0",
+      "sheet": [
+        69.33333333333334,
+        140,
+        2.255
+      ]
+    },
+    {
+      "id": "bay-5-5",
+      "name": "海雕",
+      "density": 7,
+      "width": 38,
+      "height": 37,
+      "target": [
+        710,
+        12
+      ],
+      "layer": 97,
+      "regionId": "cove-1",
+      "pageId": "cove-1-0",
+      "sheet": [
+        200,
+        140,
+        2.072
+      ]
+    },
+    {
+      "id": "bay-5-1",
+      "name": "迎风海鸥",
+      "density": 6,
+      "width": 42,
+      "height": 40,
+      "target": [
+        185,
+        10
+      ],
+      "layer": 99,
+      "regionId": "cove-1",
+      "pageId": "cove-1-0",
+      "sheet": [
+        330.66666666666663,
+        140,
+        1.917
+      ]
+    },
+    {
+      "id": "bay-5-9",
+      "name": "鲤鱼旗",
+      "density": 8,
+      "width": 35,
+      "height": 18,
+      "target": [
+        166,
+        42
+      ],
+      "layer": 119,
+      "regionId": "cove-1",
+      "pageId": "cove-1-0",
+      "sheet": [
+        69.33333333333334,
+        230.66666666666669,
+        3.333
+      ]
+    },
+    {
+      "id": "bay-5-3",
+      "name": "降落的海鸥",
+      "density": 9,
+      "width": 29,
+      "height": 30,
+      "target": [
+        415,
+        31
+      ],
+      "layer": 121,
+      "regionId": "cove-1",
+      "pageId": "cove-1-0",
+      "sheet": [
+        200,
+        230.66666666666669,
+        2.556
+      ]
+    },
+    {
+      "id": "bay-5-7",
+      "name": "红气球",
+      "density": 5,
+      "width": 45,
+      "height": 56,
+      "target": [
+        565,
+        10
+      ],
+      "layer": 131,
+      "regionId": "cove-1",
+      "pageId": "cove-1-0",
+      "sheet": [
+        330.66666666666663,
+        230.66666666666669,
+        1.369
+      ]
+    },
+    {
+      "id": "bay-3-16",
+      "name": "远岛",
+      "density": 6,
+      "width": 47,
+      "height": 17,
+      "target": [
+        372,
+        73
+      ],
+      "layer": 180,
+      "regionId": "cove-2",
+      "pageId": "cove-2-0",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        2.482
+      ]
+    },
+    {
+      "id": "bay-3-17",
+      "name": "邮轮",
+      "density": 7,
+      "width": 39,
+      "height": 23,
+      "target": [
+        291,
+        69
+      ],
+      "layer": 183,
+      "regionId": "cove-2",
+      "pageId": "cove-2-0",
+      "sheet": [
+        200,
+        49.333333333333336,
+        2.991
+      ]
+    },
+    {
+      "id": "bay-3-19",
+      "name": "海蚀柱",
+      "density": 7,
+      "width": 40,
+      "height": 27,
+      "target": [
+        181,
+        80
+      ],
+      "layer": 214,
+      "regionId": "cove-2",
+      "pageId": "cove-2-0",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        2.84
+      ]
+    },
+    {
+      "id": "bay-3-15",
+      "name": "双豚",
+      "density": 9,
+      "width": 30,
+      "height": 20,
+      "target": [
+        341,
+        95
+      ],
+      "layer": 230,
+      "regionId": "cove-2",
+      "pageId": "cove-2-0",
+      "sheet": [
+        69.33333333333334,
+        140,
+        3.833
+      ]
+    },
+    {
+      "id": "bay-3-6",
+      "name": "白帆",
+      "density": 8,
+      "width": 34,
+      "height": 32,
+      "target": [
+        235,
+        86
+      ],
+      "layer": 235,
+      "regionId": "cove-2",
+      "pageId": "cove-2-0",
+      "sheet": [
+        200,
+        140,
+        2.396
+      ]
+    },
+    {
+      "id": "bay-3-14",
+      "name": "跃浪",
+      "density": 10,
+      "width": 25,
+      "height": 21,
+      "target": [
+        274,
+        110
+      ],
+      "layer": 261,
+      "regionId": "cove-2",
+      "pageId": "cove-2-0",
+      "sheet": [
+        330.66666666666663,
+        140,
+        3.651
+      ]
+    },
+    {
+      "id": "bay-10-12",
+      "name": "绿航标",
+      "density": 14,
+      "width": 13,
+      "height": 20,
+      "target": [
+        393,
+        115
+      ],
+      "layer": 269,
+      "regionId": "cove-2",
+      "pageId": "cove-2-0",
+      "sheet": [
+        200,
+        230.66666666666669,
+        3.833
+      ]
+    },
+    {
+      "id": "bay-10-11",
+      "name": "红航标",
+      "density": 10,
+      "width": 24,
+      "height": 26,
+      "target": [
+        174,
+        128
+      ],
+      "layer": 308,
+      "regionId": "cove-2",
+      "pageId": "cove-2-1",
+      "sheet": [
+        69.33333333333334,
+        72,
+        4.692
+      ]
+    },
+    {
+      "id": "bay-5-10",
+      "name": "飞鱼",
+      "density": 14,
+      "width": 19,
+      "height": 15,
+      "target": [
+        248,
+        142
+      ],
+      "layer": 314,
+      "regionId": "cove-2",
+      "pageId": "cove-2-1",
+      "sheet": [
+        200,
+        72,
+        6.14
+      ]
+    },
+    {
+      "id": "bay-3-11",
+      "name": "红浮标",
+      "density": 13,
+      "width": 20,
+      "height": 16,
+      "target": [
+        272,
+        153
+      ],
+      "layer": 337,
+      "regionId": "cove-2",
+      "pageId": "cove-2-1",
+      "sheet": [
+        330.66666666666663,
+        72,
+        5.833
+      ]
+    },
+    {
+      "id": "bay-10-17",
+      "name": "红木舟",
+      "density": 7,
+      "width": 39,
+      "height": 26,
+      "target": [
+        211,
+        143
+      ],
+      "layer": 338,
+      "regionId": "cove-2",
+      "pageId": "cove-2-1",
+      "sheet": [
+        69.33333333333334,
+        208,
+        2.991
+      ]
+    },
+    {
+      "id": "bay-3-9",
+      "name": "蓝舢板",
+      "density": 8,
+      "width": 32,
+      "height": 17,
+      "target": [
+        137,
+        156
+      ],
+      "layer": 346,
+      "regionId": "cove-2",
+      "pageId": "cove-2-1",
+      "sheet": [
+        200,
+        208,
+        3.646
+      ]
+    },
+    {
+      "id": "bay-3-1",
+      "name": "网船",
+      "density": 3,
+      "width": 91,
+      "height": 72,
+      "target": [
+        303,
+        114
+      ],
+      "layer": 371,
+      "regionId": "cove-2",
+      "pageId": "cove-2-1",
+      "sheet": [
+        330.66666666666663,
+        208,
+        1.282
+      ]
+    },
+    {
+      "id": "bay-10-18",
+      "name": "双体船",
+      "density": 11,
+      "width": 23,
+      "height": 26,
+      "target": [
+        519,
+        69
+      ],
+      "layer": 189,
+      "regionId": "cove-3",
+      "pageId": "cove-3-0",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        2.949
+      ]
+    },
+    {
+      "id": "bay-3-18",
+      "name": "古帆船",
+      "density": 10,
+      "width": 27,
+      "height": 20,
+      "target": [
+        548,
+        77
+      ],
+      "layer": 193,
+      "regionId": "cove-3",
+      "pageId": "cove-3-0",
+      "sheet": [
+        200,
+        49.333333333333336,
+        3.833
+      ]
+    },
+    {
+      "id": "bay-3-20",
+      "name": "黄帆",
+      "density": 11,
+      "width": 24,
+      "height": 21,
+      "target": [
+        490,
+        80
+      ],
+      "layer": 202,
+      "regionId": "cove-3",
+      "pageId": "cove-3-0",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        3.651
+      ]
+    },
+    {
+      "id": "bay-3-4",
+      "name": "橘色渡轮",
+      "density": 4,
+      "width": 69,
+      "height": 51,
+      "target": [
+        429,
+        75
+      ],
+      "layer": 252,
+      "regionId": "cove-3",
+      "pageId": "cove-3-0",
+      "sheet": [
+        69.33333333333334,
+        140,
+        1.503
+      ]
+    },
+    {
+      "id": "bay-3-7",
+      "name": "红帆",
+      "density": 6,
+      "width": 44,
+      "height": 43,
+      "target": [
+        512,
+        99
+      ],
+      "layer": 284,
+      "regionId": "cove-3",
+      "pageId": "cove-3-0",
+      "sheet": [
+        200,
+        140,
+        1.783
+      ]
+    },
+    {
+      "id": "bay-10-16",
+      "name": "小机船",
+      "density": 7,
+      "width": 40,
+      "height": 28,
+      "target": [
+        675,
+        118
+      ],
+      "layer": 292,
+      "regionId": "cove-3",
+      "pageId": "cove-3-0",
+      "sheet": [
+        330.66666666666663,
+        140,
+        2.738
+      ]
+    },
+    {
+      "id": "bay-3-2",
+      "name": "丰收旗",
+      "density": 4,
+      "width": 66,
+      "height": 49,
+      "target": [
+        600,
+        106
+      ],
+      "layer": 309,
+      "regionId": "cove-3",
+      "pageId": "cove-3-0",
+      "sheet": [
+        134.66666666666669,
+        230.66666666666669,
+        1.565
+      ]
+    },
+    {
+      "id": "bay-3-13",
+      "name": "橘浮串",
+      "density": 10,
+      "width": 29,
+      "height": 11,
+      "target": [
+        412,
+        146
+      ],
+      "layer": 314,
+      "regionId": "cove-3",
+      "pageId": "cove-3-0",
+      "sheet": [
+        265.3333333333333,
+        230.66666666666669,
+        4.023
+      ]
+    },
+    {
+      "id": "bay-3-12",
+      "name": "黄浮标",
+      "density": 15,
+      "width": 17,
+      "height": 13,
+      "target": [
+        558,
+        153
+      ],
+      "layer": 332,
+      "regionId": "cove-3",
+      "pageId": "cove-3-1",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        5.897
+      ]
+    },
+    {
+      "id": "bay-3-5",
+      "name": "金色渔船",
+      "density": 7,
+      "width": 38,
+      "height": 28,
+      "target": [
+        727,
+        148
+      ],
+      "layer": 351,
+      "regionId": "cove-3",
+      "pageId": "cove-3-1",
+      "sheet": [
+        200,
+        49.333333333333336,
+        2.738
+      ]
+    },
+    {
+      "id": "bay-3-10",
+      "name": "划艇",
+      "density": 5,
+      "width": 56,
+      "height": 36,
+      "target": [
+        448,
+        144
+      ],
+      "layer": 359,
+      "regionId": "cove-3",
+      "pageId": "cove-3-1",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        2.083
+      ]
+    },
+    {
+      "id": "bay-10-14",
+      "name": "鹈鹕",
+      "density": 13,
+      "width": 22,
+      "height": 14,
+      "target": [
+        432,
+        179
+      ],
+      "layer": 386,
+      "regionId": "cove-3",
+      "pageId": "cove-3-1",
+      "sheet": [
+        69.33333333333334,
+        140,
+        5.303
+      ]
+    },
+    {
+      "id": "bay-10-15",
+      "name": "野鸭",
+      "density": 11,
+      "width": 25,
+      "height": 16,
+      "target": [
+        511,
+        178
+      ],
+      "layer": 387,
+      "regionId": "cove-3",
+      "pageId": "cove-3-1",
+      "sheet": [
+        200,
+        140,
+        4.667
+      ]
+    },
+    {
+      "id": "bay-10-13",
+      "name": "海上皮艇",
+      "density": 6,
+      "width": 47,
+      "height": 33,
+      "target": [
+        544,
+        166
+      ],
+      "layer": 397,
+      "regionId": "cove-3",
+      "pageId": "cove-3-1",
+      "sheet": [
+        330.66666666666663,
+        140,
+        2.323
+      ]
+    },
+    {
+      "id": "bay-3-8",
+      "name": "摇橹人",
+      "density": 5,
+      "width": 57,
+      "height": 39,
+      "target": [
+        380,
+        172
+      ],
+      "layer": 422,
+      "regionId": "cove-3",
+      "pageId": "cove-3-1",
+      "sheet": [
+        200,
+        230.66666666666669,
+        1.966
+      ]
+    },
+    {
+      "id": "bay-10-7",
+      "name": "缆桩",
+      "density": 13,
+      "width": 15,
+      "height": 20,
+      "target": [
+        135,
+        212
+      ],
+      "layer": 463,
+      "regionId": "cove-4",
+      "pageId": "cove-4-0",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        3.833
+      ]
+    },
+    {
+      "id": "bay-4-16",
+      "name": "木箱摞",
+      "density": 9,
+      "width": 30,
+      "height": 25,
+      "target": [
+        2,
+        221
+      ],
+      "layer": 492,
+      "regionId": "cove-4",
+      "pageId": "cove-4-0",
+      "sheet": [
+        200,
+        49.333333333333336,
+        3.067
+      ]
+    },
+    {
+      "id": "bay-2-3",
+      "name": "蓝帘鱼市",
+      "density": 3,
+      "width": 121,
+      "height": 118,
+      "target": [
+        18,
+        136
+      ],
+      "layer": 508,
+      "regionId": "cove-4",
+      "pageId": "cove-4-0",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        0.65
+      ]
+    },
+    {
+      "id": "bay-4-17",
+      "name": "橡木桶",
+      "density": 8,
+      "width": 25,
+      "height": 28,
+      "target": [
+        101,
+        234
+      ],
+      "layer": 523,
+      "regionId": "cove-4",
+      "pageId": "cove-4-0",
+      "sheet": [
+        69.33333333333334,
+        140,
+        2.738
+      ]
+    },
+    {
+      "id": "bay-4-12",
+      "name": "青花鱼箱",
+      "density": 10,
+      "width": 27,
+      "height": 21,
+      "target": [
+        52,
+        248
+      ],
+      "layer": 537,
+      "regionId": "cove-4",
+      "pageId": "cove-4-0",
+      "sheet": [
+        200,
+        140,
+        3.651
+      ]
+    },
+    {
+      "id": "bay-10-5",
+      "name": "蓝周转箱",
+      "density": 12,
+      "width": 22,
+      "height": 18,
+      "target": [
+        79,
+        255
+      ],
+      "layer": 546,
+      "regionId": "cove-4",
+      "pageId": "cove-4-0",
+      "sheet": [
+        330.66666666666663,
+        140,
+        4.259
+      ]
+    },
+    {
+      "id": "bay-4-11",
+      "name": "红鲷箱",
+      "density": 9,
+      "width": 32,
+      "height": 26,
+      "target": [
+        17,
+        253
+      ],
+      "layer": 557,
+      "regionId": "cove-4",
+      "pageId": "cove-4-0",
+      "sheet": [
+        134.66666666666669,
+        230.66666666666669,
+        2.949
+      ]
+    },
+    {
+      "id": "bay-4-1",
+      "name": "卖鱼大叔",
+      "density": 6,
+      "width": 35,
+      "height": 54,
+      "target": [
+        127,
+        229
+      ],
+      "layer": 565,
+      "regionId": "cove-4",
+      "pageId": "cove-4-0",
+      "sheet": [
+        265.3333333333333,
+        230.66666666666669,
+        1.42
+      ]
+    },
+    {
+      "id": "bay-10-4",
+      "name": "章鱼壶",
+      "density": 16,
+      "width": 16,
+      "height": 14,
+      "target": [
+        119,
+        273
+      ],
+      "layer": 574,
+      "regionId": "cove-4",
+      "pageId": "cove-4-1",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        5.476
+      ]
+    },
+    {
+      "id": "bay-4-18",
+      "name": "冰箱",
+      "density": 12,
+      "width": 21,
+      "height": 17,
+      "target": [
+        121,
+        285
+      ],
+      "layer": 604,
+      "regionId": "cove-4",
+      "pageId": "cove-4-1",
+      "sheet": [
+        200,
+        49.333333333333336,
+        4.51
+      ]
+    },
+    {
+      "id": "bay-4-19",
+      "name": "鱼秤",
+      "density": 9,
+      "width": 24,
+      "height": 25,
+      "target": [
+        139,
+        288
+      ],
+      "layer": 625,
+      "regionId": "cove-4",
+      "pageId": "cove-4-1",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        3.067
+      ]
+    },
+    {
+      "id": "bay-4-20",
+      "name": "鱼市招牌",
+      "density": 7,
+      "width": 33,
+      "height": 31,
+      "target": [
+        1,
+        285
+      ],
+      "layer": 631,
+      "regionId": "cove-4",
+      "pageId": "cove-4-1",
+      "sheet": [
+        69.33333333333334,
+        140,
+        2.473
+      ]
+    },
+    {
+      "id": "bay-7-1",
+      "name": "鲜鱼小卡车",
+      "density": 4,
+      "width": 68,
+      "height": 55,
+      "target": [
+        31,
+        266
+      ],
+      "layer": 642,
+      "regionId": "cove-4",
+      "pageId": "cove-4-1",
+      "sheet": [
+        200,
+        140,
+        1.394
+      ]
+    },
+    {
+      "id": "bay-4-5",
+      "name": "搬鱼小哥",
+      "density": 6,
+      "width": 37,
+      "height": 54,
+      "target": [
+        90,
+        269
+      ],
+      "layer": 645,
+      "regionId": "cove-4",
+      "pageId": "cove-4-1",
+      "sheet": [
+        330.66666666666663,
+        140,
+        1.42
+      ]
+    },
+    {
+      "id": "bay-8-19",
+      "name": "黑猫",
+      "density": 10,
+      "width": 27,
+      "height": 22,
+      "target": [
+        120,
+        305
+      ],
+      "layer": 654,
+      "regionId": "cove-4",
+      "pageId": "cove-4-1",
+      "sheet": [
+        134.66666666666669,
+        230.66666666666669,
+        3.485
+      ]
+    },
+    {
+      "id": "bay-11-6",
+      "name": "白猫",
+      "density": 12,
+      "width": 16,
+      "height": 21,
+      "target": [
+        40,
+        307
+      ],
+      "layer": 655,
+      "regionId": "cove-4",
+      "pageId": "cove-4-1",
+      "sheet": [
+        265.3333333333333,
+        230.66666666666669,
+        3.651
+      ]
+    },
+    {
+      "id": "bay-7-10",
+      "name": "桃子摊",
+      "density": 6,
+      "width": 48,
+      "height": 48,
+      "target": [
+        310,
+        190
+      ],
+      "layer": 475,
+      "regionId": "cove-5",
+      "pageId": "cove-5-0",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        1.597
+      ]
+    },
+    {
+      "id": "bay-2-6",
+      "name": "牡蛎摊",
+      "density": 4,
+      "width": 85,
+      "height": 80,
+      "target": [
+        236,
+        175
+      ],
+      "layer": 509,
+      "regionId": "cove-5",
+      "pageId": "cove-5-0",
+      "sheet": [
+        200,
+        49.333333333333336,
+        0.958
+      ]
+    },
+    {
+      "id": "bay-2-5",
+      "name": "红鲷摊",
+      "density": 4,
+      "width": 80,
+      "height": 79,
+      "target": [
+        148,
+        176
+      ],
+      "layer": 510,
+      "regionId": "cove-5",
+      "pageId": "cove-5-0",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        0.97
+      ]
+    },
+    {
+      "id": "bay-8-4",
+      "name": "船钟",
+      "density": 17,
+      "width": 13,
+      "height": 17,
+      "target": [
+        214,
+        196
+      ],
+      "layer": 511,
+      "requires": [
+        "bay-2-5"
+      ],
+      "regionId": "cove-5",
+      "pageId": "cove-5-0",
+      "sheet": [
+        69.33333333333334,
+        140,
+        4.51
+      ]
+    },
+    {
+      "id": "bay-10-9",
+      "name": "提灯",
+      "density": 17,
+      "width": 10,
+      "height": 17,
+      "target": [
+        307,
+        259
+      ],
+      "layer": 552,
+      "regionId": "cove-5",
+      "pageId": "cove-5-0",
+      "sheet": [
+        200,
+        140,
+        4.51
+      ]
+    },
+    {
+      "id": "bay-4-4",
+      "name": "老船长",
+      "density": 6,
+      "width": 30,
+      "height": 55,
+      "target": [
+        318,
+        223
+      ],
+      "layer": 556,
+      "regionId": "cove-5",
+      "pageId": "cove-5-0",
+      "sheet": [
+        330.66666666666663,
+        140,
+        1.394
+      ]
+    },
+    {
+      "id": "bay-4-2",
+      "name": "扇贝阿姨",
+      "density": 6,
+      "width": 31,
+      "height": 52,
+      "target": [
+        228,
+        227
+      ],
+      "layer": 557,
+      "regionId": "cove-5",
+      "pageId": "cove-5-0",
+      "sheet": [
+        69.33333333333334,
+        230.66666666666669,
+        1.474
+      ]
+    },
+    {
+      "id": "bay-4-15",
+      "name": "生蚝篮",
+      "density": 11,
+      "width": 26,
+      "height": 20,
+      "target": [
+        254,
+        266
+      ],
+      "layer": 572,
+      "regionId": "cove-5",
+      "pageId": "cove-5-0",
+      "sheet": [
+        200,
+        230.66666666666669,
+        3.833
+      ]
+    },
+    {
+      "id": "bay-4-14",
+      "name": "章鱼桶",
+      "density": 11,
+      "width": 21,
+      "height": 21,
+      "target": [
+        285,
+        269
+      ],
+      "layer": 580,
+      "regionId": "cove-5",
+      "pageId": "cove-5-0",
+      "sheet": [
+        330.66666666666663,
+        230.66666666666669,
+        3.651
+      ]
+    },
+    {
+      "id": "bay-4-13",
+      "name": "螃蟹篮",
+      "density": 10,
+      "width": 27,
+      "height": 21,
+      "target": [
+        164,
+        271
+      ],
+      "layer": 584,
+      "regionId": "cove-5",
+      "pageId": "cove-5-1",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        3.651
+      ]
+    },
+    {
+      "id": "bay-4-3",
+      "name": "买菜客",
+      "density": 6,
+      "width": 31,
+      "height": 55,
+      "target": [
+        189,
+        255
+      ],
+      "layer": 620,
+      "regionId": "cove-5",
+      "pageId": "cove-5-1",
+      "sheet": [
+        200,
+        49.333333333333336,
+        1.394
+      ]
+    },
+    {
+      "id": "bay-10-2",
+      "name": "龙虾笼",
+      "density": 9,
+      "width": 28,
+      "height": 25,
+      "target": [
+        217,
+        292
+      ],
+      "layer": 634,
+      "regionId": "cove-5",
+      "pageId": "cove-5-1",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        3.067
+      ]
+    },
+    {
+      "id": "bay-7-4",
+      "name": "渔具推车",
+      "density": 5,
+      "width": 53,
+      "height": 42,
+      "target": [
+        319,
+        278
+      ],
+      "layer": 639,
+      "regionId": "cove-5",
+      "pageId": "cove-5-1",
+      "sheet": [
+        69.33333333333334,
+        140,
+        1.825
+      ]
+    },
+    {
+      "id": "bay-7-2",
+      "name": "蓝三轮",
+      "density": 5,
+      "width": 51,
+      "height": 48,
+      "target": [
+        244,
+        273
+      ],
+      "layer": 641,
+      "regionId": "cove-5",
+      "pageId": "cove-5-1",
+      "sheet": [
+        200,
+        140,
+        1.597
+      ]
+    },
+    {
+      "id": "bay-10-3",
+      "name": "旧渔网",
+      "density": 9,
+      "width": 32,
+      "height": 22,
+      "target": [
+        284,
+        300
+      ],
+      "layer": 644,
+      "regionId": "cove-5",
+      "pageId": "cove-5-1",
+      "sheet": [
+        330.66666666666663,
+        140,
+        3.485
+      ]
+    },
+    {
+      "id": "bay-10-8",
+      "name": "铁锚",
+      "density": 12,
+      "width": 21,
+      "height": 23,
+      "target": [
+        174,
+        300
+      ],
+      "layer": 645,
+      "regionId": "cove-5",
+      "pageId": "cove-5-1",
+      "sheet": [
+        134.66666666666669,
+        230.66666666666669,
+        3.333
+      ]
+    },
+    {
+      "id": "bay-5-19",
+      "name": "休息的海鸥",
+      "density": 16,
+      "width": 16,
+      "height": 10,
+      "target": [
+        207,
+        319
+      ],
+      "layer": 657,
+      "regionId": "cove-5",
+      "pageId": "cove-5-1",
+      "sheet": [
+        265.3333333333333,
+        230.66666666666669,
+        7.292
+      ]
+    },
+    {
+      "id": "bay-10-6",
+      "name": "系船柱",
+      "density": 13,
+      "width": 18,
+      "height": 18,
+      "target": [
+        421,
+        214
+      ],
+      "layer": 464,
+      "regionId": "cove-6",
+      "pageId": "cove-6-0",
+      "sheet": [
+        53,
+        49.333333333333336,
+        4.259
+      ]
+    },
+    {
+      "id": "bay-7-18",
+      "name": "橄榄树",
+      "density": 7,
+      "width": 38,
+      "height": 41,
+      "target": [
+        493,
+        206
+      ],
+      "layer": 494,
+      "regionId": "cove-6",
+      "pageId": "cove-6-0",
+      "sheet": [
+        151,
+        49.333333333333336,
+        1.87
+      ]
+    },
+    {
+      "id": "bay-2-9",
+      "name": "白长椅",
+      "density": 7,
+      "width": 47,
+      "height": 38,
+      "target": [
+        383,
+        211
+      ],
+      "layer": 497,
+      "regionId": "cove-6",
+      "pageId": "cove-6-0",
+      "sheet": [
+        249,
+        49.333333333333336,
+        1.787
+      ]
+    },
+    {
+      "id": "bay-2-11",
+      "name": "老街灯",
+      "density": 5,
+      "width": 29,
+      "height": 70,
+      "target": [
+        342,
+        180
+      ],
+      "layer": 500,
+      "regionId": "cove-6",
+      "pageId": "cove-6-0",
+      "sheet": [
+        347,
+        49.333333333333336,
+        1.095
+      ]
+    },
+    {
+      "id": "bay-11-7",
+      "name": "信鸽",
+      "density": 21,
+      "width": 17,
+      "height": 11,
+      "target": [
+        423,
+        245
+      ],
+      "layer": 512,
+      "regionId": "cove-6",
+      "pageId": "cove-6-0",
+      "sheet": [
+        53,
+        140,
+        4.941
+      ]
+    },
+    {
+      "id": "bay-2-7",
+      "name": "柠檬车",
+      "density": 5,
+      "width": 63,
+      "height": 65,
+      "target": [
+        449,
+        194
+      ],
+      "layer": 518,
+      "regionId": "cove-6",
+      "pageId": "cove-6-0",
+      "sheet": [
+        151,
+        140,
+        1.179
+      ]
+    },
+    {
+      "id": "bay-5-15",
+      "name": "岬角路标",
+      "density": 6,
+      "width": 36,
+      "height": 46,
+      "target": [
+        365,
+        220
+      ],
+      "layer": 532,
+      "regionId": "cove-6",
+      "pageId": "cove-6-0",
+      "sheet": [
+        249,
+        140,
+        1.667
+      ]
+    },
+    {
+      "id": "bay-11-13",
+      "name": "薰衣草",
+      "density": 9,
+      "width": 34,
+      "height": 30,
+      "target": [
+        390,
+        241
+      ],
+      "layer": 541,
+      "regionId": "cove-6",
+      "pageId": "cove-6-0",
+      "sheet": [
+        347,
+        140,
+        2.471
+      ]
+    },
+    {
+      "id": "bay-7-8",
+      "name": "甜筒牌",
+      "density": 9,
+      "width": 20,
+      "height": 33,
+      "target": [
+        492,
+        242
+      ],
+      "layer": 549,
+      "regionId": "cove-6",
+      "pageId": "cove-6-0",
+      "sheet": [
+        151,
+        230.66666666666669,
+        2.323
+      ]
+    },
+    {
+      "id": "bay-7-20",
+      "name": "柠檬箱",
+      "density": 12,
+      "width": 23,
+      "height": 21,
+      "target": [
+        448,
+        258
+      ],
+      "layer": 557,
+      "regionId": "cove-6",
+      "pageId": "cove-6-0",
+      "sheet": [
+        249,
+        230.66666666666669,
+        3.651
+      ]
+    },
+    {
+      "id": "bay-7-19",
+      "name": "甜橙箱",
+      "density": 11,
+      "width": 25,
+      "height": 22,
+      "target": [
+        358,
+        274
+      ],
+      "layer": 592,
+      "regionId": "cove-6",
+      "pageId": "cove-6-1",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        3.485
+      ]
+    },
+    {
+      "id": "bay-4-7",
+      "name": "蓝裙旅人",
+      "density": 6,
+      "width": 43,
+      "height": 59,
+      "target": [
+        399,
+        238
+      ],
+      "layer": 593,
+      "regionId": "cove-6",
+      "pageId": "cove-6-1",
+      "sheet": [
+        200,
+        49.333333333333336,
+        1.299
+      ]
+    },
+    {
+      "id": "bay-4-9",
+      "name": "汽水女孩",
+      "density": 7,
+      "width": 27,
+      "height": 46,
+      "target": [
+        473,
+        263
+      ],
+      "layer": 618,
+      "regionId": "cove-6",
+      "pageId": "cove-6-1",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        1.667
+      ]
+    },
+    {
+      "id": "bay-4-8",
+      "name": "冰淇淋男孩",
+      "density": 8,
+      "width": 18,
+      "height": 43,
+      "target": [
+        516,
+        274
+      ],
+      "layer": 633,
+      "regionId": "cove-6",
+      "pageId": "cove-6-1",
+      "sheet": [
+        69.33333333333334,
+        140,
+        1.783
+      ]
+    },
+    {
+      "id": "bay-11-2",
+      "name": "远足少年",
+      "density": 6,
+      "width": 34,
+      "height": 48,
+      "target": [
+        380,
+        269
+      ],
+      "layer": 633,
+      "regionId": "cove-6",
+      "pageId": "cove-6-1",
+      "sheet": [
+        200,
+        140,
+        1.597
+      ]
+    },
+    {
+      "id": "bay-10-1",
+      "name": "绳圈",
+      "density": 12,
+      "width": 22,
+      "height": 17,
+      "target": [
+        371,
+        303
+      ],
+      "layer": 639,
+      "regionId": "cove-6",
+      "pageId": "cove-6-1",
+      "sheet": [
+        330.66666666666663,
+        140,
+        4.51
+      ]
+    },
+    {
+      "id": "bay-7-3",
+      "name": "红机车",
+      "density": 5,
+      "width": 44,
+      "height": 47,
+      "target": [
+        425,
+        274
+      ],
+      "layer": 641,
+      "regionId": "cove-6",
+      "pageId": "cove-6-1",
+      "sheet": [
+        69.33333333333334,
+        230.66666666666669,
+        1.631
+      ]
+    },
+    {
+      "id": "bay-9-20",
+      "name": "麻雀",
+      "density": 20,
+      "width": 14,
+      "height": 12,
+      "target": [
+        415,
+        315
+      ],
+      "layer": 653,
+      "regionId": "cove-6",
+      "pageId": "cove-6-1",
+      "sheet": [
+        200,
+        230.66666666666669,
+        6.389
+      ]
+    },
+    {
+      "id": "bay-8-16",
+      "name": "站岗海鸥",
+      "density": 12,
+      "width": 23,
+      "height": 22,
+      "target": [
+        494,
+        306
+      ],
+      "layer": 656,
+      "regionId": "cove-6",
+      "pageId": "cove-6-1",
+      "sheet": [
+        330.66666666666663,
+        230.66666666666669,
+        3.485
+      ]
+    },
+    {
+      "id": "bay-2-12",
+      "name": "橘树",
+      "density": 8,
+      "width": 36,
+      "height": 43,
+      "target": [
+        729,
+        203
+      ],
+      "layer": 492,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        53,
+        49.333333333333336,
+        1.783
+      ]
+    },
+    {
+      "id": "bay-7-9",
+      "name": "面包摊",
+      "density": 5,
+      "width": 59,
+      "height": 59,
+      "target": [
+        581,
+        193
+      ],
+      "layer": 504,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        151,
+        49.333333333333336,
+        1.299
+      ]
+    },
+    {
+      "id": "bay-2-4",
+      "name": "海风咖啡",
+      "density": 3,
+      "width": 115,
+      "height": 119,
+      "target": [
+        621,
+        137
+      ],
+      "layer": 511,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        249,
+        49.333333333333336,
+        0.644
+      ]
+    },
+    {
+      "id": "bay-7-17",
+      "name": "向日葵",
+      "density": 11,
+      "width": 25,
+      "height": 26,
+      "target": [
+        718,
+        237
+      ],
+      "layer": 525,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        347,
+        49.333333333333336,
+        2.949
+      ]
+    },
+    {
+      "id": "bay-11-9",
+      "name": "洒水壶",
+      "density": 13,
+      "width": 22,
+      "height": 19,
+      "target": [
+        739,
+        247
+      ],
+      "layer": 531,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        53,
+        140,
+        3.818
+      ]
+    },
+    {
+      "id": "bay-11-15",
+      "name": "长棍篮",
+      "density": 15,
+      "width": 20,
+      "height": 18,
+      "target": [
+        617,
+        249
+      ],
+      "layer": 534,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        151,
+        140,
+        4.2
+      ]
+    },
+    {
+      "id": "bay-5-18",
+      "name": "邮筒",
+      "density": 8,
+      "width": 24,
+      "height": 31,
+      "target": [
+        699,
+        241
+      ],
+      "layer": 543,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        249,
+        140,
+        2.473
+      ]
+    },
+    {
+      "id": "bay-2-8",
+      "name": "伞下双座",
+      "density": 5,
+      "width": 67,
+      "height": 71,
+      "target": [
+        522,
+        205
+      ],
+      "layer": 552,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        347,
+        140,
+        1.08
+      ]
+    },
+    {
+      "id": "bay-4-10",
+      "name": "手冲师",
+      "density": 7,
+      "width": 34,
+      "height": 47,
+      "target": [
+        647,
+        236
+      ],
+      "layer": 565,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        53,
+        230.66666666666669,
+        1.631
+      ]
+    },
+    {
+      "id": "bay-11-14",
+      "name": "天竺葵",
+      "density": 12,
+      "width": 21,
+      "height": 24,
+      "target": [
+        567,
+        259
+      ],
+      "layer": 565,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        151,
+        230.66666666666669,
+        3.194
+      ]
+    },
+    {
+      "id": "bay-2-10",
+      "name": "花篮单车",
+      "density": 7,
+      "width": 50,
+      "height": 43,
+      "target": [
+        715,
+        260
+      ],
+      "layer": 606,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        249,
+        230.66666666666669,
+        1.68
+      ]
+    },
+    {
+      "id": "bay-4-6",
+      "name": "送咖啡的店员",
+      "density": 6,
+      "width": 34,
+      "height": 57,
+      "target": [
+        586,
+        248
+      ],
+      "layer": 610,
+      "regionId": "cove-7",
+      "pageId": "cove-7-0",
+      "sheet": [
+        347,
+        230.66666666666669,
+        1.345
+      ]
+    },
+    {
+      "id": "bay-7-6",
+      "name": "圆桌",
+      "density": 6,
+      "width": 41,
+      "height": 43,
+      "target": [
+        635,
+        270
+      ],
+      "layer": 625,
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        53,
+        49.333333333333336,
+        1.783
+      ]
+    },
+    {
+      "id": "bay-7-7",
+      "name": "白藤椅",
+      "density": 7,
+      "width": 31,
+      "height": 41,
+      "target": [
+        677,
+        272
+      ],
+      "layer": 625,
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        151,
+        49.333333333333336,
+        1.87
+      ]
+    },
+    {
+      "id": "bay-7-16",
+      "name": "咖啡招牌",
+      "density": 8,
+      "width": 30,
+      "height": 33,
+      "target": [
+        555,
+        285
+      ],
+      "layer": 635,
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        249,
+        49.333333333333336,
+        2.323
+      ]
+    },
+    {
+      "id": "bay-7-11",
+      "name": "冰拿铁",
+      "density": 19,
+      "width": 9,
+      "height": 13,
+      "target": [
+        640,
+        271
+      ],
+      "layer": 640,
+      "requires": [
+        "bay-7-6"
+      ],
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        347,
+        49.333333333333336,
+        5.897
+      ]
+    },
+    {
+      "id": "bay-7-12",
+      "name": "草莓蛋糕",
+      "density": 19,
+      "width": 15,
+      "height": 11,
+      "target": [
+        650,
+        276
+      ],
+      "layer": 640,
+      "requires": [
+        "bay-7-6"
+      ],
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        53,
+        140,
+        5.6
+      ]
+    },
+    {
+      "id": "bay-7-13",
+      "name": "哈密瓜苏打",
+      "density": 15,
+      "width": 9,
+      "height": 16,
+      "target": [
+        663,
+        268
+      ],
+      "layer": 640,
+      "requires": [
+        "bay-7-6"
+      ],
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        151,
+        140,
+        4.792
+      ]
+    },
+    {
+      "id": "bay-7-14",
+      "name": "咖啡壶",
+      "density": 17,
+      "width": 14,
+      "height": 14,
+      "target": [
+        647,
+        265
+      ],
+      "layer": 640,
+      "requires": [
+        "bay-7-6"
+      ],
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        249,
+        140,
+        5.476
+      ]
+    },
+    {
+      "id": "bay-9-18",
+      "name": "三花猫",
+      "density": 13,
+      "width": 18,
+      "height": 24,
+      "target": [
+        542,
+        299
+      ],
+      "layer": 645,
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        347,
+        140,
+        3.194
+      ]
+    },
+    {
+      "id": "bay-8-20",
+      "name": "三花午觉",
+      "density": 8,
+      "width": 35,
+      "height": 23,
+      "target": [
+        614,
+        305
+      ],
+      "layer": 655,
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        53,
+        230.66666666666669,
+        2.4
+      ]
+    },
+    {
+      "id": "bay-8-17",
+      "name": "燕鸥",
+      "density": 12,
+      "width": 24,
+      "height": 12,
+      "target": [
+        584,
+        316
+      ],
+      "layer": 656,
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        151,
+        230.66666666666669,
+        3.5
+      ]
+    },
+    {
+      "id": "bay-11-5",
+      "name": "金毛",
+      "density": 9,
+      "width": 39,
+      "height": 22,
+      "target": [
+        686,
+        306
+      ],
+      "layer": 656,
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        249,
+        230.66666666666669,
+        2.154
+      ]
+    },
+    {
+      "id": "bay-11-8",
+      "name": "柯基",
+      "density": 8,
+      "width": 34,
+      "height": 32,
+      "target": [
+        726,
+        297
+      ],
+      "layer": 657,
+      "regionId": "cove-7",
+      "pageId": "cove-7-1",
+      "sheet": [
+        347,
+        230.66666666666669,
+        2.396
+      ]
+    },
+    {
+      "id": "bay-8-6",
+      "name": "彩旗",
+      "density": 4,
+      "width": 71,
+      "height": 31,
+      "target": [
+        92,
+        327
+      ],
+      "layer": 716,
+      "regionId": "cove-8",
+      "pageId": "cove-8-0",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        1.643
+      ]
+    },
+    {
+      "id": "bay-8-3",
+      "name": "网兜玻璃球",
+      "density": 12,
+      "width": 17,
+      "height": 24,
+      "target": [
+        194,
+        336
+      ],
+      "layer": 719,
+      "regionId": "cove-8",
+      "pageId": "cove-8-0",
+      "sheet": [
+        200,
+        49.333333333333336,
+        3.194
+      ]
+    },
+    {
+      "id": "bay-8-12",
+      "name": "常春藤",
+      "density": 8,
+      "width": 33,
+      "height": 38,
+      "target": [
+        71,
+        323
+      ],
+      "layer": 721,
+      "regionId": "cove-8",
+      "pageId": "cove-8-0",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        2.018
+      ]
+    },
+    {
+      "id": "bay-8-10",
+      "name": "船舵",
+      "density": 9,
+      "width": 30,
+      "height": 30,
+      "target": [
+        12,
+        334
+      ],
+      "layer": 727,
+      "regionId": "cove-8",
+      "pageId": "cove-8-0",
+      "sheet": [
+        69.33333333333334,
+        140,
+        2.556
+      ]
+    },
+    {
+      "id": "bay-8-8",
+      "name": "木鱼",
+      "density": 8,
+      "width": 33,
+      "height": 27,
+      "target": [
+        154,
+        338
+      ],
+      "layer": 729,
+      "regionId": "cove-8",
+      "pageId": "cove-8-0",
+      "sheet": [
+        200,
+        140,
+        2.84
+      ]
+    },
+    {
+      "id": "bay-8-11",
+      "name": "红浮子",
+      "density": 10,
+      "width": 19,
+      "height": 29,
+      "target": [
+        217,
+        340
+      ],
+      "layer": 738,
+      "regionId": "cove-8",
+      "pageId": "cove-8-0",
+      "sheet": [
+        330.66666666666663,
+        140,
+        2.644
+      ]
+    },
+    {
+      "id": "bay-8-1",
+      "name": "橙救生圈",
+      "density": 8,
+      "width": 35,
+      "height": 35,
+      "target": [
+        46,
+        335
+      ],
+      "layer": 739,
+      "regionId": "cove-8",
+      "pageId": "cove-8-0",
+      "sheet": [
+        134.66666666666669,
+        230.66666666666669,
+        2.19
+      ]
+    },
+    {
+      "id": "bay-10-10",
+      "name": "钓具箱",
+      "density": 10,
+      "width": 27,
+      "height": 21,
+      "target": [
+        260,
+        358
+      ],
+      "layer": 757,
+      "regionId": "cove-8",
+      "pageId": "cove-8-0",
+      "sheet": [
+        265.3333333333333,
+        230.66666666666669,
+        3.651
+      ]
+    },
+    {
+      "id": "bay-8-7",
+      "name": "贝壳串",
+      "density": 5,
+      "width": 53,
+      "height": 27,
+      "target": [
+        603,
+        331
+      ],
+      "layer": 715,
+      "regionId": "cove-9",
+      "pageId": "cove-9-0",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        2.201
+      ]
+    },
+    {
+      "id": "bay-11-4",
+      "name": "抱熊女孩",
+      "density": 7,
+      "width": 36,
+      "height": 40,
+      "target": [
+        431,
+        318
+      ],
+      "layer": 716,
+      "regionId": "cove-9",
+      "pageId": "cove-9-0",
+      "sheet": [
+        200,
+        49.333333333333336,
+        1.917
+      ]
+    },
+    {
+      "id": "bay-8-5",
+      "name": "舷窗",
+      "density": 9,
+      "width": 29,
+      "height": 28,
+      "target": [
+        570,
+        333
+      ],
+      "layer": 722,
+      "regionId": "cove-9",
+      "pageId": "cove-9-0",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        2.738
+      ]
+    },
+    {
+      "id": "bay-8-14",
+      "name": "三角梅",
+      "density": 7,
+      "width": 37,
+      "height": 43,
+      "target": [
+        504,
+        323
+      ],
+      "layer": 731,
+      "regionId": "cove-9",
+      "pageId": "cove-9-0",
+      "sheet": [
+        69.33333333333334,
+        140,
+        1.783
+      ]
+    },
+    {
+      "id": "bay-8-9",
+      "name": "木锚",
+      "density": 8,
+      "width": 27,
+      "height": 32,
+      "target": [
+        536,
+        335
+      ],
+      "layer": 733,
+      "regionId": "cove-9",
+      "pageId": "cove-9-0",
+      "sheet": [
+        200,
+        140,
+        2.396
+      ]
+    },
+    {
+      "id": "bay-8-2",
+      "name": "蓝救生圈",
+      "density": 8,
+      "width": 32,
+      "height": 34,
+      "target": [
+        670,
+        335
+      ],
+      "layer": 737,
+      "regionId": "cove-9",
+      "pageId": "cove-9-0",
+      "sheet": [
+        330.66666666666663,
+        140,
+        2.255
+      ]
+    },
+    {
+      "id": "bay-8-15",
+      "name": "吊花篮",
+      "density": 8,
+      "width": 34,
+      "height": 36,
+      "target": [
+        730,
+        333
+      ],
+      "layer": 738,
+      "regionId": "cove-9",
+      "pageId": "cove-9-0",
+      "sheet": [
+        134.66666666666669,
+        230.66666666666669,
+        2.13
+      ]
+    },
+    {
+      "id": "bay-8-13",
+      "name": "牵牛花",
+      "density": 7,
+      "width": 35,
+      "height": 43,
+      "target": [
+        706,
+        328
+      ],
+      "layer": 741,
+      "regionId": "cove-9",
+      "pageId": "cove-9-0",
+      "sheet": [
+        265.3333333333333,
+        230.66666666666669,
+        1.783
+      ]
+    },
+    {
+      "id": "bay-11-10",
+      "name": "海滩袋",
+      "density": 9,
+      "width": 28,
+      "height": 28,
+      "target": [
+        222,
+        365
+      ],
+      "layer": 786,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        53,
+        49.333333333333336,
+        2.738
+      ]
+    },
+    {
+      "id": "bay-7-15",
+      "name": "野餐篮",
+      "density": 8,
+      "width": 34,
+      "height": 30,
+      "target": [
+        176,
+        373
+      ],
+      "layer": 805,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        151,
+        49.333333333333336,
+        2.471
+      ]
+    },
+    {
+      "id": "bay-7-5",
+      "name": "帆布椅",
+      "density": 6,
+      "width": 40,
+      "height": 40,
+      "target": [
+        130,
+        365
+      ],
+      "layer": 809,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        249,
+        49.333333333333336,
+        1.917
+      ]
+    },
+    {
+      "id": "bay-11-11",
+      "name": "毛巾",
+      "density": 18,
+      "width": 17,
+      "height": 12,
+      "target": [
+        160,
+        394
+      ],
+      "layer": 812,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        347,
+        49.333333333333336,
+        4.941
+      ]
+    },
+    {
+      "id": "bay-8-18",
+      "name": "环颈鸻",
+      "density": 15,
+      "width": 16,
+      "height": 14,
+      "target": [
+        204,
+        393
+      ],
+      "layer": 813,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        53,
+        140,
+        5.25
+      ]
+    },
+    {
+      "id": "bay-9-17",
+      "name": "白鹭",
+      "density": 6,
+      "width": 40,
+      "height": 50,
+      "target": [
+        15,
+        366
+      ],
+      "layer": 832,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        151,
+        140,
+        1.533
+      ]
+    },
+    {
+      "id": "bay-9-2",
+      "name": "金鱼",
+      "density": 12,
+      "width": 20,
+      "height": 18,
+      "target": [
+        119,
+        409
+      ],
+      "layer": 854,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        249,
+        140,
+        4.2
+      ]
+    },
+    {
+      "id": "bay-1-7",
+      "name": "捞虾男孩",
+      "density": 4,
+      "width": 72,
+      "height": 59,
+      "target": [
+        49,
+        377
+      ],
+      "layer": 872,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        347,
+        140,
+        1.167
+      ]
+    },
+    {
+      "id": "bay-6-10",
+      "name": "紫海胆",
+      "density": 16,
+      "width": 18,
+      "height": 16,
+      "target": [
+        25,
+        424
+      ],
+      "layer": 880,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        53,
+        230.66666666666669,
+        4.667
+      ]
+    },
+    {
+      "id": "bay-9-12",
+      "name": "海莴苣",
+      "density": 12,
+      "width": 23,
+      "height": 19,
+      "target": [
+        2,
+        434
+      ],
+      "layer": 905,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        151,
+        230.66666666666669,
+        3.652
+      ]
+    },
+    {
+      "id": "bay-9-4",
+      "name": "红虾",
+      "density": 15,
+      "width": 16,
+      "height": 16,
+      "target": [
+        219,
+        439
+      ],
+      "layer": 910,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        249,
+        230.66666666666669,
+        4.792
+      ]
+    },
+    {
+      "id": "bay-1-2",
+      "name": "看蛤蜊的爸爸",
+      "density": 4,
+      "width": 73,
+      "height": 69,
+      "target": [
+        228,
+        394
+      ],
+      "layer": 925,
+      "regionId": "cove-10",
+      "pageId": "cove-10-0",
+      "sheet": [
+        347,
+        230.66666666666669,
+        1.111
+      ]
+    },
+    {
+      "id": "bay-6-20",
+      "name": "沙耙桶",
+      "density": 10,
+      "width": 27,
+      "height": 27,
+      "target": [
+        110,
+        438
+      ],
+      "layer": 930,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        53,
+        49.333333333333336,
+        2.84
+      ]
+    },
+    {
+      "id": "bay-1-1",
+      "name": "挖沙女孩",
+      "density": 4,
+      "width": 62,
+      "height": 67,
+      "target": [
+        152,
+        399
+      ],
+      "layer": 931,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        151,
+        49.333333333333336,
+        1.144
+      ]
+    },
+    {
+      "id": "bay-6-9",
+      "name": "海螺宝宝",
+      "density": 14,
+      "width": 18,
+      "height": 17,
+      "target": [
+        50,
+        453
+      ],
+      "layer": 940,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        249,
+        49.333333333333336,
+        4.51
+      ]
+    },
+    {
+      "id": "bay-1-9",
+      "name": "红贝桶",
+      "density": 9,
+      "width": 27,
+      "height": 27,
+      "target": [
+        136,
+        445
+      ],
+      "layer": 943,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        347,
+        49.333333333333336,
+        2.84
+      ]
+    },
+    {
+      "id": "bay-6-11",
+      "name": "藤壶石",
+      "density": 8,
+      "width": 35,
+      "height": 28,
+      "target": [
+        10,
+        449
+      ],
+      "layer": 954,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        53,
+        140,
+        2.4
+      ]
+    },
+    {
+      "id": "bay-6-1",
+      "name": "粉扇贝",
+      "density": 14,
+      "width": 20,
+      "height": 18,
+      "target": [
+        182,
+        471
+      ],
+      "layer": 977,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        151,
+        140,
+        4.2
+      ]
+    },
+    {
+      "id": "bay-6-16",
+      "name": "沙堡",
+      "density": 6,
+      "width": 45,
+      "height": 46,
+      "target": [
+        70,
+        447
+      ],
+      "layer": 985,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        249,
+        140,
+        1.667
+      ]
+    },
+    {
+      "id": "bay-1-16",
+      "name": "青蟹",
+      "density": 15,
+      "width": 21,
+      "height": 13,
+      "target": [
+        226,
+        483
+      ],
+      "layer": 991,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        347,
+        140,
+        4
+      ]
+    },
+    {
+      "id": "bay-6-7",
+      "name": "寄居蟹",
+      "density": 12,
+      "width": 23,
+      "height": 18,
+      "target": [
+        114,
+        479
+      ],
+      "layer": 994,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        53,
+        230.66666666666669,
+        3.652
+      ]
+    },
+    {
+      "id": "bay-9-11",
+      "name": "海葵礁",
+      "density": 8,
+      "width": 35,
+      "height": 30,
+      "target": [
+        29,
+        473
+      ],
+      "layer": 1006,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        151,
+        230.66666666666669,
+        2.4
+      ]
+    },
+    {
+      "id": "bay-1-14",
+      "name": "橘猫",
+      "density": 6,
+      "width": 49,
+      "height": 41,
+      "target": [
+        254,
+        463
+      ],
+      "layer": 1007,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        249,
+        230.66666666666669,
+        1.714
+      ]
+    },
+    {
+      "id": "bay-6-14",
+      "name": "浮木",
+      "density": 8,
+      "width": 35,
+      "height": 27,
+      "target": [
+        153,
+        479
+      ],
+      "layer": 1011,
+      "regionId": "cove-10",
+      "pageId": "cove-10-1",
+      "sheet": [
+        347,
+        230.66666666666669,
+        2.4
+      ]
+    },
+    {
+      "id": "bay-11-12",
+      "name": "红拖鞋",
+      "density": 13,
+      "width": 22,
+      "height": 19,
+      "target": [
+        433,
+        364
+      ],
+      "layer": 766,
+      "regionId": "cove-11",
+      "pageId": "cove-11-0",
+      "sheet": [
+        53,
+        49.333333333333336,
+        3.818
+      ]
+    },
+    {
+      "id": "bay-1-8",
+      "name": "满载而归",
+      "density": 4,
+      "width": 52,
+      "height": 71,
+      "target": [
+        291,
+        322
+      ],
+      "layer": 786,
+      "regionId": "cove-11",
+      "pageId": "cove-11-0",
+      "sheet": [
+        151,
+        49.333333333333336,
+        1.08
+      ]
+    },
+    {
+      "id": "bay-1-15",
+      "name": "绿雨靴",
+      "density": 11,
+      "width": 26,
+      "height": 23,
+      "target": [
+        349,
+        376
+      ],
+      "layer": 798,
+      "regionId": "cove-11",
+      "pageId": "cove-11-0",
+      "sheet": [
+        249,
+        49.333333333333336,
+        3.231
+      ]
+    },
+    {
+      "id": "bay-10-20",
+      "name": "虎鲸浮具",
+      "density": 9,
+      "width": 31,
+      "height": 22,
+      "target": [
+        464,
+        382
+      ],
+      "layer": 807,
+      "regionId": "cove-11",
+      "pageId": "cove-11-0",
+      "sheet": [
+        347,
+        49.333333333333336,
+        2.71
+      ]
+    },
+    {
+      "id": "bay-1-3",
+      "name": "提桶男孩",
+      "density": 5,
+      "width": 45,
+      "height": 55,
+      "target": [
+        387,
+        362
+      ],
+      "layer": 834,
+      "regionId": "cove-11",
+      "pageId": "cove-11-0",
+      "sheet": [
+        53,
+        140,
+        1.394
+      ]
+    },
+    {
+      "id": "bay-1-10",
+      "name": "蓝铲",
+      "density": 11,
+      "width": 23,
+      "height": 23,
+      "target": [
+        445,
+        404
+      ],
+      "layer": 854,
+      "regionId": "cove-11",
+      "pageId": "cove-11-0",
+      "sheet": [
+        151,
+        140,
+        3.333
+      ]
+    },
+    {
+      "id": "bay-6-17",
+      "name": "玩具帆船",
+      "density": 10,
+      "width": 27,
+      "height": 27,
+      "target": [
+        298,
+        413
+      ],
+      "layer": 879,
+      "regionId": "cove-11",
+      "pageId": "cove-11-0",
+      "sheet": [
+        249,
+        140,
+        2.84
+      ]
+    },
+    {
+      "id": "bay-9-3",
+      "name": "蓝吊鱼",
+      "density": 13,
+      "width": 20,
+      "height": 12,
+      "target": [
+        470,
+        428
+      ],
+      "layer": 880,
+      "regionId": "cove-11",
+      "pageId": "cove-11-0",
+      "sheet": [
+        347,
+        140,
+        4.2
+      ]
+    },
+    {
+      "id": "bay-1-11",
+      "name": "黄筛",
+      "density": 11,
+      "width": 27,
+      "height": 20,
+      "target": [
+        455,
+        443
+      ],
+      "layer": 925,
+      "regionId": "cove-11",
+      "pageId": "cove-11-0",
+      "sheet": [
+        151,
+        230.66666666666669,
+        3.111
+      ]
+    },
+    {
+      "id": "bay-9-1",
+      "name": "小海龟",
+      "density": 11,
+      "width": 26,
+      "height": 19,
+      "target": [
+        410,
+        445
+      ],
+      "layer": 927,
+      "regionId": "cove-11",
+      "pageId": "cove-11-0",
+      "sheet": [
+        249,
+        230.66666666666669,
+        3.231
+      ]
+    },
+    {
+      "id": "bay-1-13",
+      "name": "小柴",
+      "density": 5,
+      "width": 54,
+      "height": 53,
+      "target": [
+        339,
+        413
+      ],
+      "layer": 932,
+      "regionId": "cove-11",
+      "pageId": "cove-11-1",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        1.447
+      ]
+    },
+    {
+      "id": "bay-9-8",
+      "name": "刺参",
+      "density": 15,
+      "width": 18,
+      "height": 11,
+      "target": [
+        390,
+        466
+      ],
+      "layer": 953,
+      "regionId": "cove-11",
+      "pageId": "cove-11-1",
+      "sheet": [
+        200,
+        49.333333333333336,
+        6.481
+      ]
+    },
+    {
+      "id": "bay-9-6",
+      "name": "海兔",
+      "density": 13,
+      "width": 21,
+      "height": 15,
+      "target": [
+        490,
+        462
+      ],
+      "layer": 954,
+      "regionId": "cove-11",
+      "pageId": "cove-11-1",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        5.111
+      ]
+    },
+    {
+      "id": "bay-6-3",
+      "name": "橙海星",
+      "density": 12,
+      "width": 23,
+      "height": 22,
+      "target": [
+        409,
+        464
+      ],
+      "layer": 972,
+      "regionId": "cove-11",
+      "pageId": "cove-11-1",
+      "sheet": [
+        69.33333333333334,
+        140,
+        3.485
+      ]
+    },
+    {
+      "id": "bay-9-14",
+      "name": "海玻璃",
+      "density": 12,
+      "width": 23,
+      "height": 16,
+      "target": [
+        302,
+        474
+      ],
+      "layer": 980,
+      "regionId": "cove-11",
+      "pageId": "cove-11-1",
+      "sheet": [
+        200,
+        140,
+        4.792
+      ]
+    },
+    {
+      "id": "bay-6-2",
+      "name": "白海螺",
+      "density": 11,
+      "width": 21,
+      "height": 23,
+      "target": [
+        329,
+        473
+      ],
+      "layer": 991,
+      "regionId": "cove-11",
+      "pageId": "cove-11-1",
+      "sheet": [
+        330.66666666666663,
+        140,
+        3.333
+      ]
+    },
+    {
+      "id": "bay-6-19",
+      "name": "漂流瓶",
+      "density": 10,
+      "width": 26,
+      "height": 27,
+      "target": [
+        477,
+        476
+      ],
+      "layer": 1006,
+      "regionId": "cove-11",
+      "pageId": "cove-11-1",
+      "sheet": [
+        69.33333333333334,
+        230.66666666666669,
+        2.84
+      ]
+    },
+    {
+      "id": "bay-6-18",
+      "name": "彩球",
+      "density": 7,
+      "width": 37,
+      "height": 35,
+      "target": [
+        434,
+        469
+      ],
+      "layer": 1008,
+      "regionId": "cove-11",
+      "pageId": "cove-11-1",
+      "sheet": [
+        200,
+        230.66666666666669,
+        2.19
+      ]
+    },
+    {
+      "id": "bay-6-4",
+      "name": "沙钱",
+      "density": 17,
+      "width": 16,
+      "height": 14,
+      "target": [
+        363,
+        491
+      ],
+      "layer": 1010,
+      "regionId": "cove-11",
+      "pageId": "cove-11-1",
+      "sheet": [
+        330.66666666666663,
+        230.66666666666669,
+        5.476
+      ]
+    },
+    {
+      "id": "bay-11-1",
+      "name": "相机姑娘",
+      "density": 7,
+      "width": 36,
+      "height": 40,
+      "target": [
+        557,
+        359
+      ],
+      "layer": 797,
+      "regionId": "cove-12",
+      "pageId": "cove-12-0",
+      "sheet": [
+        53,
+        49.333333333333336,
+        1.917
+      ]
+    },
+    {
+      "id": "bay-6-15",
+      "name": "玻璃浮球",
+      "density": 13,
+      "width": 17,
+      "height": 20,
+      "target": [
+        701,
+        389
+      ],
+      "layer": 817,
+      "regionId": "cove-12",
+      "pageId": "cove-12-0",
+      "sheet": [
+        151,
+        49.333333333333336,
+        3.833
+      ]
+    },
+    {
+      "id": "bay-9-16",
+      "name": "矶鹬",
+      "density": 12,
+      "width": 24,
+      "height": 19,
+      "target": [
+        578,
+        390
+      ],
+      "layer": 817,
+      "regionId": "cove-12",
+      "pageId": "cove-12-0",
+      "sheet": [
+        249,
+        49.333333333333336,
+        3.5
+      ]
+    },
+    {
+      "id": "bay-9-19",
+      "name": "水獭",
+      "density": 8,
+      "width": 33,
+      "height": 36,
+      "target": [
+        720,
+        390
+      ],
+      "layer": 851,
+      "regionId": "cove-12",
+      "pageId": "cove-12-0",
+      "sheet": [
+        347,
+        49.333333333333336,
+        2.13
+      ]
+    },
+    {
+      "id": "bay-9-15",
+      "name": "石头塔",
+      "density": 9,
+      "width": 26,
+      "height": 24,
+      "target": [
+        736,
+        412
+      ],
+      "layer": 872,
+      "regionId": "cove-12",
+      "pageId": "cove-12-0",
+      "sheet": [
+        53,
+        140,
+        3.194
+      ]
+    },
+    {
+      "id": "bay-1-4",
+      "name": "耙沙妈妈",
+      "density": 3,
+      "width": 83,
+      "height": 91,
+      "target": [
+        485,
+        363
+      ],
+      "layer": 907,
+      "regionId": "cove-12",
+      "pageId": "cove-12-0",
+      "sheet": [
+        151,
+        140,
+        0.842
+      ]
+    },
+    {
+      "id": "bay-1-6",
+      "name": "海星女孩",
+      "density": 4,
+      "width": 54,
+      "height": 70,
+      "target": [
+        661,
+        393
+      ],
+      "layer": 925,
+      "regionId": "cove-12",
+      "pageId": "cove-12-0",
+      "sheet": [
+        249,
+        140,
+        1.095
+      ]
+    },
+    {
+      "id": "bay-6-12",
+      "name": "青口礁",
+      "density": 8,
+      "width": 34,
+      "height": 29,
+      "target": [
+        724,
+        436
+      ],
+      "layer": 929,
+      "regionId": "cove-12",
+      "pageId": "cove-12-0",
+      "sheet": [
+        347,
+        140,
+        2.471
+      ]
+    },
+    {
+      "id": "bay-9-10",
+      "name": "河豚",
+      "density": 14,
+      "width": 19,
+      "height": 13,
+      "target": [
+        537,
+        453
+      ],
+      "layer": 932,
+      "regionId": "cove-12",
+      "pageId": "cove-12-0",
+      "sheet": [
+        151,
+        230.66666666666669,
+        4.421
+      ]
+    },
+    {
+      "id": "bay-1-5",
+      "name": "拾贝奶奶",
+      "density": 4,
+      "width": 61,
+      "height": 68,
+      "target": [
+        587,
+        405
+      ],
+      "layer": 945,
+      "regionId": "cove-12",
+      "pageId": "cove-12-0",
+      "sheet": [
+        249,
+        230.66666666666669,
+        1.127
+      ]
+    },
+    {
+      "id": "bay-9-7",
+      "name": "珊瑚海星",
+      "density": 11,
+      "width": 22,
+      "height": 20,
+      "target": [
+        691,
+        458
+      ],
+      "layer": 955,
+      "regionId": "cove-12",
+      "pageId": "cove-12-1",
+      "sheet": [
+        69.33333333333334,
+        49.333333333333336,
+        3.833
+      ]
+    },
+    {
+      "id": "bay-1-12",
+      "name": "竹篮",
+      "density": 8,
+      "width": 37,
+      "height": 29,
+      "target": [
+        560,
+        456
+      ],
+      "layer": 969,
+      "regionId": "cove-12",
+      "pageId": "cove-12-1",
+      "sheet": [
+        200,
+        49.333333333333336,
+        2.644
+      ]
+    },
+    {
+      "id": "bay-6-6",
+      "name": "红蟹",
+      "density": 10,
+      "width": 29,
+      "height": 23,
+      "target": [
+        705,
+        462
+      ],
+      "layer": 970,
+      "regionId": "cove-12",
+      "pageId": "cove-12-1",
+      "sheet": [
+        330.66666666666663,
+        49.333333333333336,
+        3.333
+      ]
+    },
+    {
+      "id": "bay-9-13",
+      "name": "珊瑚枝",
+      "density": 13,
+      "width": 20,
+      "height": 17,
+      "target": [
+        670,
+        472
+      ],
+      "layer": 978,
+      "regionId": "cove-12",
+      "pageId": "cove-12-1",
+      "sheet": [
+        69.33333333333334,
+        140,
+        4.51
+      ]
+    },
+    {
+      "id": "bay-9-5",
+      "name": "小章鱼",
+      "density": 13,
+      "width": 21,
+      "height": 19,
+      "target": [
+        643,
+        472
+      ],
+      "layer": 982,
+      "regionId": "cove-12",
+      "pageId": "cove-12-1",
+      "sheet": [
+        200,
+        140,
+        4.035
+      ]
+    },
+    {
+      "id": "bay-6-5",
+      "name": "钟螺",
+      "density": 14,
+      "width": 19,
+      "height": 19,
+      "target": [
+        534,
+        476
+      ],
+      "layer": 989,
+      "regionId": "cove-12",
+      "pageId": "cove-12-1",
+      "sheet": [
+        330.66666666666663,
+        140,
+        4.035
+      ]
+    },
+    {
+      "id": "bay-9-9",
+      "name": "红藻",
+      "density": 10,
+      "width": 28,
+      "height": 24,
+      "target": [
+        737,
+        478
+      ],
+      "layer": 1004,
+      "regionId": "cove-12",
+      "pageId": "cove-12-1",
+      "sheet": [
+        69.33333333333334,
+        230.66666666666669,
+        3.194
+      ]
+    },
+    {
+      "id": "bay-6-13",
+      "name": "海带石",
+      "density": 9,
+      "width": 30,
+      "height": 28,
+      "target": [
+        681,
+        476
+      ],
+      "layer": 1007,
+      "regionId": "cove-12",
+      "pageId": "cove-12-1",
+      "sheet": [
+        200,
+        230.66666666666669,
+        2.738
+      ]
+    },
+    {
+      "id": "bay-6-8",
+      "name": "贻贝",
+      "density": 12,
+      "width": 22,
+      "height": 20,
+      "target": [
+        620,
+        486
+      ],
+      "layer": 1012,
+      "regionId": "cove-12",
+      "pageId": "cove-12-1",
+      "sheet": [
+        330.66666666666663,
+        230.66666666666669,
+        3.833
+      ]
+    }
+  ]
+}
