@@ -1,0 +1,9259 @@
+{
+  "id": "picnic",
+  "name": "秋日精灵野餐会",
+  "version": 1,
+  "width": 1312,
+  "height": 1828,
+  "base": "base.webp",
+  "cover": "cover.webp",
+  "reference": "reference.webp",
+  "pages": [
+    {
+      "id": "paper-1",
+      "label": "树屋 · 帐篷 · 烧烤 · 炉边",
+      "width": 1086,
+      "height": 1448,
+      "paper": "paper-1.webp"
+    },
+    {
+      "id": "paper-2",
+      "label": "零食箱 · 树墩 · 餐点 · 冰桶 · 写生",
+      "width": 1086,
+      "height": 1448,
+      "paper": "paper-2.webp"
+    },
+    {
+      "id": "paper-3",
+      "label": "写生 · 吐司 · 披萨与笔袋 · 花丛",
+      "width": 1086,
+      "height": 1448,
+      "paper": "paper-3.webp"
+    }
+  ],
+  "regions": [
+    {
+      "id": "tree",
+      "label": "树屋",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 651,
+        "height": 590
+      }
+    },
+    {
+      "id": "tent",
+      "label": "帐篷",
+      "bounds": {
+        "x": 509,
+        "y": 0,
+        "width": 803,
+        "height": 673
+      }
+    },
+    {
+      "id": "grill",
+      "label": "烧烤",
+      "bounds": {
+        "x": 648,
+        "y": 182,
+        "width": 664,
+        "height": 631
+      }
+    },
+    {
+      "id": "tray",
+      "label": "炉边",
+      "bounds": {
+        "x": 130,
+        "y": 256,
+        "width": 801,
+        "height": 518
+      }
+    },
+    {
+      "id": "snacks",
+      "label": "零食箱",
+      "bounds": {
+        "x": 467,
+        "y": 670,
+        "width": 572,
+        "height": 390
+      }
+    },
+    {
+      "id": "stump",
+      "label": "树墩",
+      "bounds": {
+        "x": 0,
+        "y": 483,
+        "width": 582,
+        "height": 583
+      }
+    },
+    {
+      "id": "meal",
+      "label": "餐点",
+      "bounds": {
+        "x": 0,
+        "y": 892,
+        "width": 454,
+        "height": 496
+      }
+    },
+    {
+      "id": "drinks",
+      "label": "冰桶",
+      "bounds": {
+        "x": 821,
+        "y": 698,
+        "width": 491,
+        "height": 694
+      }
+    },
+    {
+      "id": "paint",
+      "label": "写生",
+      "bounds": {
+        "x": 312,
+        "y": 918,
+        "width": 691,
+        "height": 635
+      }
+    },
+    {
+      "id": "toast",
+      "label": "吐司",
+      "bounds": {
+        "x": 0,
+        "y": 1156,
+        "width": 529,
+        "height": 445
+      }
+    },
+    {
+      "id": "pizza",
+      "label": "披萨与笔袋",
+      "bounds": {
+        "x": 243,
+        "y": 1189,
+        "width": 1063,
+        "height": 546
+      }
+    },
+    {
+      "id": "flowers",
+      "label": "花丛",
+      "bounds": {
+        "x": 0,
+        "y": 1281,
+        "width": 1312,
+        "height": 547
+      }
+    }
+  ],
+  "pieces": [
+    {
+      "id": "p1-1",
+      "name": "金黄树冠",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 214,
+      "height": 38,
+      "target": [
+        24,
+        0
+      ],
+      "sheet": [
+        173.5,
+        39.5,
+        0.8271
+      ],
+      "pick": [
+        148.11,
+        18.19
+      ],
+      "anchor": [
+        148.11,
+        18.19
+      ],
+      "layer": 5,
+      "requires": [],
+      "image": "pieces/p1-1.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-2",
+      "name": "橘红树冠",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 278,
+      "height": 41,
+      "target": [
+        292,
+        0
+      ],
+      "sheet": [
+        398,
+        44,
+        0.84173
+      ],
+      "pick": [
+        105.14,
+        20.88
+      ],
+      "anchor": [
+        105.14,
+        20.88
+      ],
+      "layer": 5,
+      "requires": [],
+      "image": "pieces/p1-2.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-8",
+      "name": "望远镜精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 115,
+      "height": 131,
+      "target": [
+        1,
+        16
+      ],
+      "sheet": [
+        115,
+        119,
+        0.91603
+      ],
+      "pick": [
+        55.93,
+        56.22
+      ],
+      "anchor": [
+        55.93,
+        56.22
+      ],
+      "layer": 15,
+      "requires": [],
+      "image": "pieces/p1-8.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-5",
+      "name": "趴在枝头的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 109,
+      "height": 122,
+      "target": [
+        314,
+        12
+      ],
+      "sheet": [
+        552,
+        83.5,
+        0.82569
+      ],
+      "pick": [
+        52.68,
+        54.52
+      ],
+      "anchor": [
+        52.68,
+        54.52
+      ],
+      "layer": 16,
+      "requires": [],
+      "image": "pieces/p1-5.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-12",
+      "name": "小鸡装扮的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 120,
+      "height": 161,
+      "target": [
+        159,
+        34
+      ],
+      "sheet": [
+        220.5,
+        165.5,
+        0.84167
+      ],
+      "pick": [
+        57.62,
+        92.88
+      ],
+      "anchor": [
+        57.62,
+        92.88
+      ],
+      "layer": 18,
+      "requires": [],
+      "image": "pieces/p1-12.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-19",
+      "name": "蓝羽小鸟",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 87,
+      "height": 66,
+      "target": [
+        215,
+        5
+      ],
+      "sheet": [
+        319,
+        183.5,
+        0.82759
+      ],
+      "pick": [
+        40.48,
+        41.95
+      ],
+      "anchor": [
+        40.48,
+        41.95
+      ],
+      "layer": 19,
+      "requires": [
+        "p1-12"
+      ],
+      "image": "pieces/p1-19.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-9",
+      "name": "绒毛",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 57,
+      "height": 39,
+      "target": [
+        186,
+        193
+      ],
+      "sheet": [
+        261.5,
+        83.5,
+        0.85965
+      ],
+      "pick": [
+        40.13,
+        14.23
+      ],
+      "anchor": [
+        40.13,
+        14.23
+      ],
+      "layer": 10,
+      "requires": [],
+      "image": "pieces/p1-9.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-11",
+      "name": "飘落的绒羽",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 35,
+      "height": 27,
+      "target": [
+        126,
+        90
+      ],
+      "sheet": [
+        317,
+        94,
+        0.97143
+      ],
+      "pick": [
+        12.87,
+        11.25
+      ],
+      "anchor": [
+        12.87,
+        11.25
+      ],
+      "layer": 10,
+      "requires": [],
+      "image": "pieces/p1-11.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-13",
+      "name": "黄羽毛",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 35,
+      "height": 42,
+      "target": [
+        119,
+        118
+      ],
+      "sheet": [
+        312,
+        123.5,
+        1.02381
+      ],
+      "pick": [
+        14.28,
+        23.93
+      ],
+      "anchor": [
+        14.28,
+        23.93
+      ],
+      "layer": 10,
+      "requires": [],
+      "image": "pieces/p1-13.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-28",
+      "name": "蓝羽毛",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 38,
+      "height": 37,
+      "target": [
+        277,
+        68
+      ],
+      "sheet": [
+        288,
+        233.5,
+        0.94595
+      ],
+      "pick": [
+        9.97,
+        14.27
+      ],
+      "anchor": [
+        9.97,
+        14.27
+      ],
+      "layer": 20,
+      "requires": [],
+      "image": "pieces/p1-28.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-3",
+      "name": "衔果子的黄鸟",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 207,
+      "height": 103,
+      "target": [
+        426,
+        66
+      ],
+      "sheet": [
+        697,
+        64,
+        0.81159
+      ],
+      "pick": [
+        107.81,
+        53.34
+      ],
+      "anchor": [
+        107.81,
+        53.34
+      ],
+      "layer": 19,
+      "requires": [],
+      "image": "pieces/p1-3.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-10",
+      "name": "稻草鸟窝",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 197,
+      "height": 141,
+      "target": [
+        251,
+        128
+      ],
+      "sheet": [
+        423,
+        132,
+        0.79433
+      ],
+      "pick": [
+        120.05,
+        71.13
+      ],
+      "anchor": [
+        120.05,
+        71.13
+      ],
+      "layer": 14,
+      "requires": [],
+      "image": "pieces/p1-10.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-17",
+      "name": "破壳小鸟",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 105,
+      "height": 89,
+      "target": [
+        263,
+        130
+      ],
+      "sheet": [
+        539.5,
+        181.5,
+        0.79775
+      ],
+      "pick": [
+        46.6,
+        57.04
+      ],
+      "anchor": [
+        46.6,
+        57.04
+      ],
+      "layer": 19,
+      "requires": [
+        "p1-10"
+      ],
+      "image": "pieces/p1-17.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-22",
+      "name": "仰头的雏鸟",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 81,
+      "height": 108,
+      "target": [
+        341,
+        132
+      ],
+      "sheet": [
+        617.5,
+        217,
+        0.7963
+      ],
+      "pick": [
+        40.5,
+        74.72
+      ],
+      "anchor": [
+        40.5,
+        74.72
+      ],
+      "layer": 20,
+      "requires": [
+        "p1-10"
+      ],
+      "image": "pieces/p1-22.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-25",
+      "name": "橡果树屋",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 203,
+      "height": 247,
+      "target": [
+        18,
+        156
+      ],
+      "sheet": [
+        115.5,
+        287,
+        0.83401
+      ],
+      "pick": [
+        103.87,
+        151.68
+      ],
+      "anchor": [
+        103.87,
+        151.68
+      ],
+      "layer": 12,
+      "requires": [],
+      "image": "pieces/p1-25.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-39",
+      "name": "守家的松鼠",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 70,
+      "height": 98,
+      "target": [
+        140,
+        237
+      ],
+      "sheet": [
+        219.5,
+        404.5,
+        0.82653
+      ],
+      "pick": [
+        27.88,
+        61.1
+      ],
+      "anchor": [
+        27.88,
+        61.1
+      ],
+      "layer": 13,
+      "requires": [
+        "p1-25"
+      ],
+      "image": "pieces/p1-39.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-34",
+      "name": "屋顶小花",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 137,
+      "height": 115,
+      "target": [
+        21,
+        136
+      ],
+      "sheet": [
+        273.5,
+        307,
+        0.86861
+      ],
+      "pick": [
+        43.17,
+        53.55
+      ],
+      "anchor": [
+        43.17,
+        53.55
+      ],
+      "layer": 14,
+      "requires": [
+        "p1-25"
+      ],
+      "image": "pieces/p1-34.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-27",
+      "name": "木板绳梯",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 76,
+      "height": 244,
+      "target": [
+        133,
+        328
+      ],
+      "sheet": [
+        379,
+        294.5,
+        0.81579
+      ],
+      "pick": [
+        39.84,
+        186.34
+      ],
+      "anchor": [
+        39.84,
+        186.34
+      ],
+      "layer": 16,
+      "requires": [
+        "p1-25"
+      ],
+      "image": "pieces/p1-27.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-42",
+      "name": "抱果子的松鼠",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 91,
+      "height": 83,
+      "target": [
+        7,
+        320
+      ],
+      "sheet": [
+        126.5,
+        438.5,
+        0.80723
+      ],
+      "pick": [
+        61.63,
+        50.17
+      ],
+      "anchor": [
+        61.63,
+        50.17
+      ],
+      "layer": 20,
+      "requires": [
+        "p1-25"
+      ],
+      "image": "pieces/p1-42.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-40",
+      "name": "松果",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 40,
+      "height": 39,
+      "target": [
+        97,
+        384
+      ],
+      "sheet": [
+        55.5,
+        387,
+        0.825
+      ],
+      "pick": [
+        21.21,
+        22.37
+      ],
+      "anchor": [
+        21.21,
+        22.37
+      ],
+      "layer": 22,
+      "requires": [],
+      "image": "pieces/p1-40.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-45",
+      "name": "榛子",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 35,
+      "height": 32,
+      "target": [
+        88,
+        446
+      ],
+      "sheet": [
+        50,
+        440,
+        0.85714
+      ],
+      "pick": [
+        19.25,
+        16.57
+      ],
+      "anchor": [
+        19.25,
+        16.57
+      ],
+      "layer": 22,
+      "requires": [],
+      "image": "pieces/p1-45.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-37",
+      "name": "跳跃的松鼠",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 86,
+      "height": 75,
+      "target": [
+        130,
+        473
+      ],
+      "sheet": [
+        461,
+        343.5,
+        0.84
+      ],
+      "pick": [
+        46.96,
+        38.69
+      ],
+      "anchor": [
+        46.96,
+        38.69
+      ],
+      "layer": 26,
+      "requires": [
+        "p1-27"
+      ],
+      "image": "pieces/p1-37.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-35",
+      "name": "攀梯的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 112,
+      "height": 145,
+      "target": [
+        149,
+        332
+      ],
+      "sheet": [
+        556,
+        324.5,
+        0.83929
+      ],
+      "pick": [
+        58.98,
+        65.54
+      ],
+      "anchor": [
+        58.98,
+        65.54
+      ],
+      "layer": 20,
+      "requires": [
+        "p1-27"
+      ],
+      "image": "pieces/p1-35.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-29",
+      "name": "树梢花簇",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 121,
+      "height": 85,
+      "target": [
+        224,
+        227
+      ],
+      "sheet": [
+        474.5,
+        256,
+        0.81818
+      ],
+      "pick": [
+        31.17,
+        26.7
+      ],
+      "anchor": [
+        31.17,
+        26.7
+      ],
+      "layer": 17,
+      "requires": [],
+      "image": "pieces/p1-29.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-14",
+      "name": "草丛黄花",
+      "page": 0,
+      "density": 1,
+      "region": "tree",
+      "width": 62,
+      "height": 47,
+      "target": [
+        407,
+        302
+      ],
+      "sheet": [
+        634,
+        138,
+        0.83871
+      ],
+      "pick": [
+        32.79,
+        22.94
+      ],
+      "anchor": [
+        32.79,
+        22.94
+      ],
+      "layer": 14,
+      "requires": [],
+      "image": "pieces/p1-14.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-44",
+      "name": "藤蔓",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 434,
+      "height": 87,
+      "target": [
+        808,
+        0
+      ],
+      "sheet": [
+        440.5,
+        468,
+        0.82258
+      ],
+      "pick": [
+        131.9,
+        38.18
+      ],
+      "anchor": [
+        131.9,
+        38.18
+      ],
+      "layer": 23,
+      "requires": [],
+      "image": "pieces/p1-44.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-18",
+      "name": "衔玫瑰的黄鸟",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 180,
+      "height": 155,
+      "target": [
+        640,
+        0
+      ],
+      "sheet": [
+        900.5,
+        221,
+        0.83889
+      ],
+      "pick": [
+        101.92,
+        100.86
+      ],
+      "anchor": [
+        101.92,
+        100.86
+      ],
+      "layer": 17,
+      "requires": [],
+      "image": "pieces/p1-18.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-4",
+      "name": "捧花的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 102,
+      "height": 142,
+      "target": [
+        604,
+        164
+      ],
+      "sheet": [
+        872,
+        83,
+        0.84507
+      ],
+      "pick": [
+        53.9,
+        69.22
+      ],
+      "anchor": [
+        53.9,
+        69.22
+      ],
+      "layer": 16,
+      "requires": [],
+      "image": "pieces/p1-4.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-7",
+      "name": "黄郁金香",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 59,
+      "height": 85,
+      "target": [
+        693,
+        153
+      ],
+      "sheet": [
+        960,
+        74.5,
+        0.91525
+      ],
+      "pick": [
+        23.49,
+        26.36
+      ],
+      "anchor": [
+        23.49,
+        26.36
+      ],
+      "layer": 12,
+      "requires": [],
+      "image": "pieces/p1-7.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-6",
+      "name": "帐前红花",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 67,
+      "height": 128,
+      "target": [
+        757,
+        150
+      ],
+      "sheet": [
+        1031,
+        84,
+        0.89063
+      ],
+      "pick": [
+        35.18,
+        32
+      ],
+      "anchor": [
+        35.18,
+        32
+      ],
+      "layer": 12,
+      "requires": [],
+      "image": "pieces/p1-6.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-15",
+      "name": "帐前黄花",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 53,
+      "height": 55,
+      "target": [
+        542,
+        223
+      ],
+      "sheet": [
+        723.5,
+        161.5,
+        0.78182
+      ],
+      "pick": [
+        28.97,
+        27.5
+      ],
+      "anchor": [
+        28.97,
+        27.5
+      ],
+      "layer": 12,
+      "requires": [],
+      "image": "pieces/p1-15.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-26",
+      "name": "小白花",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 35,
+      "height": 30,
+      "target": [
+        527,
+        281
+      ],
+      "sheet": [
+        706,
+        199,
+        0.85714
+      ],
+      "pick": [
+        20.42,
+        17.68
+      ],
+      "anchor": [
+        20.42,
+        17.68
+      ],
+      "layer": 12,
+      "requires": [],
+      "image": "pieces/p1-26.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-16",
+      "name": "满天星",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 86,
+      "height": 164,
+      "target": [
+        845,
+        148
+      ],
+      "sheet": [
+        1019.5,
+        216,
+        0.87805
+      ],
+      "pick": [
+        51.71,
+        82.57
+      ],
+      "anchor": [
+        51.71,
+        82.57
+      ],
+      "layer": 12,
+      "requires": [],
+      "image": "pieces/p1-16.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-36",
+      "name": "橙色花丛",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 94,
+      "height": 140,
+      "target": [
+        883,
+        216
+      ],
+      "sheet": [
+        1011,
+        356.5,
+        0.87234
+      ],
+      "pick": [
+        47.57,
+        36.99
+      ],
+      "anchor": [
+        47.57,
+        36.99
+      ],
+      "layer": 13,
+      "requires": [],
+      "image": "pieces/p1-36.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-30",
+      "name": "枕头和睡袋",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 363,
+      "height": 311,
+      "target": [
+        888,
+        0
+      ],
+      "sheet": [
+        809,
+        349.5,
+        0.7989
+      ],
+      "pick": [
+        137.06,
+        131.48
+      ],
+      "anchor": [
+        137.06,
+        131.48
+      ],
+      "layer": 10,
+      "requires": [],
+      "image": "pieces/p1-30.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-43",
+      "name": "粉帽精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 160,
+      "height": 143,
+      "target": [
+        995,
+        67
+      ],
+      "sheet": [
+        989,
+        475.5,
+        0.77622
+      ],
+      "pick": [
+        99.38,
+        67.64
+      ],
+      "anchor": [
+        99.38,
+        67.64
+      ],
+      "layer": 14,
+      "requires": [
+        "p1-30"
+      ],
+      "image": "pieces/p1-43.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-53",
+      "name": "蓝帽精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 141,
+      "height": 158,
+      "target": [
+        891,
+        65
+      ],
+      "sheet": [
+        994,
+        610,
+        0.8227
+      ],
+      "pick": [
+        75.97,
+        70.02
+      ],
+      "anchor": [
+        75.97,
+        70.02
+      ],
+      "layer": 15,
+      "requires": [
+        "p1-30"
+      ],
+      "image": "pieces/p1-53.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-47",
+      "name": "绿帽精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 133,
+      "height": 147,
+      "target": [
+        1080,
+        148
+      ],
+      "sheet": [
+        895,
+        549,
+        0.81633
+      ],
+      "pick": [
+        60.19,
+        63.09
+      ],
+      "anchor": [
+        60.19,
+        63.09
+      ],
+      "layer": 16,
+      "requires": [
+        "p1-30"
+      ],
+      "image": "pieces/p1-47.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-21",
+      "name": "小熊玩偶",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 58,
+      "height": 62,
+      "target": [
+        1020,
+        166
+      ],
+      "sheet": [
+        781.5,
+        199,
+        0.87097
+      ],
+      "pick": [
+        32.41,
+        35.02
+      ],
+      "anchor": [
+        32.41,
+        35.02
+      ],
+      "layer": 18,
+      "requires": [
+        "p1-30"
+      ],
+      "image": "pieces/p1-21.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-41",
+      "name": "卷起的帐帘",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 261,
+      "height": 185,
+      "target": [
+        988,
+        0
+      ],
+      "sheet": [
+        734,
+        453.5,
+        0.81226
+      ],
+      "pick": [
+        57.25,
+        47.12
+      ],
+      "anchor": [
+        57.25,
+        47.12
+      ],
+      "layer": 21,
+      "requires": [
+        "p1-30"
+      ],
+      "image": "pieces/p1-41.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-57",
+      "name": "伸进帐篷的树枝",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 113,
+      "height": 194,
+      "target": [
+        1198,
+        195
+      ],
+      "sheet": [
+        870.5,
+        701,
+        0.84071
+      ],
+      "pick": [
+        75.53,
+        153.68
+      ],
+      "anchor": [
+        75.53,
+        153.68
+      ],
+      "layer": 15,
+      "requires": [],
+      "image": "pieces/p1-57.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-58",
+      "name": "粉色小鸟",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 69,
+      "height": 73,
+      "target": [
+        1239,
+        195
+      ],
+      "sheet": [
+        963.5,
+        686.5,
+        0.7971
+      ],
+      "pick": [
+        29.48,
+        35.26
+      ],
+      "anchor": [
+        29.48,
+        35.26
+      ],
+      "layer": 16,
+      "requires": [
+        "p1-57"
+      ],
+      "image": "pieces/p1-58.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-61",
+      "name": "飞来的蓝鸟",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 82,
+      "height": 88,
+      "target": [
+        1229,
+        91
+      ],
+      "sheet": [
+        1007.5,
+        763.5,
+        0.80682
+      ],
+      "pick": [
+        50.84,
+        50.2
+      ],
+      "anchor": [
+        50.84,
+        50.2
+      ],
+      "layer": 19,
+      "requires": [],
+      "image": "pieces/p1-61.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-46",
+      "name": "烤炉边的红花",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 88,
+      "height": 160,
+      "target": [
+        1223,
+        433
+      ],
+      "sheet": [
+        636.5,
+        527,
+        0.825
+      ],
+      "pick": [
+        42.79,
+        125.45
+      ],
+      "anchor": [
+        42.79,
+        125.45
+      ],
+      "layer": 12,
+      "requires": [],
+      "image": "pieces/p1-46.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-55",
+      "name": "烤炉边的白花",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 122,
+      "height": 172,
+      "target": [
+        1189,
+        483
+      ],
+      "sheet": [
+        755.5,
+        643,
+        0.82558
+      ],
+      "pick": [
+        68.69,
+        107.2
+      ],
+      "anchor": [
+        68.69,
+        107.2
+      ],
+      "layer": 18,
+      "requires": [],
+      "image": "pieces/p1-55.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-50",
+      "name": "蓝蝴蝶",
+      "page": 0,
+      "density": 1,
+      "region": "tent",
+      "width": 67,
+      "height": 71,
+      "target": [
+        1229,
+        487
+      ],
+      "sheet": [
+        716.5,
+        545,
+        0.87324
+      ],
+      "pick": [
+        30.09,
+        38.36
+      ],
+      "anchor": [
+        30.09,
+        38.36
+      ],
+      "layer": 20,
+      "requires": [
+        "p1-55"
+      ],
+      "image": "pieces/p1-50.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-48",
+      "name": "南瓜圆凳",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 211,
+      "height": 335,
+      "target": [
+        679,
+        292
+      ],
+      "sheet": [
+        119,
+        637,
+        0.8
+      ],
+      "pick": [
+        106.12,
+        80.63
+      ],
+      "anchor": [
+        106.12,
+        80.63
+      ],
+      "layer": 22,
+      "requires": [],
+      "image": "pieces/p1-48.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-71",
+      "name": "辣椒酱",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 133,
+      "height": 71,
+      "target": [
+        710,
+        317
+      ],
+      "sheet": [
+        547,
+        878,
+        0.79699
+      ],
+      "pick": [
+        97.24,
+        36.11
+      ],
+      "anchor": [
+        97.24,
+        36.11
+      ],
+      "layer": 29,
+      "requires": [
+        "p1-48"
+      ],
+      "image": "pieces/p1-71.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-76",
+      "name": "辣到流泪的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 112,
+      "height": 147,
+      "target": [
+        702,
+        200
+      ],
+      "sheet": [
+        566,
+        976.5,
+        0.76786
+      ],
+      "pick": [
+        52.74,
+        51.38
+      ],
+      "anchor": [
+        52.74,
+        51.38
+      ],
+      "layer": 31,
+      "requires": [
+        "p1-48"
+      ],
+      "image": "pieces/p1-76.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-82",
+      "name": "喷出的火苗",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 76,
+      "height": 58,
+      "target": [
+        666,
+        251
+      ],
+      "sheet": [
+        494,
+        1049,
+        0.84211
+      ],
+      "pick": [
+        29.09,
+        32.08
+      ],
+      "anchor": [
+        29.09,
+        32.08
+      ],
+      "layer": 32,
+      "requires": [
+        "p1-76"
+      ],
+      "image": "pieces/p1-82.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-65",
+      "name": "小厨师",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 114,
+      "height": 158,
+      "target": [
+        811,
+        203
+      ],
+      "sheet": [
+        652.5,
+        839,
+        0.8481
+      ],
+      "pick": [
+        44.58,
+        70.16
+      ],
+      "anchor": [
+        44.58,
+        70.16
+      ],
+      "layer": 32,
+      "requires": [
+        "p1-48"
+      ],
+      "image": "pieces/p1-65.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-54",
+      "name": "烤炉下层木架",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 374,
+      "height": 335,
+      "target": [
+        794,
+        440
+      ],
+      "sheet": [
+        373,
+        691,
+        0.79403
+      ],
+      "pick": [
+        188.82,
+        218.51
+      ],
+      "anchor": [
+        188.82,
+        218.51
+      ],
+      "layer": 24,
+      "requires": [],
+      "image": "pieces/p1-54.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-49",
+      "name": "烧烤酱",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 56,
+      "height": 102,
+      "target": [
+        833,
+        552
+      ],
+      "sheet": [
+        269,
+        556,
+        0.82143
+      ],
+      "pick": [
+        28.61,
+        75.95
+      ],
+      "anchor": [
+        28.61,
+        75.95
+      ],
+      "layer": 25,
+      "requires": [
+        "p1-54"
+      ],
+      "image": "pieces/p1-49.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-52",
+      "name": "盐瓶",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 52,
+      "height": 90,
+      "target": [
+        877,
+        581
+      ],
+      "sheet": [
+        392.5,
+        575.5,
+        0.9
+      ],
+      "pick": [
+        26,
+        65
+      ],
+      "anchor": [
+        26,
+        65
+      ],
+      "layer": 25,
+      "requires": [
+        "p1-54"
+      ],
+      "image": "pieces/p1-52.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-51",
+      "name": "调味粉",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 95,
+      "height": 118,
+      "target": [
+        909,
+        578
+      ],
+      "sheet": [
+        478.5,
+        586.5,
+        0.88983
+      ],
+      "pick": [
+        51.97,
+        64.62
+      ],
+      "anchor": [
+        51.97,
+        64.62
+      ],
+      "layer": 25,
+      "requires": [
+        "p1-54"
+      ],
+      "image": "pieces/p1-51.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-56",
+      "name": "罐头纸箱",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 220,
+      "height": 158,
+      "target": [
+        964,
+        595
+      ],
+      "sheet": [
+        557,
+        675.5,
+        0.83636
+      ],
+      "pick": [
+        98.64,
+        80.17
+      ],
+      "anchor": [
+        98.64,
+        80.17
+      ],
+      "layer": 25,
+      "requires": [
+        "p1-54"
+      ],
+      "image": "pieces/p1-56.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-64",
+      "name": "烤炉前支架",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 146,
+      "height": 230,
+      "target": [
+        1037,
+        540
+      ],
+      "sheet": [
+        112,
+        856.5,
+        0.85652
+      ],
+      "pick": [
+        23.38,
+        113.83
+      ],
+      "anchor": [
+        23.38,
+        113.83
+      ],
+      "layer": 27,
+      "requires": [
+        "p1-54"
+      ],
+      "image": "pieces/p1-64.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-66",
+      "name": "红色烧烤炉",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 500,
+      "height": 450,
+      "target": [
+        790,
+        208
+      ],
+      "sheet": [
+        305.5,
+        963.5,
+        0.79333
+      ],
+      "pick": [
+        256.23,
+        233.82
+      ],
+      "anchor": [
+        256.23,
+        233.82
+      ],
+      "layer": 35,
+      "requires": [
+        "p1-64"
+      ],
+      "image": "pieces/p1-66.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-85",
+      "name": "三连挂钩",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 69,
+      "height": 60,
+      "target": [
+        1059,
+        581
+      ],
+      "sheet": [
+        845.5,
+        1089,
+        0.88406
+      ],
+      "pick": [
+        31.11,
+        25.18
+      ],
+      "anchor": [
+        31.11,
+        25.18
+      ],
+      "layer": 37,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-85.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-92",
+      "name": "锅铲",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 39,
+      "height": 148,
+      "target": [
+        1059,
+        631
+      ],
+      "sheet": [
+        803.5,
+        1179.5,
+        0.81757
+      ],
+      "pick": [
+        19.5,
+        122.93
+      ],
+      "anchor": [
+        19.5,
+        122.93
+      ],
+      "layer": 38,
+      "requires": [
+        "p1-85"
+      ],
+      "image": "pieces/p1-92.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-89",
+      "name": "烤叉",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 34,
+      "height": 130,
+      "target": [
+        1088,
+        617
+      ],
+      "sheet": [
+        765,
+        1146.5,
+        0.91538
+      ],
+      "pick": [
+        12.22,
+        90.13
+      ],
+      "anchor": [
+        12.22,
+        90.13
+      ],
+      "layer": 39,
+      "requires": [
+        "p1-85"
+      ],
+      "image": "pieces/p1-89.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-84",
+      "name": "烧烤夹",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 41,
+      "height": 123,
+      "target": [
+        1108,
+        600
+      ],
+      "sheet": [
+        719,
+        1116,
+        0.87805
+      ],
+      "pick": [
+        21.07,
+        15.1
+      ],
+      "anchor": [
+        21.07,
+        15.1
+      ],
+      "layer": 40,
+      "requires": [
+        "p1-85"
+      ],
+      "image": "pieces/p1-84.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-81",
+      "name": "炉侧收纳盒",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 101,
+      "height": 130,
+      "target": [
+        1127,
+        548
+      ],
+      "sheet": [
+        928.5,
+        1047.5,
+        0.85385
+      ],
+      "pick": [
+        50.5,
+        55.63
+      ],
+      "anchor": [
+        50.5,
+        55.63
+      ],
+      "layer": 39,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-81.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-87",
+      "name": "油刷",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 74,
+      "height": 68,
+      "target": [
+        1116,
+        529
+      ],
+      "sheet": [
+        1010,
+        1096,
+        0.81081
+      ],
+      "pick": [
+        37.62,
+        32.18
+      ],
+      "anchor": [
+        37.62,
+        32.18
+      ],
+      "layer": 40,
+      "requires": [
+        "p1-81"
+      ],
+      "image": "pieces/p1-87.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-79",
+      "name": "芥末酱",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 55,
+      "height": 101,
+      "target": [
+        1160,
+        501
+      ],
+      "sheet": [
+        1020,
+        1005,
+        0.87129
+      ],
+      "pick": [
+        26.93,
+        72.88
+      ],
+      "anchor": [
+        26.93,
+        72.88
+      ],
+      "layer": 41,
+      "requires": [
+        "p1-81"
+      ],
+      "image": "pieces/p1-79.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-63",
+      "name": "烤肉串",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 150,
+      "height": 121,
+      "target": [
+        798,
+        339
+      ],
+      "sheet": [
+        528.5,
+        803.5,
+        0.82
+      ],
+      "pick": [
+        67.68,
+        65.29
+      ],
+      "anchor": [
+        67.68,
+        65.29
+      ],
+      "layer": 38,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-63.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-77",
+      "name": "五花肉串",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 164,
+      "height": 140,
+      "target": [
+        842,
+        340
+      ],
+      "sheet": [
+        684.5,
+        983.5,
+        0.80714
+      ],
+      "pick": [
+        84.47,
+        66.28
+      ],
+      "anchor": [
+        84.47,
+        66.28
+      ],
+      "layer": 39,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-77.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-70",
+      "name": "玉米",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 113,
+      "height": 88,
+      "target": [
+        945,
+        368
+      ],
+      "sheet": [
+        931.5,
+        870,
+        0.81818
+      ],
+      "pick": [
+        44.61,
+        49.5
+      ],
+      "anchor": [
+        44.61,
+        49.5
+      ],
+      "layer": 40,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-70.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-75",
+      "name": "烤翅",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 103,
+      "height": 68,
+      "target": [
+        886,
+        433
+      ],
+      "sheet": [
+        846,
+        921,
+        0.81553
+      ],
+      "pick": [
+        49.66,
+        34.61
+      ],
+      "anchor": [
+        49.66,
+        34.61
+      ],
+      "layer": 42,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-75.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-74",
+      "name": "烤鱿鱼",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 144,
+      "height": 126,
+      "target": [
+        947,
+        409
+      ],
+      "sheet": [
+        979,
+        925.5,
+        0.83333
+      ],
+      "pick": [
+        96.2,
+        47.4
+      ],
+      "anchor": [
+        96.2,
+        47.4
+      ],
+      "layer": 43,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-74.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-78",
+      "name": "烤香菇",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 140,
+      "height": 111,
+      "target": [
+        991,
+        447
+      ],
+      "sheet": [
+        759,
+        1001.5,
+        0.81982
+      ],
+      "pick": [
+        74.15,
+        57.94
+      ],
+      "anchor": [
+        74.15,
+        57.94
+      ],
+      "layer": 44,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-78.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-80",
+      "name": "烤香肠",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 152,
+      "height": 102,
+      "target": [
+        1010,
+        475
+      ],
+      "sheet": [
+        822,
+        1022,
+        0.82895
+      ],
+      "pick": [
+        93.49,
+        49.22
+      ],
+      "anchor": [
+        93.49,
+        49.22
+      ],
+      "layer": 45,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-80.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-59",
+      "name": "大团蒸汽",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 103,
+      "height": 73,
+      "target": [
+        987,
+        283
+      ],
+      "sheet": [
+        648,
+        733,
+        0.79452
+      ],
+      "pick": [
+        60.92,
+        37.13
+      ],
+      "anchor": [
+        60.92,
+        37.13
+      ],
+      "layer": 45,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-59.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-62",
+      "name": "飘起的热气",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 133,
+      "height": 113,
+      "target": [
+        1145,
+        257
+      ],
+      "sheet": [
+        752,
+        793,
+        0.81203
+      ],
+      "pick": [
+        88.05,
+        42.38
+      ],
+      "anchor": [
+        88.05,
+        42.38
+      ],
+      "layer": 46,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-62.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-68",
+      "name": "缭绕的烟",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 83,
+      "height": 54,
+      "target": [
+        1054,
+        343
+      ],
+      "sheet": [
+        837.5,
+        843.5,
+        0.83133
+      ],
+      "pick": [
+        43.91,
+        32.89
+      ],
+      "anchor": [
+        43.91,
+        32.89
+      ],
+      "layer": 47,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-68.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-73",
+      "name": "两团蒸汽",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 100,
+      "height": 57,
+      "target": [
+        1155,
+        410
+      ],
+      "sheet": [
+        759.5,
+        894.5,
+        0.85965
+      ],
+      "pick": [
+        54.6,
+        31.99
+      ],
+      "anchor": [
+        54.6,
+        31.99
+      ],
+      "layer": 48,
+      "requires": [
+        "p1-66"
+      ],
+      "image": "pieces/p1-73.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-94",
+      "name": "烧烤炭桶",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 135,
+      "height": 127,
+      "target": [
+        1164,
+        650
+      ],
+      "sheet": [
+        972.5,
+        1182.5,
+        0.82677
+      ],
+      "pick": [
+        69.85,
+        64.71
+      ],
+      "anchor": [
+        69.85,
+        64.71
+      ],
+      "layer": 47,
+      "requires": [],
+      "image": "pieces/p1-94.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-90",
+      "name": "装炭的小铲",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 103,
+      "height": 98,
+      "target": [
+        1198,
+        612
+      ],
+      "sheet": [
+        873.5,
+        1156.5,
+        0.82524
+      ],
+      "pick": [
+        44.23,
+        70.91
+      ],
+      "anchor": [
+        44.23,
+        70.91
+      ],
+      "layer": 48,
+      "requires": [
+        "p1-94"
+      ],
+      "image": "pieces/p1-90.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-103",
+      "name": "散落的木炭",
+      "page": 0,
+      "density": 1,
+      "region": "grill",
+      "width": 111,
+      "height": 75,
+      "target": [
+        1094,
+        720
+      ],
+      "sheet": [
+        890,
+        1245.5,
+        0.92
+      ],
+      "pick": [
+        71.57,
+        50.54
+      ],
+      "anchor": [
+        71.57,
+        50.54
+      ],
+      "layer": 49,
+      "requires": [
+        "p1-94"
+      ],
+      "image": "pieces/p1-103.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-88",
+      "name": "打喷嚏的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 123,
+      "height": 133,
+      "target": [
+        556,
+        274
+      ],
+      "sheet": [
+        95,
+        1125.5,
+        0.81955
+      ],
+      "pick": [
+        69.04,
+        66.5
+      ],
+      "anchor": [
+        69.04,
+        66.5
+      ],
+      "layer": 23,
+      "requires": [],
+      "image": "pieces/p1-88.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-100",
+      "name": "抱胡椒罐的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 152,
+      "height": 152,
+      "target": [
+        428,
+        330
+      ],
+      "sheet": [
+        111,
+        1246,
+        0.77632
+      ],
+      "pick": [
+        74.27,
+        76.64
+      ],
+      "anchor": [
+        74.27,
+        76.64
+      ],
+      "layer": 30,
+      "requires": [],
+      "image": "pieces/p1-100.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-99",
+      "name": "飘散的胡椒粉",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 52,
+      "height": 39,
+      "target": [
+        528,
+        311
+      ],
+      "sheet": [
+        145,
+        1187,
+        0.87179
+      ],
+      "pick": [
+        22.04,
+        17.78
+      ],
+      "anchor": [
+        22.04,
+        17.78
+      ],
+      "layer": 31,
+      "requires": [
+        "p1-100"
+      ],
+      "image": "pieces/p1-99.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-93",
+      "name": "接应的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 117,
+      "height": 132,
+      "target": [
+        603,
+        389
+      ],
+      "sheet": [
+        224,
+        1179.5,
+        0.80342
+      ],
+      "pick": [
+        64.1,
+        56.49
+      ],
+      "anchor": [
+        64.1,
+        56.49
+      ],
+      "layer": 29,
+      "requires": [],
+      "image": "pieces/p1-93.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-111",
+      "name": "滑倒的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 121,
+      "height": 135,
+      "target": [
+        649,
+        568
+      ],
+      "sheet": [
+        102.5,
+        1365.5,
+        0.86667
+      ],
+      "pick": [
+        57.23,
+        55.96
+      ],
+      "anchor": [
+        57.23,
+        55.96
+      ],
+      "layer": 30,
+      "requires": [],
+      "image": "pieces/p1-111.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-108",
+      "name": "抬盘的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 117,
+      "height": 138,
+      "target": [
+        503,
+        552
+      ],
+      "sheet": [
+        762.5,
+        1317,
+        0.74359
+      ],
+      "pick": [
+        53.12,
+        53.74
+      ],
+      "anchor": [
+        53.12,
+        53.74
+      ],
+      "layer": 30,
+      "requires": [],
+      "image": "pieces/p1-108.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-104",
+      "name": "不锈钢托盘",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 309,
+      "height": 197,
+      "target": [
+        456,
+        429
+      ],
+      "sheet": [
+        269.5,
+        1314.5,
+        0.72589
+      ],
+      "pick": [
+        179.32,
+        112.28
+      ],
+      "anchor": [
+        179.32,
+        112.28
+      ],
+      "layer": 33,
+      "requires": [
+        "p1-93"
+      ],
+      "image": "pieces/p1-104.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-91",
+      "name": "一长串香肠",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 137,
+      "height": 202,
+      "target": [
+        463,
+        489
+      ],
+      "sheet": [
+        429,
+        1194,
+        0.78218
+      ],
+      "pick": [
+        21.48,
+        118.26
+      ],
+      "anchor": [
+        21.48,
+        118.26
+      ],
+      "layer": 34,
+      "requires": [
+        "p1-104"
+      ],
+      "image": "pieces/p1-91.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-113",
+      "name": "蔬菜肉串",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 140,
+      "height": 93,
+      "target": [
+        520,
+        422
+      ],
+      "sheet": [
+        215,
+        1388,
+        0.75269
+      ],
+      "pick": [
+        99.72,
+        59.12
+      ],
+      "anchor": [
+        99.72,
+        59.12
+      ],
+      "layer": 35,
+      "requires": [
+        "p1-104"
+      ],
+      "image": "pieces/p1-113.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-98",
+      "name": "带骨牛排",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 127,
+      "height": 93,
+      "target": [
+        448,
+        466
+      ],
+      "sheet": [
+        317,
+        1204,
+        0.75591
+      ],
+      "pick": [
+        66.81,
+        44.56
+      ],
+      "anchor": [
+        66.81,
+        44.56
+      ],
+      "layer": 36,
+      "requires": [
+        "p1-104"
+      ],
+      "image": "pieces/p1-98.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-86",
+      "name": "烤鸡腿",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 138,
+      "height": 102,
+      "target": [
+        619,
+        485
+      ],
+      "sheet": [
+        587.5,
+        1105.5,
+        0.77451
+      ],
+      "pick": [
+        57.81,
+        58.75
+      ],
+      "anchor": [
+        57.81,
+        58.75
+      ],
+      "layer": 37,
+      "requires": [
+        "p1-104"
+      ],
+      "image": "pieces/p1-86.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-102",
+      "name": "烤鸡翅",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 104,
+      "height": 96,
+      "target": [
+        562,
+        509
+      ],
+      "sheet": [
+        671,
+        1240,
+        0.8125
+      ],
+      "pick": [
+        69.53,
+        58.46
+      ],
+      "anchor": [
+        69.53,
+        58.46
+      ],
+      "layer": 38,
+      "requires": [
+        "p1-104"
+      ],
+      "image": "pieces/p1-102.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-109",
+      "name": "掉下来的烤翅",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 65,
+      "height": 73,
+      "target": [
+        614,
+        645
+      ],
+      "sheet": [
+        691,
+        1320,
+        0.83077
+      ],
+      "pick": [
+        27.08,
+        48.86
+      ],
+      "anchor": [
+        27.08,
+        48.86
+      ],
+      "layer": 31,
+      "requires": [],
+      "image": "pieces/p1-109.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-112",
+      "name": "红色牵引绳",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 251,
+      "height": 86,
+      "target": [
+        148,
+        550
+      ],
+      "sheet": [
+        755.5,
+        1387,
+        0.77689
+      ],
+      "pick": [
+        229.76,
+        17.81
+      ],
+      "anchor": [
+        229.76,
+        17.81
+      ],
+      "layer": 38,
+      "requires": [],
+      "image": "pieces/p1-112.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-101",
+      "name": "抢牛排的小狗",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 299,
+      "height": 323,
+      "target": [
+        193,
+        325
+      ],
+      "sheet": [
+        540,
+        1304.5,
+        0.72755
+      ],
+      "pick": [
+        190.21,
+        197.24
+      ],
+      "anchor": [
+        190.21,
+        197.24
+      ],
+      "layer": 42,
+      "requires": [],
+      "image": "pieces/p1-101.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-95",
+      "name": "趴在狗背上的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 146,
+      "height": 138,
+      "target": [
+        290,
+        335
+      ],
+      "sheet": [
+        583,
+        1195,
+        0.78261
+      ],
+      "pick": [
+        59.78,
+        69.64
+      ],
+      "anchor": [
+        59.78,
+        69.64
+      ],
+      "layer": 43,
+      "requires": [
+        "p1-101"
+      ],
+      "image": "pieces/p1-95.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-110",
+      "name": "偷吃烤串的精灵",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 153,
+      "height": 137,
+      "target": [
+        760,
+        619
+      ],
+      "sheet": [
+        929,
+        1362.5,
+        0.82353
+      ],
+      "pick": [
+        83.18,
+        80.21
+      ],
+      "anchor": [
+        83.18,
+        80.21
+      ],
+      "layer": 50,
+      "requires": [],
+      "image": "pieces/p1-110.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p1-115",
+      "name": "橙玫瑰",
+      "page": 0,
+      "density": 1,
+      "region": "tray",
+      "width": 98,
+      "height": 64,
+      "target": [
+        458,
+        690
+      ],
+      "sheet": [
+        392.5,
+        1392.5,
+        0.82813
+      ],
+      "pick": [
+        38.86,
+        34.42
+      ],
+      "anchor": [
+        38.86,
+        34.42
+      ],
+      "layer": 34,
+      "requires": [],
+      "image": "pieces/p1-115.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-7",
+      "name": "搬烤翅的精灵",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 156,
+      "height": 147,
+      "target": [
+        865,
+        709
+      ],
+      "sheet": [
+        93,
+        86,
+        0.79487
+      ],
+      "pick": [
+        83.66,
+        71.66
+      ],
+      "anchor": [
+        83.66,
+        71.66
+      ],
+      "layer": 57,
+      "requires": [],
+      "image": "pieces/p2-7.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-16",
+      "name": "打开的纸箱",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 461,
+      "height": 330,
+      "target": [
+        485,
+        691
+      ],
+      "sheet": [
+        212,
+        287,
+        0.79393
+      ],
+      "pick": [
+        182.01,
+        161.88
+      ],
+      "anchor": [
+        182.01,
+        161.88
+      ],
+      "layer": 43,
+      "requires": [],
+      "image": "pieces/p2-16.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-3",
+      "name": "饼干袋",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 122,
+      "height": 116,
+      "target": [
+        554,
+        756
+      ],
+      "sheet": [
+        417.5,
+        68.5,
+        0.82787
+      ],
+      "pick": [
+        59.79,
+        49.63
+      ],
+      "anchor": [
+        59.79,
+        49.63
+      ],
+      "layer": 44,
+      "requires": [
+        "p2-16"
+      ],
+      "image": "pieces/p2-3.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-6",
+      "name": "薯片筒",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 113,
+      "height": 156,
+      "target": [
+        703,
+        688
+      ],
+      "sheet": [
+        208.5,
+        86.5,
+        0.78846
+      ],
+      "pick": [
+        62.45,
+        75.46
+      ],
+      "anchor": [
+        62.45,
+        75.46
+      ],
+      "layer": 44,
+      "requires": [
+        "p2-16"
+      ],
+      "image": "pieces/p2-6.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-14",
+      "name": "糖果盒",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 162,
+      "height": 108,
+      "target": [
+        643,
+        814
+      ],
+      "sheet": [
+        285,
+        181.5,
+        0.84259
+      ],
+      "pick": [
+        79.24,
+        54
+      ],
+      "anchor": [
+        79.24,
+        54
+      ],
+      "layer": 45,
+      "requires": [
+        "p2-16"
+      ],
+      "image": "pieces/p2-14.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-12",
+      "name": "牛奶糖袋",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 122,
+      "height": 135,
+      "target": [
+        805,
+        778
+      ],
+      "sheet": [
+        522,
+        171,
+        0.78519
+      ],
+      "pick": [
+        64.11,
+        63.04
+      ],
+      "anchor": [
+        64.11,
+        63.04
+      ],
+      "layer": 46,
+      "requires": [
+        "p2-16"
+      ],
+      "image": "pieces/p2-12.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-5",
+      "name": "吃薯片的精灵",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 110,
+      "height": 143,
+      "target": [
+        744,
+        726
+      ],
+      "sheet": [
+        314.5,
+        81.5,
+        0.79091
+      ],
+      "pick": [
+        51.21,
+        65.39
+      ],
+      "anchor": [
+        51.21,
+        65.39
+      ],
+      "layer": 48,
+      "requires": [
+        "p2-6"
+      ],
+      "image": "pieces/p2-5.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-10",
+      "name": "巧克力精灵",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 132,
+      "height": 144,
+      "target": [
+        609,
+        703
+      ],
+      "sheet": [
+        411.5,
+        167.5,
+        0.82576
+      ],
+      "pick": [
+        61.16,
+        65.95
+      ],
+      "anchor": [
+        61.16,
+        65.95
+      ],
+      "layer": 49,
+      "requires": [
+        "p2-3"
+      ],
+      "image": "pieces/p2-10.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-4",
+      "name": "巧克力棒",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 110,
+      "height": 45,
+      "target": [
+        689,
+        867
+      ],
+      "sheet": [
+        517.5,
+        39,
+        0.8
+      ],
+      "pick": [
+        88.12,
+        23.12
+      ],
+      "anchor": [
+        88.12,
+        23.12
+      ],
+      "layer": 50,
+      "requires": [
+        "p2-14"
+      ],
+      "image": "pieces/p2-4.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-9",
+      "name": "蓝条糖果",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 65,
+      "height": 35,
+      "target": [
+        690,
+        838
+      ],
+      "sheet": [
+        507.5,
+        87,
+        0.84615
+      ],
+      "pick": [
+        43.14,
+        20.42
+      ],
+      "anchor": [
+        43.14,
+        20.42
+      ],
+      "layer": 51,
+      "requires": [
+        "p2-14"
+      ],
+      "image": "pieces/p2-9.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-11",
+      "name": "红条糖果",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 59,
+      "height": 40,
+      "target": [
+        729,
+        897
+      ],
+      "sheet": [
+        481,
+        135,
+        0.84746
+      ],
+      "pick": [
+        14.75,
+        27.89
+      ],
+      "anchor": [
+        14.75,
+        27.89
+      ],
+      "layer": 51,
+      "requires": [
+        "p2-14"
+      ],
+      "image": "pieces/p2-11.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-13",
+      "name": "易碎标签",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 51,
+      "height": 79,
+      "target": [
+        561,
+        851
+      ],
+      "sheet": [
+        53,
+        156.5,
+        0.8481
+      ],
+      "pick": [
+        23.84,
+        32.43
+      ],
+      "anchor": [
+        23.84,
+        32.43
+      ],
+      "layer": 52,
+      "requires": [
+        "p2-16"
+      ],
+      "image": "pieces/p2-13.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-20",
+      "name": "注意标签",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 66,
+      "height": 64,
+      "target": [
+        684,
+        941
+      ],
+      "sheet": [
+        354.5,
+        244.5,
+        0.85938
+      ],
+      "pick": [
+        37.63,
+        26.18
+      ],
+      "anchor": [
+        37.63,
+        26.18
+      ],
+      "layer": 52,
+      "requires": [
+        "p2-16"
+      ],
+      "image": "pieces/p2-20.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-23",
+      "name": "笑脸贴纸",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 47,
+      "height": 45,
+      "target": [
+        642,
+        909
+      ],
+      "sheet": [
+        422.5,
+        260,
+        0.84444
+      ],
+      "pick": [
+        25.79,
+        23.09
+      ],
+      "anchor": [
+        25.79,
+        23.09
+      ],
+      "layer": 52,
+      "requires": [
+        "p2-16"
+      ],
+      "image": "pieces/p2-23.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-22",
+      "name": "掉出来的糖",
+      "page": 1,
+      "density": 1,
+      "region": "snacks",
+      "width": 65,
+      "height": 36,
+      "target": [
+        734,
+        1006
+      ],
+      "sheet": [
+        482,
+        245.5,
+        0.86111
+      ],
+      "pick": [
+        45.39,
+        21.48
+      ],
+      "anchor": [
+        45.39,
+        21.48
+      ],
+      "layer": 53,
+      "requires": [],
+      "image": "pieces/p2-22.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-8",
+      "name": "蘑菇树墩",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 293,
+      "height": 279,
+      "target": [
+        0,
+        607
+      ],
+      "sheet": [
+        690.5,
+        151.5,
+        0.80645
+      ],
+      "pick": [
+        148.62,
+        129.58
+      ],
+      "anchor": [
+        148.62,
+        129.58
+      ],
+      "layer": 28,
+      "requires": [],
+      "image": "pieces/p2-8.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-2",
+      "name": "树墩旁的百合",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 78,
+      "height": 157,
+      "target": [
+        0,
+        671
+      ],
+      "sheet": [
+        880.5,
+        83.5,
+        0.87261
+      ],
+      "pick": [
+        32.59,
+        49.85
+      ],
+      "anchor": [
+        32.59,
+        49.85
+      ],
+      "layer": 31,
+      "requires": [
+        "p2-8"
+      ],
+      "image": "pieces/p2-2.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-1",
+      "name": "石缝里的小花",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 104,
+      "height": 125,
+      "target": [
+        14,
+        767
+      ],
+      "sheet": [
+        976,
+        71.5,
+        0.90385
+      ],
+      "pick": [
+        47.02,
+        91.85
+      ],
+      "anchor": [
+        47.02,
+        91.85
+      ],
+      "layer": 33,
+      "requires": [],
+      "image": "pieces/p2-1.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-15",
+      "name": "石头和草",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 105,
+      "height": 74,
+      "target": [
+        0,
+        858
+      ],
+      "sheet": [
+        978.5,
+        173.5,
+        0.92381
+      ],
+      "pick": [
+        29.77,
+        45.34
+      ],
+      "anchor": [
+        29.77,
+        45.34
+      ],
+      "layer": 34,
+      "requires": [],
+      "image": "pieces/p2-15.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-17",
+      "name": "昆虫指挥家",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 116,
+      "height": 168,
+      "target": [
+        0,
+        501
+      ],
+      "sheet": [
+        869.5,
+        234.5,
+        0.82738
+      ],
+      "pick": [
+        59.06,
+        96.09
+      ],
+      "anchor": [
+        59.06,
+        96.09
+      ],
+      "layer": 46,
+      "requires": [
+        "p2-8"
+      ],
+      "image": "pieces/p2-17.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-21",
+      "name": "独角仙",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 92,
+      "height": 57,
+      "target": [
+        135,
+        623
+      ],
+      "sheet": [
+        995,
+        244,
+        0.84211
+      ],
+      "pick": [
+        67.82,
+        35.03
+      ],
+      "anchor": [
+        67.82,
+        35.03
+      ],
+      "layer": 45,
+      "requires": [
+        "p2-8"
+      ],
+      "image": "pieces/p2-21.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-25",
+      "name": "小蜜蜂",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 55,
+      "height": 49,
+      "target": [
+        114,
+        566
+      ],
+      "sheet": [
+        695,
+        285,
+        0.85714
+      ],
+      "pick": [
+        26.95,
+        25.08
+      ],
+      "anchor": [
+        26.95,
+        25.08
+      ],
+      "layer": 47,
+      "requires": [],
+      "image": "pieces/p2-25.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-26",
+      "name": "蛾子",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 74,
+      "height": 84,
+      "target": [
+        49,
+        673
+      ],
+      "sheet": [
+        769.5,
+        307.5,
+        0.89286
+      ],
+      "pick": [
+        31.48,
+        46.48
+      ],
+      "anchor": [
+        31.48,
+        46.48
+      ],
+      "layer": 47,
+      "requires": [
+        "p2-8"
+      ],
+      "image": "pieces/p2-26.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-27",
+      "name": "瓢虫",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 58,
+      "height": 45,
+      "target": [
+        77,
+        619
+      ],
+      "sheet": [
+        1007,
+        299.5,
+        0.89655
+      ],
+      "pick": [
+        35.13,
+        27.99
+      ],
+      "anchor": [
+        35.13,
+        27.99
+      ],
+      "layer": 48,
+      "requires": [
+        "p2-8"
+      ],
+      "image": "pieces/p2-27.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-28",
+      "name": "小蚯蚓",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 45,
+      "height": 38,
+      "target": [
+        120,
+        638
+      ],
+      "sheet": [
+        941,
+        302.5,
+        0.93333
+      ],
+      "pick": [
+        34.82,
+        22.9
+      ],
+      "anchor": [
+        34.82,
+        22.9
+      ],
+      "layer": 48,
+      "requires": [
+        "p2-8"
+      ],
+      "image": "pieces/p2-28.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-30",
+      "name": "黄蝴蝶",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 73,
+      "height": 80,
+      "target": [
+        7,
+        657
+      ],
+      "sheet": [
+        932.5,
+        362.5,
+        0.9125
+      ],
+      "pick": [
+        34.38,
+        46.58
+      ],
+      "anchor": [
+        34.38,
+        46.58
+      ],
+      "layer": 50,
+      "requires": [],
+      "image": "pieces/p2-30.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-31",
+      "name": "蜗牛",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 60,
+      "height": 71,
+      "target": [
+        118,
+        686
+      ],
+      "sheet": [
+        1006.5,
+        360.5,
+        0.91549
+      ],
+      "pick": [
+        26.84,
+        35.5
+      ],
+      "anchor": [
+        26.84,
+        35.5
+      ],
+      "layer": 51,
+      "requires": [
+        "p2-8"
+      ],
+      "image": "pieces/p2-31.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-24",
+      "name": "藤编野餐篮",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 478,
+      "height": 357,
+      "target": [
+        82,
+        691
+      ],
+      "sheet": [
+        545.5,
+        408.5,
+        0.82636
+      ],
+      "pick": [
+        222.06,
+        189.03
+      ],
+      "anchor": [
+        222.06,
+        189.03
+      ],
+      "layer": 53,
+      "requires": [],
+      "image": "pieces/p2-24.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-33",
+      "name": "玫瑰花束",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 237,
+      "height": 221,
+      "target": [
+        257,
+        643
+      ],
+      "sheet": [
+        946.5,
+        499.5,
+        0.84615
+      ],
+      "pick": [
+        130.29,
+        109.32
+      ],
+      "anchor": [
+        130.29,
+        109.32
+      ],
+      "layer": 54,
+      "requires": [
+        "p2-24"
+      ],
+      "image": "pieces/p2-33.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-29",
+      "name": "牛角面包袋",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 160,
+      "height": 167,
+      "target": [
+        404,
+        722
+      ],
+      "sheet": [
+        813,
+        392,
+        0.85
+      ],
+      "pick": [
+        101.76,
+        68.27
+      ],
+      "anchor": [
+        101.76,
+        68.27
+      ],
+      "layer": 55,
+      "requires": [
+        "p2-24"
+      ],
+      "image": "pieces/p2-29.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-45",
+      "name": "法式三明治",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 128,
+      "height": 133,
+      "target": [
+        99,
+        755
+      ],
+      "sheet": [
+        603.5,
+        619.5,
+        0.82031
+      ],
+      "pick": [
+        62.78,
+        58.4
+      ],
+      "anchor": [
+        62.78,
+        58.4
+      ],
+      "layer": 57,
+      "requires": [
+        "p2-24"
+      ],
+      "image": "pieces/p2-45.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-38",
+      "name": "热狗纸袋",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 117,
+      "height": 189,
+      "target": [
+        159,
+        711
+      ],
+      "sheet": [
+        689,
+        596.5,
+        0.85185
+      ],
+      "pick": [
+        77.06,
+        148.5
+      ],
+      "anchor": [
+        77.06,
+        148.5
+      ],
+      "layer": 58,
+      "requires": [
+        "p2-24"
+      ],
+      "image": "pieces/p2-38.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-42",
+      "name": "编花面包",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 128,
+      "height": 175,
+      "target": [
+        227,
+        709
+      ],
+      "sheet": [
+        799,
+        625.5,
+        0.84
+      ],
+      "pick": [
+        66.76,
+        110.12
+      ],
+      "anchor": [
+        66.76,
+        110.12
+      ],
+      "layer": 59,
+      "requires": [
+        "p2-24"
+      ],
+      "image": "pieces/p2-42.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-57",
+      "name": "蓝发小面包师",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 118,
+      "height": 129,
+      "target": [
+        330,
+        785
+      ],
+      "sheet": [
+        991,
+        749.5,
+        0.84496
+      ],
+      "pick": [
+        64.21,
+        53.85
+      ],
+      "anchor": [
+        64.21,
+        53.85
+      ],
+      "layer": 60,
+      "requires": [
+        "p2-24"
+      ],
+      "image": "pieces/p2-57.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-49",
+      "name": "奶油泡芙",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 127,
+      "height": 101,
+      "target": [
+        251,
+        829
+      ],
+      "sheet": [
+        987,
+        641,
+        0.85039
+      ],
+      "pick": [
+        73.5,
+        51.06
+      ],
+      "anchor": [
+        73.5,
+        51.06
+      ],
+      "layer": 61,
+      "requires": [
+        "p2-24"
+      ],
+      "image": "pieces/p2-49.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-36",
+      "name": "篮子提手",
+      "page": 1,
+      "density": 1,
+      "region": "stump",
+      "width": 248,
+      "height": 309,
+      "target": [
+        219,
+        651
+      ],
+      "sheet": [
+        807.5,
+        593.5,
+        0.79288
+      ],
+      "pick": [
+        225.97,
+        288.19
+      ],
+      "anchor": [
+        225.97,
+        288.19
+      ],
+      "layer": 63,
+      "requires": [
+        "p2-24"
+      ],
+      "image": "pieces/p2-36.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-34",
+      "name": "蛋糕高脚盘",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 169,
+      "height": 130,
+      "target": [
+        0,
+        978
+      ],
+      "sheet": [
+        300.5,
+        487.5,
+        0.84615
+      ],
+      "pick": [
+        88.05,
+        66.11
+      ],
+      "anchor": [
+        88.05,
+        66.11
+      ],
+      "layer": 60,
+      "requires": [],
+      "image": "pieces/p2-34.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-39",
+      "name": "巧克力蛋糕",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 158,
+      "height": 146,
+      "target": [
+        1,
+        921
+      ],
+      "sheet": [
+        405.5,
+        580.5,
+        0.86709
+      ],
+      "pick": [
+        81.31,
+        71.85
+      ],
+      "anchor": [
+        81.31,
+        71.85
+      ],
+      "layer": 61,
+      "requires": [
+        "p2-34"
+      ],
+      "image": "pieces/p2-39.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-43",
+      "name": "糖霜小花",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 85,
+      "height": 40,
+      "target": [
+        29,
+        1023
+      ],
+      "sheet": [
+        298,
+        573,
+        0.77647
+      ],
+      "pick": [
+        17.39,
+        12.78
+      ],
+      "anchor": [
+        17.39,
+        12.78
+      ],
+      "layer": 62,
+      "requires": [
+        "p2-39"
+      ],
+      "image": "pieces/p2-43.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-47",
+      "name": "甜心巧克力牌",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 53,
+      "height": 41,
+      "target": [
+        110,
+        1014
+      ],
+      "sheet": [
+        513.5,
+        593.5,
+        0.95122
+      ],
+      "pick": [
+        20.26,
+        23.65
+      ],
+      "anchor": [
+        20.26,
+        23.65
+      ],
+      "layer": 62,
+      "requires": [
+        "p2-39"
+      ],
+      "image": "pieces/p2-47.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-52",
+      "name": "草莓果酱",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 142,
+      "height": 91,
+      "target": [
+        7,
+        910
+      ],
+      "sheet": [
+        516.5,
+        669,
+        0.85211
+      ],
+      "pick": [
+        71,
+        46.08
+      ],
+      "anchor": [
+        71,
+        46.08
+      ],
+      "layer": 63,
+      "requires": [
+        "p2-39"
+      ],
+      "image": "pieces/p2-52.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-64",
+      "name": "银色餐盘",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 306,
+      "height": 225,
+      "target": [
+        124,
+        1016
+      ],
+      "sheet": [
+        320.5,
+        866,
+        0.8
+      ],
+      "pick": [
+        166.63,
+        113.13
+      ],
+      "anchor": [
+        166.63,
+        113.13
+      ],
+      "layer": 62,
+      "requires": [],
+      "image": "pieces/p2-64.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-67",
+      "name": "三角三明治",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 123,
+      "height": 135,
+      "target": [
+        136,
+        1008
+      ],
+      "sheet": [
+        508,
+        854,
+        0.84444
+      ],
+      "pick": [
+        59.79,
+        74.01
+      ],
+      "anchor": [
+        59.79,
+        74.01
+      ],
+      "layer": 63,
+      "requires": [
+        "p2-64"
+      ],
+      "image": "pieces/p2-67.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-53",
+      "name": "双层三明治",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 172,
+      "height": 150,
+      "target": [
+        230,
+        964
+      ],
+      "sheet": [
+        326,
+        709,
+        0.84
+      ],
+      "pick": [
+        85.42,
+        75.6
+      ],
+      "anchor": [
+        85.42,
+        75.6
+      ],
+      "layer": 65,
+      "requires": [
+        "p2-64"
+      ],
+      "image": "pieces/p2-53.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-55",
+      "name": "绿色小番茄",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 45,
+      "height": 52,
+      "target": [
+        293,
+        974
+      ],
+      "sheet": [
+        428,
+        707.5,
+        0.84444
+      ],
+      "pick": [
+        20.72,
+        31.78
+      ],
+      "anchor": [
+        20.72,
+        31.78
+      ],
+      "layer": 66,
+      "requires": [
+        "p2-53"
+      ],
+      "image": "pieces/p2-55.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-73",
+      "name": "橄榄签",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 44,
+      "height": 42,
+      "target": [
+        112,
+        1083
+      ],
+      "sheet": [
+        454.5,
+        917.5,
+        0.88095
+      ],
+      "pick": [
+        22,
+        21
+      ],
+      "anchor": [
+        22,
+        21
+      ],
+      "layer": 66,
+      "requires": [
+        "p2-67"
+      ],
+      "image": "pieces/p2-73.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-61",
+      "name": "蘑菇片",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 118,
+      "height": 78,
+      "target": [
+        222,
+        1087
+      ],
+      "sheet": [
+        581.5,
+        767.5,
+        0.78814
+      ],
+      "pick": [
+        43.77,
+        43.8
+      ],
+      "anchor": [
+        43.77,
+        43.8
+      ],
+      "layer": 67,
+      "requires": [
+        "p2-64"
+      ],
+      "image": "pieces/p2-61.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-60",
+      "name": "樱桃番茄",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 73,
+      "height": 68,
+      "target": [
+        363,
+        1069
+      ],
+      "sheet": [
+        493.5,
+        758,
+        0.85294
+      ],
+      "pick": [
+        41.13,
+        36.93
+      ],
+      "anchor": [
+        41.13,
+        36.93
+      ],
+      "layer": 68,
+      "requires": [
+        "p2-64"
+      ],
+      "image": "pieces/p2-60.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-62",
+      "name": "小番茄",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 71,
+      "height": 65,
+      "target": [
+        337,
+        1097
+      ],
+      "sheet": [
+        420.5,
+        765.5,
+        0.83099
+      ],
+      "pick": [
+        36.7,
+        34.86
+      ],
+      "anchor": [
+        36.7,
+        34.86
+      ],
+      "layer": 69,
+      "requires": [
+        "p2-64"
+      ],
+      "image": "pieces/p2-62.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-69",
+      "name": "牛油果片",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 97,
+      "height": 84,
+      "target": [
+        319,
+        1126
+      ],
+      "sheet": [
+        608,
+        844.5,
+        0.84536
+      ],
+      "pick": [
+        58.55,
+        37.4
+      ],
+      "anchor": [
+        58.55,
+        37.4
+      ],
+      "layer": 70,
+      "requires": [
+        "p2-64"
+      ],
+      "image": "pieces/p2-69.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-58",
+      "name": "培根",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 159,
+      "height": 89,
+      "target": [
+        192,
+        1143
+      ],
+      "sheet": [
+        688.5,
+        739.5,
+        0.81132
+      ],
+      "pick": [
+        90.59,
+        43.31
+      ],
+      "anchor": [
+        90.59,
+        43.31
+      ],
+      "layer": 71,
+      "requires": [
+        "p2-64"
+      ],
+      "image": "pieces/p2-58.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-59",
+      "name": "煎蛋",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 122,
+      "height": 63,
+      "target": [
+        141,
+        1138
+      ],
+      "sheet": [
+        814.5,
+        750,
+        0.84426
+      ],
+      "pick": [
+        56.26,
+        32.08
+      ],
+      "anchor": [
+        56.26,
+        32.08
+      ],
+      "layer": 72,
+      "requires": [
+        "p2-64"
+      ],
+      "image": "pieces/p2-59.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-63",
+      "name": "欧芹",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 54,
+      "height": 42,
+      "target": [
+        254,
+        1163
+      ],
+      "sheet": [
+        656.5,
+        792,
+        0.83333
+      ],
+      "pick": [
+        31.8,
+        23.92
+      ],
+      "anchor": [
+        31.8,
+        23.92
+      ],
+      "layer": 73,
+      "requires": [
+        "p2-58"
+      ],
+      "image": "pieces/p2-63.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-66",
+      "name": "蛋糕铲精灵",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 138,
+      "height": 154,
+      "target": [
+        2,
+        1060
+      ],
+      "sheet": [
+        82.5,
+        856.5,
+        0.84783
+      ],
+      "pick": [
+        60.74,
+        77
+      ],
+      "anchor": [
+        60.74,
+        77
+      ],
+      "layer": 74,
+      "requires": [],
+      "image": "pieces/p2-66.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-56",
+      "name": "蓝条餐巾",
+      "page": 1,
+      "density": 1,
+      "region": "meal",
+      "width": 268,
+      "height": 163,
+      "target": [
+        139,
+        1207
+      ],
+      "sheet": [
+        141.5,
+        761,
+        0.84701
+      ],
+      "pick": [
+        150.53,
+        91.26
+      ],
+      "anchor": [
+        150.53,
+        91.26
+      ],
+      "layer": 58,
+      "requires": [],
+      "image": "pieces/p2-56.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-65",
+      "name": "冰桶旁的野花",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 81,
+      "height": 141,
+      "target": [
+        1230,
+        716
+      ],
+      "sheet": [
+        903.5,
+        839.5,
+        0.84397
+      ],
+      "pick": [
+        47.35,
+        71.68
+      ],
+      "anchor": [
+        47.35,
+        71.68
+      ],
+      "layer": 51,
+      "requires": [],
+      "image": "pieces/p2-65.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-84",
+      "name": "蓝色冰桶",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 473,
+      "height": 431,
+      "target": [
+        839,
+        773
+      ],
+      "sheet": [
+        203,
+        1212,
+        0.7611
+      ],
+      "pick": [
+        227.96,
+        222.6
+      ],
+      "anchor": [
+        227.96,
+        222.6
+      ],
+      "layer": 59,
+      "requires": [],
+      "image": "pieces/p2-84.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-72",
+      "name": "冰桶盖",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 201,
+      "height": 258,
+      "target": [
+        1111,
+        981
+      ],
+      "sheet": [
+        676,
+        960.5,
+        0.86567
+      ],
+      "pick": [
+        109.16,
+        126.73
+      ],
+      "anchor": [
+        109.16,
+        126.73
+      ],
+      "layer": 62,
+      "requires": [
+        "p2-84"
+      ],
+      "image": "pieces/p2-72.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-81",
+      "name": "冰镇苏打水",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 152,
+      "height": 110,
+      "target": [
+        856,
+        871
+      ],
+      "sheet": [
+        275,
+        1019,
+        0.84211
+      ],
+      "pick": [
+        103.91,
+        67.29
+      ],
+      "anchor": [
+        103.91,
+        67.29
+      ],
+      "layer": 61,
+      "requires": [
+        "p2-84"
+      ],
+      "image": "pieces/p2-81.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-75",
+      "name": "粉色饮料",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 85,
+      "height": 162,
+      "target": [
+        981,
+        772
+      ],
+      "sheet": [
+        165.5,
+        987,
+        0.82716
+      ],
+      "pick": [
+        40.17,
+        119.08
+      ],
+      "anchor": [
+        40.17,
+        119.08
+      ],
+      "layer": 62,
+      "requires": [
+        "p2-84"
+      ],
+      "image": "pieces/p2-75.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-78",
+      "name": "姜汁汽水",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 111,
+      "height": 168,
+      "target": [
+        1038,
+        732
+      ],
+      "sheet": [
+        71.5,
+        1024.5,
+        0.82738
+      ],
+      "pick": [
+        69.82,
+        129.93
+      ],
+      "anchor": [
+        69.82,
+        129.93
+      ],
+      "layer": 63,
+      "requires": [
+        "p2-84"
+      ],
+      "image": "pieces/p2-78.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-86",
+      "name": "柠檬罐",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 98,
+      "height": 116,
+      "target": [
+        1005,
+        927
+      ],
+      "sheet": [
+        590,
+        1125.5,
+        0.83621
+      ],
+      "pick": [
+        47.21,
+        72.35
+      ],
+      "anchor": [
+        47.21,
+        72.35
+      ],
+      "layer": 66,
+      "requires": [
+        "p2-84"
+      ],
+      "image": "pieces/p2-86.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-82",
+      "name": "酸奶",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 104,
+      "height": 154,
+      "target": [
+        1173,
+        800
+      ],
+      "sheet": [
+        384,
+        1040.5,
+        0.84615
+      ],
+      "pick": [
+        44.32,
+        109.92
+      ],
+      "anchor": [
+        44.32,
+        109.92
+      ],
+      "layer": 67,
+      "requires": [
+        "p2-84"
+      ],
+      "image": "pieces/p2-82.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-79",
+      "name": "搬冰块的精灵",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 103,
+      "height": 161,
+      "target": [
+        1109,
+        789
+      ],
+      "sheet": [
+        475,
+        1031,
+        0.85437
+      ],
+      "pick": [
+        53.26,
+        55.42
+      ],
+      "anchor": [
+        53.26,
+        55.42
+      ],
+      "layer": 68,
+      "requires": [
+        "p2-84"
+      ],
+      "image": "pieces/p2-79.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-77",
+      "name": "开瓶器精灵",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 145,
+      "height": 185,
+      "target": [
+        1138,
+        940
+      ],
+      "sheet": [
+        834.5,
+        1004.5,
+        0.84828
+      ],
+      "pick": [
+        61.89,
+        99.57
+      ],
+      "anchor": [
+        61.89,
+        99.57
+      ],
+      "layer": 70,
+      "requires": [
+        "p2-72"
+      ],
+      "image": "pieces/p2-77.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-68",
+      "name": "红色瓶盖",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 43,
+      "height": 37,
+      "target": [
+        1157,
+        1081
+      ],
+      "sheet": [
+        757,
+        818.5,
+        0.88372
+      ],
+      "pick": [
+        26.59,
+        18.5
+      ],
+      "anchor": [
+        26.59,
+        18.5
+      ],
+      "layer": 72,
+      "requires": [
+        "p2-72"
+      ],
+      "image": "pieces/p2-68.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-90",
+      "name": "冒泡汽水",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 67,
+      "height": 185,
+      "target": [
+        920,
+        1004
+      ],
+      "sheet": [
+        428,
+        1181,
+        0.86486
+      ],
+      "pick": [
+        32.96,
+        138.17
+      ],
+      "anchor": [
+        32.96,
+        138.17
+      ],
+      "layer": 71,
+      "requires": [],
+      "image": "pieces/p2-90.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-91",
+      "name": "橙汁",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 80,
+      "height": 127,
+      "target": [
+        975,
+        1115
+      ],
+      "sheet": [
+        506,
+        1155.5,
+        0.85
+      ],
+      "pick": [
+        40.59,
+        89.13
+      ],
+      "anchor": [
+        40.59,
+        89.13
+      ],
+      "layer": 73,
+      "requires": [],
+      "image": "pieces/p2-91.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-76",
+      "name": "可乐",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 81,
+      "height": 176,
+      "target": [
+        1049,
+        1078
+      ],
+      "sheet": [
+        561.5,
+        998,
+        0.82716
+      ],
+      "pick": [
+        40.5,
+        112.89
+      ],
+      "anchor": [
+        40.5,
+        112.89
+      ],
+      "layer": 74,
+      "requires": [],
+      "image": "pieces/p2-76.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-87",
+      "name": "苹果汁",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 77,
+      "height": 117,
+      "target": [
+        1096,
+        1163
+      ],
+      "sheet": [
+        676.5,
+        1130.5,
+        0.88034
+      ],
+      "pick": [
+        38.5,
+        77.81
+      ],
+      "anchor": [
+        38.5,
+        77.81
+      ],
+      "layer": 75,
+      "requires": [],
+      "image": "pieces/p2-87.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-83",
+      "name": "打翻的柠檬水",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 166,
+      "height": 101,
+      "target": [
+        1105,
+        1235
+      ],
+      "sheet": [
+        975,
+        1051,
+        0.83133
+      ],
+      "pick": [
+        87.21,
+        40.28
+      ],
+      "anchor": [
+        87.21,
+        40.28
+      ],
+      "layer": 74,
+      "requires": [],
+      "image": "pieces/p2-83.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-80",
+      "name": "易拉罐拉环",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 39,
+      "height": 36,
+      "target": [
+        1152,
+        1338
+      ],
+      "sheet": [
+        1025.5,
+        979.5,
+        0.91667
+      ],
+      "pick": [
+        16.34,
+        24.55
+      ],
+      "anchor": [
+        16.34,
+        24.55
+      ],
+      "layer": 75,
+      "requires": [
+        "p2-83"
+      ],
+      "image": "pieces/p2-80.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-70",
+      "name": "乳白花",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 108,
+      "height": 144,
+      "target": [
+        1204,
+        842
+      ],
+      "sheet": [
+        1004,
+        879.5,
+        0.85185
+      ],
+      "pick": [
+        54.59,
+        45.07
+      ],
+      "anchor": [
+        54.59,
+        45.07
+      ],
+      "layer": 75,
+      "requires": [],
+      "image": "pieces/p2-70.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-71",
+      "name": "橙色秋叶",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 107,
+      "height": 108,
+      "target": [
+        1205,
+        1060
+      ],
+      "sheet": [
+        816,
+        877,
+        0.81481
+      ],
+      "pick": [
+        69.55,
+        69.34
+      ],
+      "anchor": [
+        69.55,
+        69.34
+      ],
+      "layer": 74,
+      "requires": [],
+      "image": "pieces/p2-71.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-74",
+      "name": "翠绿树枝",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 130,
+      "height": 123,
+      "target": [
+        1182,
+        1121
+      ],
+      "sheet": [
+        935,
+        958,
+        0.82927
+      ],
+      "pick": [
+        57.18,
+        37.99
+      ],
+      "anchor": [
+        57.18,
+        37.99
+      ],
+      "layer": 76,
+      "requires": [],
+      "image": "pieces/p2-74.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-97",
+      "name": "金色落叶",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 50,
+      "height": 33,
+      "target": [
+        1209,
+        1194
+      ],
+      "sheet": [
+        43,
+        1330,
+        0.84
+      ],
+      "pick": [
+        20.83,
+        17.05
+      ],
+      "anchor": [
+        20.83,
+        17.05
+      ],
+      "layer": 72,
+      "requires": [],
+      "image": "pieces/p2-97.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-98",
+      "name": "红黄落叶",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 90,
+      "height": 46,
+      "target": [
+        1143,
+        1211
+      ],
+      "sheet": [
+        60.5,
+        1370,
+        0.83333
+      ],
+      "pick": [
+        61.8,
+        27.03
+      ],
+      "anchor": [
+        61.8,
+        27.03
+      ],
+      "layer": 73,
+      "requires": [],
+      "image": "pieces/p2-98.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-101",
+      "name": "细碎落叶",
+      "page": 1,
+      "density": 1,
+      "region": "drinks",
+      "width": 53,
+      "height": 47,
+      "target": [
+        1259,
+        1231
+      ],
+      "sheet": [
+        131.5,
+        1400.5,
+        0.84906
+      ],
+      "pick": [
+        35.92,
+        28.09
+      ],
+      "anchor": [
+        35.92,
+        28.09
+      ],
+      "layer": 75,
+      "requires": [],
+      "image": "pieces/p2-101.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-40",
+      "name": "水渍",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 192,
+      "height": 64,
+      "target": [
+        489,
+        1055
+      ],
+      "sheet": [
+        97.5,
+        573.5,
+        0.71354
+      ],
+      "pick": [
+        72.18,
+        35.62
+      ],
+      "anchor": [
+        72.18,
+        35.62
+      ],
+      "layer": 51,
+      "requires": [],
+      "image": "pieces/p2-40.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-35",
+      "name": "红色洗笔桶",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 140,
+      "height": 134,
+      "target": [
+        526,
+        968
+      ],
+      "sheet": [
+        81.5,
+        487,
+        0.77857
+      ],
+      "pick": [
+        68.72,
+        70.1
+      ],
+      "anchor": [
+        68.72,
+        70.1
+      ],
+      "layer": 54,
+      "requires": [],
+      "image": "pieces/p2-35.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-32",
+      "name": "桶边画笔",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 125,
+      "height": 112,
+      "target": [
+        597,
+        948
+      ],
+      "sheet": [
+        155,
+        443,
+        0.816
+      ],
+      "pick": [
+        65.56,
+        66.13
+      ],
+      "anchor": [
+        65.56,
+        66.13
+      ],
+      "layer": 55,
+      "requires": [
+        "p2-35"
+      ],
+      "image": "pieces/p2-32.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-37",
+      "name": "沾水的画笔",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 92,
+      "height": 91,
+      "target": [
+        556,
+        951
+      ],
+      "sheet": [
+        189.5,
+        539,
+        0.79121
+      ],
+      "pick": [
+        77.51,
+        76.47
+      ],
+      "anchor": [
+        77.51,
+        76.47
+      ],
+      "layer": 57,
+      "requires": [
+        "p2-35"
+      ],
+      "image": "pieces/p2-37.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-50",
+      "name": "两支笔刷",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 67,
+      "height": 88,
+      "target": [
+        516,
+        936
+      ],
+      "sheet": [
+        92,
+        652,
+        0.86364
+      ],
+      "pick": [
+        38.7,
+        53.84
+      ],
+      "anchor": [
+        38.7,
+        53.84
+      ],
+      "layer": 56,
+      "requires": [
+        "p2-35"
+      ],
+      "image": "pieces/p2-50.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-54",
+      "name": "粗笔刷",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 40,
+      "height": 78,
+      "target": [
+        603,
+        949
+      ],
+      "sheet": [
+        40.5,
+        680.5,
+        0.85897
+      ],
+      "pick": [
+        18.86,
+        43.66
+      ],
+      "anchor": [
+        18.86,
+        43.66
+      ],
+      "layer": 56,
+      "requires": [
+        "p2-35"
+      ],
+      "image": "pieces/p2-54.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-48",
+      "name": "粉发小画家",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 141,
+      "height": 153,
+      "target": [
+        413,
+        958
+      ],
+      "sheet": [
+        195,
+        643,
+        0.79739
+      ],
+      "pick": [
+        56.05,
+        80.89
+      ],
+      "anchor": [
+        56.05,
+        80.89
+      ],
+      "layer": 64,
+      "requires": [],
+      "image": "pieces/p2-48.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-51",
+      "name": "贝雷帽",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 52,
+      "height": 57,
+      "target": [
+        414,
+        967
+      ],
+      "sheet": [
+        266,
+        647,
+        0.80769
+      ],
+      "pick": [
+        25.38,
+        30.28
+      ],
+      "anchor": [
+        25.38,
+        30.28
+      ],
+      "layer": 65,
+      "requires": [
+        "p2-48"
+      ],
+      "image": "pieces/p2-51.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-92",
+      "name": "木画板",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 543,
+      "height": 321,
+      "target": [
+        330,
+        1066
+      ],
+      "sheet": [
+        602.5,
+        1303,
+        0.8011
+      ],
+      "pick": [
+        251.53,
+        169.83
+      ],
+      "anchor": [
+        251.53,
+        169.83
+      ],
+      "layer": 56,
+      "requires": [],
+      "image": "pieces/p2-92.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-93",
+      "name": "画板夹",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 155,
+      "height": 89,
+      "target": [
+        460,
+        1101
+      ],
+      "sheet": [
+        980.5,
+        1276.5,
+        0.81935
+      ],
+      "pick": [
+        61.63,
+        37.38
+      ],
+      "anchor": [
+        61.63,
+        37.38
+      ],
+      "layer": 60,
+      "requires": [
+        "p2-92"
+      ],
+      "image": "pieces/p2-93.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-88",
+      "name": "水彩风景画",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 397,
+      "height": 242,
+      "target": [
+        371,
+        1097
+      ],
+      "sheet": [
+        875,
+        1179.5,
+        0.81612
+      ],
+      "pick": [
+        175.83,
+        125.86
+      ],
+      "anchor": [
+        175.83,
+        125.86
+      ],
+      "layer": 59,
+      "requires": [
+        "p2-92"
+      ],
+      "image": "pieces/p2-88.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-100",
+      "name": "暖色蜡笔",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 68,
+      "height": 61,
+      "target": [
+        515,
+        1161
+      ],
+      "sheet": [
+        714.5,
+        1400.5,
+        0.86765
+      ],
+      "pick": [
+        14.41,
+        48.92
+      ],
+      "anchor": [
+        14.41,
+        48.92
+      ],
+      "layer": 61,
+      "requires": [
+        "p2-88"
+      ],
+      "image": "pieces/p2-100.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-96",
+      "name": "水彩盒",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 197,
+      "height": 145,
+      "target": [
+        667,
+        1030
+      ],
+      "sheet": [
+        383,
+        1370.5,
+        0.80203
+      ],
+      "pick": [
+        125.31,
+        89.28
+      ],
+      "anchor": [
+        125.31,
+        89.28
+      ],
+      "layer": 62,
+      "requires": [
+        "p2-92"
+      ],
+      "image": "pieces/p2-96.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-99",
+      "name": "红蓝颜料",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 86,
+      "height": 61,
+      "target": [
+        704,
+        1059
+      ],
+      "sheet": [
+        231,
+        1398,
+        0.83721
+      ],
+      "pick": [
+        50.76,
+        28.74
+      ],
+      "anchor": [
+        50.76,
+        28.74
+      ],
+      "layer": 63,
+      "requires": [
+        "p2-96"
+      ],
+      "image": "pieces/p2-99.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-102",
+      "name": "绿色颜料",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 57,
+      "height": 45,
+      "target": [
+        785,
+        1092
+      ],
+      "sheet": [
+        301.5,
+        1403.5,
+        0.91111
+      ],
+      "pick": [
+        31.61,
+        18.11
+      ],
+      "anchor": [
+        31.61,
+        18.11
+      ],
+      "layer": 63,
+      "requires": [
+        "p2-96"
+      ],
+      "image": "pieces/p2-102.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-95",
+      "name": "挤颜料的精灵",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 108,
+      "height": 147,
+      "target": [
+        782,
+        964
+      ],
+      "sheet": [
+        1001.5,
+        1367.5,
+        0.84259
+      ],
+      "pick": [
+        59.93,
+        62.92
+      ],
+      "anchor": [
+        59.93,
+        62.92
+      ],
+      "layer": 64,
+      "requires": [
+        "p2-96"
+      ],
+      "image": "pieces/p2-95.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-94",
+      "name": "水彩盒盖",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 177,
+      "height": 163,
+      "target": [
+        808,
+        1076
+      ],
+      "sheet": [
+        872,
+        1365.5,
+        0.82822
+      ],
+      "pick": [
+        105.38,
+        97.2
+      ],
+      "anchor": [
+        105.38,
+        97.2
+      ],
+      "layer": 66,
+      "requires": [
+        "p2-96"
+      ],
+      "image": "pieces/p2-94.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-103",
+      "name": "橙色颜料",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 79,
+      "height": 48,
+      "target": [
+        791,
+        1186
+      ],
+      "sheet": [
+        794.5,
+        1405,
+        0.8481
+      ],
+      "pick": [
+        48.93,
+        20
+      ],
+      "anchor": [
+        48.93,
+        20
+      ],
+      "layer": 69,
+      "requires": [
+        "p2-92"
+      ],
+      "image": "pieces/p2-103.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-85",
+      "name": "小绿管",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 81,
+      "height": 45,
+      "target": [
+        890,
+        1280
+      ],
+      "sheet": [
+        765,
+        1086.5,
+        0.8642
+      ],
+      "pick": [
+        23.72,
+        22.5
+      ],
+      "anchor": [
+        23.72,
+        22.5
+      ],
+      "layer": 75,
+      "requires": [],
+      "image": "pieces/p2-85.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p2-89",
+      "name": "揉皱的纸团",
+      "page": 1,
+      "density": 1,
+      "region": "paint",
+      "width": 69,
+      "height": 59,
+      "target": [
+        756,
+        1138
+      ],
+      "sheet": [
+        1012,
+        1107,
+        0.81356
+      ],
+      "pick": [
+        39.85,
+        31.34
+      ],
+      "anchor": [
+        39.85,
+        31.34
+      ],
+      "layer": 68,
+      "requires": [
+        "p2-92"
+      ],
+      "image": "pieces/p2-89.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-9",
+      "name": "调色盘",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 130,
+      "height": 92,
+      "target": [
+        569,
+        1093
+      ],
+      "sheet": [
+        279.5,
+        61.5,
+        0.83696
+      ],
+      "pick": [
+        75.73,
+        46
+      ],
+      "anchor": [
+        75.73,
+        46
+      ],
+      "layer": 67,
+      "requires": [],
+      "image": "pieces/p3-9.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-2",
+      "name": "彩色颜料",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 89,
+      "height": 50,
+      "target": [
+        597,
+        1091
+      ],
+      "sheet": [
+        393.5,
+        42.5,
+        0.94
+      ],
+      "pick": [
+        36.5,
+        15.43
+      ],
+      "anchor": [
+        36.5,
+        15.43
+      ],
+      "layer": 68,
+      "requires": [
+        "p3-9"
+      ],
+      "image": "pieces/p3-2.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-7",
+      "name": "长笔小画家",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 141,
+      "height": 144,
+      "target": [
+        387,
+        1119
+      ],
+      "sheet": [
+        88,
+        84,
+        0.83688
+      ],
+      "pick": [
+        63.93,
+        60.79
+      ],
+      "anchor": [
+        63.93,
+        60.79
+      ],
+      "layer": 74,
+      "requires": [],
+      "image": "pieces/p3-7.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-14",
+      "name": "绿蝴蝶结小画家",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 123,
+      "height": 135,
+      "target": [
+        581,
+        1123
+      ],
+      "sheet": [
+        375,
+        132,
+        0.84444
+      ],
+      "pick": [
+        64.46,
+        56.25
+      ],
+      "anchor": [
+        64.46,
+        56.25
+      ],
+      "layer": 75,
+      "requires": [],
+      "image": "pieces/p3-14.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-17",
+      "name": "细画笔",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 129,
+      "height": 43,
+      "target": [
+        503,
+        1256
+      ],
+      "sheet": [
+        217.5,
+        127.5,
+        0.81395
+      ],
+      "pick": [
+        23.96,
+        30.8
+      ],
+      "anchor": [
+        23.96,
+        30.8
+      ],
+      "layer": 74,
+      "requires": [],
+      "image": "pieces/p3-17.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-18",
+      "name": "蓝柄大笔刷",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 140,
+      "height": 57,
+      "target": [
+        544,
+        1265
+      ],
+      "sheet": [
+        255.5,
+        140.5,
+        0.83571
+      ],
+      "pick": [
+        24.53,
+        40.13
+      ],
+      "anchor": [
+        24.53,
+        40.13
+      ],
+      "layer": 75,
+      "requires": [],
+      "image": "pieces/p3-18.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-19",
+      "name": "铅笔",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 134,
+      "height": 84,
+      "target": [
+        349,
+        1234
+      ],
+      "sheet": [
+        84.5,
+        172.5,
+        0.81343
+      ],
+      "pick": [
+        108.8,
+        70.39
+      ],
+      "anchor": [
+        108.8,
+        70.39
+      ],
+      "layer": 76,
+      "requires": [],
+      "image": "pieces/p3-19.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-21",
+      "name": "裁纸刀",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 95,
+      "height": 79,
+      "target": [
+        430,
+        1251
+      ],
+      "sheet": [
+        171,
+        185,
+        0.82105
+      ],
+      "pick": [
+        52.98,
+        46.08
+      ],
+      "anchor": [
+        52.98,
+        46.08
+      ],
+      "layer": 77,
+      "requires": [],
+      "image": "pieces/p3-21.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-22",
+      "name": "两支蜡笔",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 76,
+      "height": 49,
+      "target": [
+        713,
+        1239
+      ],
+      "sheet": [
+        268.5,
+        181,
+        0.80263
+      ],
+      "pick": [
+        23.05,
+        25.08
+      ],
+      "anchor": [
+        23.05,
+        25.08
+      ],
+      "layer": 75,
+      "requires": [],
+      "image": "pieces/p3-22.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-25",
+      "name": "圆珠笔",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 104,
+      "height": 84,
+      "target": [
+        463,
+        1337
+      ],
+      "sheet": [
+        71.5,
+        212,
+        0.79808
+      ],
+      "pick": [
+        41.98,
+        31.8
+      ],
+      "anchor": [
+        41.98,
+        31.8
+      ],
+      "layer": 78,
+      "requires": [],
+      "image": "pieces/p3-25.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-33",
+      "name": "卷笔刀",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 58,
+      "height": 52,
+      "target": [
+        500,
+        1408
+      ],
+      "sheet": [
+        56.5,
+        258,
+        0.91379
+      ],
+      "pick": [
+        33.38,
+        27.63
+      ],
+      "anchor": [
+        33.38,
+        27.63
+      ],
+      "layer": 79,
+      "requires": [],
+      "image": "pieces/p3-33.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-8",
+      "name": "打翻的绿颜料",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 88,
+      "height": 100,
+      "target": [
+        699,
+        1133
+      ],
+      "sheet": [
+        178.5,
+        64.5,
+        0.82955
+      ],
+      "pick": [
+        30.74,
+        29.52
+      ],
+      "anchor": [
+        30.74,
+        29.52
+      ],
+      "layer": 72,
+      "requires": [],
+      "image": "pieces/p3-8.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-34",
+      "name": "叶片",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 74,
+      "height": 45,
+      "target": [
+        462,
+        1490
+      ],
+      "sheet": [
+        147.5,
+        253.5,
+        0.82432
+      ],
+      "pick": [
+        51.56,
+        15.58
+      ],
+      "anchor": [
+        51.56,
+        15.58
+      ],
+      "layer": 79,
+      "requires": [],
+      "image": "pieces/p3-34.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-29",
+      "name": "蓝纸花束",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 192,
+      "height": 139,
+      "target": [
+        522,
+        1313
+      ],
+      "sheet": [
+        284,
+        249.5,
+        0.81295
+      ],
+      "pick": [
+        72.6,
+        79.34
+      ],
+      "anchor": [
+        72.6,
+        79.34
+      ],
+      "layer": 76,
+      "requires": [],
+      "image": "pieces/p3-29.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-30",
+      "name": "小雏菊",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 63,
+      "height": 54,
+      "target": [
+        574,
+        1418
+      ],
+      "sheet": [
+        401,
+        224,
+        0.85185
+      ],
+      "pick": [
+        34.42,
+        28.76
+      ],
+      "anchor": [
+        34.42,
+        28.76
+      ],
+      "layer": 79,
+      "requires": [],
+      "image": "pieces/p3-30.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-3",
+      "name": "跑过的精灵",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 107,
+      "height": 139,
+      "target": [
+        786,
+        1221
+      ],
+      "sheet": [
+        726,
+        78.5,
+        0.85612
+      ],
+      "pick": [
+        56.41,
+        57.82
+      ],
+      "anchor": [
+        56.41,
+        57.82
+      ],
+      "layer": 79,
+      "requires": [],
+      "image": "pieces/p3-3.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-1",
+      "name": "大花束",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 117,
+      "height": 156,
+      "target": [
+        829,
+        1186
+      ],
+      "sheet": [
+        827.5,
+        82,
+        0.82051
+      ],
+      "pick": [
+        59.68,
+        63.98
+      ],
+      "anchor": [
+        59.68,
+        63.98
+      ],
+      "layer": 80,
+      "requires": [
+        "p3-3"
+      ],
+      "image": "pieces/p3-1.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-16",
+      "name": "条纹画纸",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 200,
+      "height": 160,
+      "target": [
+        619,
+        1318
+      ],
+      "sheet": [
+        622,
+        145,
+        0.71
+      ],
+      "pick": [
+        85.21,
+        94.74
+      ],
+      "anchor": [
+        85.21,
+        94.74
+      ],
+      "layer": 76,
+      "requires": [],
+      "image": "pieces/p3-16.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-5",
+      "name": "红发精灵",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 129,
+      "height": 151,
+      "target": [
+        640,
+        1272
+      ],
+      "sheet": [
+        487.5,
+        88,
+        0.78295
+      ],
+      "pick": [
+        69.61,
+        74.94
+      ],
+      "anchor": [
+        69.61,
+        74.94
+      ],
+      "layer": 77,
+      "requires": [],
+      "image": "pieces/p3-5.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-20",
+      "name": "蝴蝶结画卷",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 157,
+      "height": 101,
+      "target": [
+        634,
+        1363
+      ],
+      "sheet": [
+        716.5,
+        180.5,
+        0.82166
+      ],
+      "pick": [
+        40.77,
+        68.75
+      ],
+      "anchor": [
+        40.77,
+        68.75
+      ],
+      "layer": 78,
+      "requires": [
+        "p3-5"
+      ],
+      "image": "pieces/p3-20.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-26",
+      "name": "飞溅的蓝颜料",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 92,
+      "height": 80,
+      "target": [
+        689,
+        1309
+      ],
+      "sheet": [
+        476,
+        210.5,
+        0.78261
+      ],
+      "pick": [
+        26.19,
+        40
+      ],
+      "anchor": [
+        26.19,
+        40
+      ],
+      "layer": 82,
+      "requires": [
+        "p3-5"
+      ],
+      "image": "pieces/p3-26.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-114",
+      "name": "蓝颜料管",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 84,
+      "height": 51,
+      "target": [
+        782,
+        1341
+      ],
+      "sheet": [
+        546,
+        215,
+        0.85714
+      ],
+      "pick": [
+        28.58,
+        30.49
+      ],
+      "anchor": [
+        28.58,
+        30.49
+      ],
+      "layer": 78,
+      "requires": [],
+      "image": "pieces/p3-114.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-4",
+      "name": "餐刀和餐叉",
+      "page": 2,
+      "density": 1,
+      "region": "paint",
+      "width": 123,
+      "height": 116,
+      "target": [
+        679,
+        1400
+      ],
+      "sheet": [
+        600,
+        67,
+        0.81034
+      ],
+      "pick": [
+        79.34,
+        26.53
+      ],
+      "anchor": [
+        79.34,
+        26.53
+      ],
+      "layer": 80,
+      "requires": [],
+      "image": "pieces/p3-4.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-13",
+      "name": "奶油吐司",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 208,
+      "height": 139,
+      "target": [
+        160,
+        1237
+      ],
+      "sheet": [
+        971,
+        114.5,
+        0.81731
+      ],
+      "pick": [
+        113.18,
+        69.5
+      ],
+      "anchor": [
+        113.18,
+        69.5
+      ],
+      "layer": 80,
+      "requires": [],
+      "image": "pieces/p3-13.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-23",
+      "name": "鲜奶油",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 129,
+      "height": 70,
+      "target": [
+        169,
+        1220
+      ],
+      "sheet": [
+        866,
+        189,
+        0.7907
+      ],
+      "pick": [
+        61.34,
+        35.6
+      ],
+      "anchor": [
+        61.34,
+        35.6
+      ],
+      "layer": 81,
+      "requires": [
+        "p3-13"
+      ],
+      "image": "pieces/p3-23.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-37",
+      "name": "草莓切片",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 109,
+      "height": 72,
+      "target": [
+        207,
+        1252
+      ],
+      "sheet": [
+        805,
+        289.5,
+        0.84404
+      ],
+      "pick": [
+        33.77,
+        43.08
+      ],
+      "anchor": [
+        33.77,
+        43.08
+      ],
+      "layer": 82,
+      "requires": [
+        "p3-13"
+      ],
+      "image": "pieces/p3-37.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-40",
+      "name": "樱桃和蓝莓",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 115,
+      "height": 78,
+      "target": [
+        247,
+        1263
+      ],
+      "sheet": [
+        859,
+        337,
+        0.81739
+      ],
+      "pick": [
+        78.91,
+        40.77
+      ],
+      "anchor": [
+        78.91,
+        40.77
+      ],
+      "layer": 83,
+      "requires": [
+        "p3-13"
+      ],
+      "image": "pieces/p3-40.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-32",
+      "name": "奶油蓝莓",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 50,
+      "height": 46,
+      "target": [
+        294,
+        1337
+      ],
+      "sheet": [
+        875.5,
+        247.5,
+        0.84783
+      ],
+      "pick": [
+        27.33,
+        24.18
+      ],
+      "anchor": [
+        27.33,
+        24.18
+      ],
+      "layer": 84,
+      "requires": [
+        "p3-13"
+      ],
+      "image": "pieces/p3-32.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-28",
+      "name": "番茄酱",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 83,
+      "height": 183,
+      "target": [
+        79,
+        1174
+      ],
+      "sheet": [
+        946.5,
+        261,
+        0.84153
+      ],
+      "pick": [
+        41.5,
+        140.81
+      ],
+      "anchor": [
+        41.5,
+        140.81
+      ],
+      "layer": 79,
+      "requires": [],
+      "image": "pieces/p3-28.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-24",
+      "name": "沙拉酱",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 86,
+      "height": 179,
+      "target": [
+        15,
+        1189
+      ],
+      "sheet": [
+        1021,
+        254,
+        0.83721
+      ],
+      "pick": [
+        47.18,
+        142.86
+      ],
+      "anchor": [
+        47.18,
+        142.86
+      ],
+      "layer": 81,
+      "requires": [],
+      "image": "pieces/p3-24.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-41",
+      "name": "黄油盒",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 166,
+      "height": 118,
+      "target": [
+        39,
+        1330
+      ],
+      "sheet": [
+        731.5,
+        369,
+        0.81325
+      ],
+      "pick": [
+        63.33,
+        60.81
+      ],
+      "anchor": [
+        63.33,
+        60.81
+      ],
+      "layer": 83,
+      "requires": [],
+      "image": "pieces/p3-41.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-31",
+      "name": "黄油刀",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 154,
+      "height": 79,
+      "target": [
+        90,
+        1408
+      ],
+      "sheet": [
+        742.5,
+        261,
+        0.81169
+      ],
+      "pick": [
+        32.65,
+        59.25
+      ],
+      "anchor": [
+        32.65,
+        59.25
+      ],
+      "layer": 84,
+      "requires": [
+        "p3-41"
+      ],
+      "image": "pieces/p3-31.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-35",
+      "name": "嫩绿枝叶",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 83,
+      "height": 144,
+      "target": [
+        0,
+        1188
+      ],
+      "sheet": [
+        647,
+        297,
+        0.81944
+      ],
+      "pick": [
+        27.86,
+        118.98
+      ],
+      "anchor": [
+        27.86,
+        118.98
+      ],
+      "layer": 86,
+      "requires": [],
+      "image": "pieces/p3-35.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-43",
+      "name": "木砧板",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 329,
+      "height": 213,
+      "target": [
+        166,
+        1370
+      ],
+      "sheet": [
+        919.5,
+        435,
+        0.82979
+      ],
+      "pick": [
+        125.94,
+        124.84
+      ],
+      "anchor": [
+        125.94,
+        124.84
+      ],
+      "layer": 81,
+      "requires": [],
+      "image": "pieces/p3-43.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-50",
+      "name": "金发小帮手",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 112,
+      "height": 155,
+      "target": [
+        322,
+        1294
+      ],
+      "sheet": [
+        1010,
+        540.5,
+        0.82143
+      ],
+      "pick": [
+        60.26,
+        62.12
+      ],
+      "anchor": [
+        60.26,
+        62.12
+      ],
+      "layer": 86,
+      "requires": [
+        "p3-43"
+      ],
+      "image": "pieces/p3-50.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-46",
+      "name": "蓝发小厨师",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 123,
+      "height": 203,
+      "target": [
+        169,
+        1240
+      ],
+      "sheet": [
+        742.5,
+        509.5,
+        0.83251
+      ],
+      "pick": [
+        69.91,
+        124.32
+      ],
+      "anchor": [
+        69.91,
+        124.32
+      ],
+      "layer": 88,
+      "requires": [
+        "p3-43"
+      ],
+      "image": "pieces/p3-46.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-6",
+      "name": "蘸水笔",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 85,
+      "height": 79,
+      "target": [
+        399,
+        1323
+      ],
+      "sheet": [
+        1021.5,
+        54.5,
+        0.83529
+      ],
+      "pick": [
+        38.91,
+        33.6
+      ],
+      "anchor": [
+        38.91,
+        33.6
+      ],
+      "layer": 85,
+      "requires": [],
+      "image": "pieces/p3-6.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-58",
+      "name": "小白菜",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 129,
+      "height": 99,
+      "target": [
+        226,
+        1476
+      ],
+      "sheet": [
+        896,
+        569,
+        0.80808
+      ],
+      "pick": [
+        72.26,
+        50.12
+      ],
+      "anchor": [
+        72.26,
+        50.12
+      ],
+      "layer": 89,
+      "requires": [
+        "p3-43"
+      ],
+      "image": "pieces/p3-58.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-66",
+      "name": "半个番茄",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 111,
+      "height": 116,
+      "target": [
+        268,
+        1364
+      ],
+      "sheet": [
+        1009.5,
+        662,
+        0.81034
+      ],
+      "pick": [
+        59.08,
+        62.32
+      ],
+      "anchor": [
+        59.08,
+        62.32
+      ],
+      "layer": 90,
+      "requires": [
+        "p3-43"
+      ],
+      "image": "pieces/p3-66.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-64",
+      "name": "两片番茄",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 133,
+      "height": 103,
+      "target": [
+        170,
+        1426
+      ],
+      "sheet": [
+        798,
+        630,
+        0.81203
+      ],
+      "pick": [
+        59.73,
+        53.34
+      ],
+      "anchor": [
+        59.73,
+        53.34
+      ],
+      "layer": 91,
+      "requires": [
+        "p3-43"
+      ],
+      "image": "pieces/p3-64.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-75",
+      "name": "胡萝卜",
+      "page": 2,
+      "density": 1,
+      "region": "toast",
+      "width": 200,
+      "height": 92,
+      "target": [
+        311,
+        1428
+      ],
+      "sheet": [
+        977.5,
+        757,
+        0.825
+      ],
+      "pick": [
+        68.48,
+        57.21
+      ],
+      "anchor": [
+        68.48,
+        57.21
+      ],
+      "layer": 92,
+      "requires": [
+        "p3-43"
+      ],
+      "image": "pieces/p3-75.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-39",
+      "name": "奔跑的精灵",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 137,
+      "height": 152,
+      "target": [
+        937,
+        1207
+      ],
+      "sheet": [
+        170.5,
+        362.5,
+        0.84868
+      ],
+      "pick": [
+        64.99,
+        59.5
+      ],
+      "anchor": [
+        64.99,
+        59.5
+      ],
+      "layer": 82,
+      "requires": [],
+      "image": "pieces/p3-39.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-44",
+      "name": "抱饼干的精灵",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 118,
+      "height": 132,
+      "target": [
+        1040,
+        1251
+      ],
+      "sheet": [
+        82,
+        416,
+        0.84746
+      ],
+      "pick": [
+        52.51,
+        58.6
+      ],
+      "anchor": [
+        52.51,
+        58.6
+      ],
+      "layer": 80,
+      "requires": [],
+      "image": "pieces/p3-44.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-42",
+      "name": "披萨纸盒",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 440,
+      "height": 303,
+      "target": [
+        740,
+        1314
+      ],
+      "sheet": [
+        355,
+        449,
+        0.79868
+      ],
+      "pick": [
+        195.76,
+        144.61
+      ],
+      "anchor": [
+        195.76,
+        144.61
+      ],
+      "layer": 85,
+      "requires": [],
+      "image": "pieces/p3-42.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-38",
+      "name": "芝士饼底",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 279,
+      "height": 162,
+      "target": [
+        860,
+        1336
+      ],
+      "sheet": [
+        489,
+        332,
+        0.79012
+      ],
+      "pick": [
+        211.12,
+        93.02
+      ],
+      "anchor": [
+        211.12,
+        93.02
+      ],
+      "layer": 86,
+      "requires": [
+        "p3-42"
+      ],
+      "image": "pieces/p3-38.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-61",
+      "name": "彩椒和虾仁",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 237,
+      "height": 128,
+      "target": [
+        878,
+        1360
+      ],
+      "sheet": [
+        362,
+        619.5,
+        0.78481
+      ],
+      "pick": [
+        194.31,
+        80.48
+      ],
+      "anchor": [
+        194.31,
+        80.48
+      ],
+      "layer": 87,
+      "requires": [
+        "p3-38"
+      ],
+      "image": "pieces/p3-61.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-55",
+      "name": "两块披萨",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 252,
+      "height": 126,
+      "target": [
+        807,
+        1441
+      ],
+      "sheet": [
+        182,
+        571,
+        0.78571
+      ],
+      "pick": [
+        190.27,
+        74.74
+      ],
+      "anchor": [
+        190.27,
+        74.74
+      ],
+      "layer": 88,
+      "requires": [
+        "p3-42"
+      ],
+      "image": "pieces/p3-55.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-51",
+      "name": "散落的配料",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 153,
+      "height": 78,
+      "target": [
+        807,
+        1401
+      ],
+      "sheet": [
+        98,
+        517.5,
+        0.86275
+      ],
+      "pick": [
+        70.13,
+        25.43
+      ],
+      "anchor": [
+        70.13,
+        25.43
+      ],
+      "layer": 89,
+      "requires": [
+        "p3-42"
+      ],
+      "image": "pieces/p3-51.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-45",
+      "name": "翻开的盒盖",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 279,
+      "height": 203,
+      "target": [
+        1009,
+        1351
+      ],
+      "sheet": [
+        546,
+        494,
+        0.8172
+      ],
+      "pick": [
+        114.41,
+        128.69
+      ],
+      "anchor": [
+        114.41,
+        128.69
+      ],
+      "layer": 90,
+      "requires": [
+        "p3-42"
+      ],
+      "image": "pieces/p3-45.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-52",
+      "name": "虾仁和橄榄",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 97,
+      "height": 109,
+      "target": [
+        1097,
+        1438
+      ],
+      "sheet": [
+        615,
+        541,
+        0.84404
+      ],
+      "pick": [
+        18.61,
+        90.64
+      ],
+      "anchor": [
+        18.61,
+        90.64
+      ],
+      "layer": 91,
+      "requires": [
+        "p3-45"
+      ],
+      "image": "pieces/p3-52.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-62",
+      "name": "背包精灵",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 129,
+      "height": 137,
+      "target": [
+        755,
+        1484
+      ],
+      "sheet": [
+        674,
+        632,
+        0.84672
+      ],
+      "pick": [
+        72.12,
+        64.37
+      ],
+      "anchor": [
+        72.12,
+        64.37
+      ],
+      "layer": 94,
+      "requires": [],
+      "image": "pieces/p3-62.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-65",
+      "name": "星星眼精灵",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 124,
+      "height": 144,
+      "target": [
+        858,
+        1502
+      ],
+      "sheet": [
+        83,
+        657.5,
+        0.78472
+      ],
+      "pick": [
+        65.1,
+        72
+      ],
+      "anchor": [
+        65.1,
+        72
+      ],
+      "layer": 95,
+      "requires": [],
+      "image": "pieces/p3-65.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-63",
+      "name": "黄白花枝",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 113,
+      "height": 125,
+      "target": [
+        968,
+        1567
+      ],
+      "sheet": [
+        508,
+        633.5,
+        0.824
+      ],
+      "pick": [
+        54.7,
+        57.65
+      ],
+      "anchor": [
+        54.7,
+        57.65
+      ],
+      "layer": 93,
+      "requires": [],
+      "image": "pieces/p3-63.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-70",
+      "name": "星星笔袋",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 438,
+      "height": 274,
+      "target": [
+        378,
+        1443
+      ],
+      "sheet": [
+        212,
+        775,
+        0.82192
+      ],
+      "pick": [
+        178.24,
+        155.63
+      ],
+      "anchor": [
+        178.24,
+        155.63
+      ],
+      "layer": 86,
+      "requires": [],
+      "image": "pieces/p3-70.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-68",
+      "name": "绿色笔盒",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 111,
+      "height": 83,
+      "target": [
+        421,
+        1584
+      ],
+      "sheet": [
+        191.5,
+        661,
+        0.84337
+      ],
+      "pick": [
+        32.13,
+        50.39
+      ],
+      "anchor": [
+        32.13,
+        50.39
+      ],
+      "layer": 87,
+      "requires": [
+        "p3-70"
+      ],
+      "image": "pieces/p3-68.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-69",
+      "name": "橡皮",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 73,
+      "height": 66,
+      "target": [
+        510,
+        1579
+      ],
+      "sheet": [
+        595,
+        653,
+        0.81818
+      ],
+      "pick": [
+        33.46,
+        29.94
+      ],
+      "anchor": [
+        33.46,
+        29.94
+      ],
+      "layer": 88,
+      "requires": [
+        "p3-70"
+      ],
+      "image": "pieces/p3-69.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-71",
+      "name": "蝴蝶结小猫",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 197,
+      "height": 203,
+      "target": [
+        519,
+        1438
+      ],
+      "sheet": [
+        466.5,
+        761.5,
+        0.7931
+      ],
+      "pick": [
+        92.31,
+        105.28
+      ],
+      "anchor": [
+        92.31,
+        105.28
+      ],
+      "layer": 90,
+      "requires": [
+        "p3-70"
+      ],
+      "image": "pieces/p3-71.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-76",
+      "name": "粉红挂件",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 75,
+      "height": 79,
+      "target": [
+        696,
+        1601
+      ],
+      "sheet": [
+        556.5,
+        809,
+        0.88608
+      ],
+      "pick": [
+        36.38,
+        42.32
+      ],
+      "anchor": [
+        36.38,
+        42.32
+      ],
+      "layer": 91,
+      "requires": [
+        "p3-70"
+      ],
+      "image": "pieces/p3-76.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-73",
+      "name": "抱笔的精灵",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 127,
+      "height": 137,
+      "target": [
+        425,
+        1515
+      ],
+      "sheet": [
+        613.5,
+        750.5,
+        0.79528
+      ],
+      "pick": [
+        68.53,
+        61.23
+      ],
+      "anchor": [
+        68.53,
+        61.23
+      ],
+      "layer": 92,
+      "requires": [
+        "p3-70"
+      ],
+      "image": "pieces/p3-73.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-74",
+      "name": "奶黄花帽",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 106,
+      "height": 80,
+      "target": [
+        432,
+        1493
+      ],
+      "sheet": [
+        723,
+        748,
+        0.79245
+      ],
+      "pick": [
+        48.58,
+        48.13
+      ],
+      "anchor": [
+        48.58,
+        48.13
+      ],
+      "layer": 94,
+      "requires": [
+        "p3-73"
+      ],
+      "image": "pieces/p3-74.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-67",
+      "name": "撑花伞的精灵",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 107,
+      "height": 156,
+      "target": [
+        331,
+        1503
+      ],
+      "sheet": [
+        907.5,
+        684,
+        0.83178
+      ],
+      "pick": [
+        45.08,
+        60.6
+      ],
+      "anchor": [
+        45.08,
+        60.6
+      ],
+      "layer": 93,
+      "requires": [],
+      "image": "pieces/p3-67.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-72",
+      "name": "两朵小花",
+      "page": 2,
+      "density": 1,
+      "region": "pizza",
+      "width": 71,
+      "height": 62,
+      "target": [
+        261,
+        1584
+      ],
+      "sheet": [
+        827,
+        718.5,
+        0.84507
+      ],
+      "pick": [
+        25.44,
+        21.98
+      ],
+      "anchor": [
+        25.44,
+        21.98
+      ],
+      "layer": 96,
+      "requires": [],
+      "image": "pieces/p3-72.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-86",
+      "name": "白花和秋叶",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 134,
+      "height": 221,
+      "target": [
+        0,
+        1313
+      ],
+      "sheet": [
+        92,
+        1040,
+        0.85068
+      ],
+      "pick": [
+        64.11,
+        161.64
+      ],
+      "anchor": [
+        64.11,
+        161.64
+      ],
+      "layer": 96,
+      "requires": [],
+      "image": "pieces/p3-86.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-98",
+      "name": "秋草和枝叶",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 114,
+      "height": 157,
+      "target": [
+        0,
+        1475
+      ],
+      "sheet": [
+        86.5,
+        1209,
+        0.82803
+      ],
+      "pick": [
+        78.15,
+        135.87
+      ],
+      "anchor": [
+        78.15,
+        135.87
+      ],
+      "layer": 97,
+      "requires": [],
+      "image": "pieces/p3-98.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-85",
+      "name": "风铃花",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 118,
+      "height": 167,
+      "target": [
+        95,
+        1459
+      ],
+      "sheet": [
+        207.5,
+        991,
+        0.80508
+      ],
+      "pick": [
+        78.87,
+        52.64
+      ],
+      "anchor": [
+        78.87,
+        52.64
+      ],
+      "layer": 97,
+      "requires": [],
+      "image": "pieces/p3-85.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-92",
+      "name": "双叶",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 63,
+      "height": 51,
+      "target": [
+        126,
+        1592
+      ],
+      "sheet": [
+        205.5,
+        1094.5,
+        0.90476
+      ],
+      "pick": [
+        17.13,
+        22.38
+      ],
+      "anchor": [
+        17.13,
+        22.38
+      ],
+      "layer": 104,
+      "requires": [],
+      "image": "pieces/p3-92.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-91",
+      "name": "大雏菊",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 169,
+      "height": 185,
+      "target": [
+        4,
+        1529
+      ],
+      "sheet": [
+        341.5,
+        1100,
+        0.81065
+      ],
+      "pick": [
+        95.6,
+        63.52
+      ],
+      "anchor": [
+        95.6,
+        63.52
+      ],
+      "layer": 99,
+      "requires": [],
+      "image": "pieces/p3-91.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-101",
+      "name": "绿帽子精灵",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 120,
+      "height": 148,
+      "target": [
+        16,
+        1477
+      ],
+      "sheet": [
+        303,
+        1241.5,
+        0.79054
+      ],
+      "pick": [
+        61.88,
+        62.62
+      ],
+      "anchor": [
+        61.88,
+        62.62
+      ],
+      "layer": 100,
+      "requires": [
+        "p3-91"
+      ],
+      "image": "pieces/p3-101.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-99",
+      "name": "金黄蝴蝶",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 90,
+      "height": 81,
+      "target": [
+        57,
+        1617
+      ],
+      "sheet": [
+        379,
+        1185.5,
+        0.8
+      ],
+      "pick": [
+        46.88,
+        46.37
+      ],
+      "anchor": [
+        46.88,
+        46.37
+      ],
+      "layer": 103,
+      "requires": [],
+      "image": "pieces/p3-99.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-108",
+      "name": "红色花苞",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 124,
+      "height": 186,
+      "target": [
+        54,
+        1642
+      ],
+      "sheet": [
+        86,
+        1354.5,
+        0.77957
+      ],
+      "pick": [
+        57.57,
+        44.26
+      ],
+      "anchor": [
+        57.57,
+        44.26
+      ],
+      "layer": 101,
+      "requires": [],
+      "image": "pieces/p3-108.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-110",
+      "name": "红色波斯菊",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 123,
+      "height": 138,
+      "target": [
+        0,
+        1690
+      ],
+      "sheet": [
+        191.5,
+        1372,
+        0.80488
+      ],
+      "pick": [
+        62.74,
+        64.76
+      ],
+      "anchor": [
+        62.74,
+        64.76
+      ],
+      "layer": 104,
+      "requires": [],
+      "image": "pieces/p3-110.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-111",
+      "name": "金色叶丛",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 119,
+      "height": 137,
+      "target": [
+        100,
+        1691
+      ],
+      "sheet": [
+        308,
+        1372,
+        0.78992
+      ],
+      "pick": [
+        68.99,
+        59.33
+      ],
+      "anchor": [
+        68.99,
+        59.33
+      ],
+      "layer": 105,
+      "requires": [],
+      "image": "pieces/p3-111.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-96",
+      "name": "迎春花",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 115,
+      "height": 231,
+      "target": [
+        145,
+        1597
+      ],
+      "sheet": [
+        201.5,
+        1214.5,
+        0.75758
+      ],
+      "pick": [
+        52.45,
+        126.06
+      ],
+      "anchor": [
+        52.45,
+        126.06
+      ],
+      "layer": 101,
+      "requires": [],
+      "image": "pieces/p3-96.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-84",
+      "name": "鹅黄小花",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 92,
+      "height": 184,
+      "target": [
+        201,
+        1605
+      ],
+      "sheet": [
+        300,
+        970,
+        0.80435
+      ],
+      "pick": [
+        46.62,
+        50.35
+      ],
+      "anchor": [
+        46.62,
+        50.35
+      ],
+      "layer": 102,
+      "requires": [],
+      "image": "pieces/p3-84.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-82",
+      "name": "大蘑菇",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 191,
+      "height": 161,
+      "target": [
+        238,
+        1667
+      ],
+      "sheet": [
+        420.5,
+        931,
+        0.73292
+      ],
+      "pick": [
+        95.5,
+        73
+      ],
+      "anchor": [
+        95.5,
+        73
+      ],
+      "layer": 100,
+      "requires": [],
+      "image": "pieces/p3-82.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-81",
+      "name": "唱歌的精灵",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 126,
+      "height": 148,
+      "target": [
+        299,
+        1636
+      ],
+      "sheet": [
+        547.5,
+        931,
+        0.78571
+      ],
+      "pick": [
+        59.18,
+        86.95
+      ],
+      "anchor": [
+        59.18,
+        86.95
+      ],
+      "layer": 103,
+      "requires": [
+        "p3-82"
+      ],
+      "image": "pieces/p3-81.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-89",
+      "name": "音符",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 59,
+      "height": 89,
+      "target": [
+        256,
+        1626
+      ],
+      "sheet": [
+        597,
+        1037.5,
+        0.81356
+      ],
+      "pick": [
+        28.89,
+        27.43
+      ],
+      "anchor": [
+        28.89,
+        27.43
+      ],
+      "layer": 104,
+      "requires": [
+        "p3-81"
+      ],
+      "image": "pieces/p3-89.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-88",
+      "name": "红橙小花",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 128,
+      "height": 75,
+      "target": [
+        185,
+        1753
+      ],
+      "sheet": [
+        490.5,
+        1022.5,
+        0.78906
+      ],
+      "pick": [
+        75.41,
+        41.19
+      ],
+      "anchor": [
+        75.41,
+        41.19
+      ],
+      "layer": 105,
+      "requires": [],
+      "image": "pieces/p3-88.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-93",
+      "name": "小蘑菇",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 135,
+      "height": 95,
+      "target": [
+        393,
+        1733
+      ],
+      "sheet": [
+        481.5,
+        1108,
+        0.79259
+      ],
+      "pick": [
+        77.59,
+        48.13
+      ],
+      "anchor": [
+        77.59,
+        48.13
+      ],
+      "layer": 101,
+      "requires": [],
+      "image": "pieces/p3-93.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-97",
+      "name": "橙发精灵",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 136,
+      "height": 138,
+      "target": [
+        431,
+        1682
+      ],
+      "sheet": [
+        580,
+        1196.5,
+        0.79412
+      ],
+      "pick": [
+        64.85,
+        54.08
+      ],
+      "anchor": [
+        64.85,
+        54.08
+      ],
+      "layer": 104,
+      "requires": [
+        "p3-93"
+      ],
+      "image": "pieces/p3-97.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-106",
+      "name": "毛毛虫",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 93,
+      "height": 67,
+      "target": [
+        407,
+        1754
+      ],
+      "sheet": [
+        570.5,
+        1288,
+        0.74194
+      ],
+      "pick": [
+        31.67,
+        45.29
+      ],
+      "anchor": [
+        31.67,
+        45.29
+      ],
+      "layer": 108,
+      "requires": [
+        "p3-93"
+      ],
+      "image": "pieces/p3-106.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-94",
+      "name": "白黄小花",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 160,
+      "height": 53,
+      "target": [
+        294,
+        1775
+      ],
+      "sheet": [
+        619.5,
+        1104,
+        0.76875
+      ],
+      "pick": [
+        42.28,
+        27.13
+      ],
+      "anchor": [
+        42.28,
+        27.13
+      ],
+      "layer": 109,
+      "requires": [],
+      "image": "pieces/p3-94.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-100",
+      "name": "蓝色勿忘我",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 162,
+      "height": 121,
+      "target": [
+        519,
+        1707
+      ],
+      "sheet": [
+        458.5,
+        1211,
+        0.73457
+      ],
+      "pick": [
+        101.42,
+        69.76
+      ],
+      "anchor": [
+        101.42,
+        69.76
+      ],
+      "layer": 105,
+      "requires": [],
+      "image": "pieces/p3-100.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-107",
+      "name": "三朵铃兰",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 208,
+      "height": 190,
+      "target": [
+        564,
+        1638
+      ],
+      "sheet": [
+        460,
+        1349,
+        0.80769
+      ],
+      "pick": [
+        108.33,
+        119.61
+      ],
+      "anchor": [
+        108.33,
+        119.61
+      ],
+      "layer": 108,
+      "requires": [],
+      "image": "pieces/p3-107.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-79",
+      "name": "淡黄鸢尾",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 149,
+      "height": 207,
+      "target": [
+        708,
+        1621
+      ],
+      "sheet": [
+        696,
+        929.5,
+        0.80676
+      ],
+      "pick": [
+        69,
+        65.07
+      ],
+      "anchor": [
+        69,
+        65.07
+      ],
+      "layer": 109,
+      "requires": [],
+      "image": "pieces/p3-79.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-78",
+      "name": "天蓝蝴蝶",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 81,
+      "height": 77,
+      "target": [
+        813,
+        1624
+      ],
+      "sheet": [
+        774,
+        844,
+        0.77922
+      ],
+      "pick": [
+        46.02,
+        48.13
+      ],
+      "anchor": [
+        46.02,
+        48.13
+      ],
+      "layer": 110,
+      "requires": [],
+      "image": "pieces/p3-78.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-80",
+      "name": "向日葵",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 218,
+      "height": 190,
+      "target": [
+        819,
+        1638
+      ],
+      "sheet": [
+        861,
+        939,
+        0.76842
+      ],
+      "pick": [
+        104.46,
+        95.65
+      ],
+      "anchor": [
+        104.46,
+        95.65
+      ],
+      "layer": 106,
+      "requires": [],
+      "image": "pieces/p3-80.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-83",
+      "name": "闻花的精灵",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 114,
+      "height": 133,
+      "target": [
+        877,
+        1653
+      ],
+      "sheet": [
+        1009.5,
+        926.5,
+        0.81955
+      ],
+      "pick": [
+        60.6,
+        56.74
+      ],
+      "anchor": [
+        60.6,
+        56.74
+      ],
+      "layer": 107,
+      "requires": [
+        "p3-80"
+      ],
+      "image": "pieces/p3-83.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-77",
+      "name": "花朵草帽",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 127,
+      "height": 69,
+      "target": [
+        876,
+        1621
+      ],
+      "sheet": [
+        1004.5,
+        842.5,
+        0.82677
+      ],
+      "pick": [
+        92.53,
+        33.33
+      ],
+      "anchor": [
+        92.53,
+        33.33
+      ],
+      "layer": 108,
+      "requires": [
+        "p3-83"
+      ],
+      "image": "pieces/p3-77.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-102",
+      "name": "雏菊丛",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 104,
+      "height": 133,
+      "target": [
+        981,
+        1695
+      ],
+      "sheet": [
+        723.5,
+        1241.5,
+        0.74038
+      ],
+      "pick": [
+        64.16,
+        96.9
+      ],
+      "anchor": [
+        64.16,
+        96.9
+      ],
+      "layer": 108,
+      "requires": [],
+      "image": "pieces/p3-102.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-90",
+      "name": "朱红花丛",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 210,
+      "height": 227,
+      "target": [
+        1024,
+        1601
+      ],
+      "sheet": [
+        828.5,
+        1110.5,
+        0.79524
+      ],
+      "pick": [
+        107.51,
+        75.87
+      ],
+      "anchor": [
+        107.51,
+        75.87
+      ],
+      "layer": 105,
+      "requires": [],
+      "image": "pieces/p3-90.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-103",
+      "name": "紫色碎花",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 147,
+      "height": 109,
+      "target": [
+        1084,
+        1491
+      ],
+      "sheet": [
+        862.5,
+        1262.5,
+        0.83673
+      ],
+      "pick": [
+        51.99,
+        40.73
+      ],
+      "anchor": [
+        51.99,
+        40.73
+      ],
+      "layer": 103,
+      "requires": [],
+      "image": "pieces/p3-103.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-95",
+      "name": "深秋的树叶",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 130,
+      "height": 128,
+      "target": [
+        1182,
+        1299
+      ],
+      "sheet": [
+        999,
+        1164,
+        0.8
+      ],
+      "pick": [
+        89.38,
+        79.38
+      ],
+      "anchor": [
+        89.38,
+        79.38
+      ],
+      "layer": 89,
+      "requires": [],
+      "image": "pieces/p3-95.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-104",
+      "name": "奶油色百合",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 126,
+      "height": 120,
+      "target": [
+        1186,
+        1325
+      ],
+      "sheet": [
+        1000,
+        1263.5,
+        0.79365
+      ],
+      "pick": [
+        63.63,
+        60
+      ],
+      "anchor": [
+        63.63,
+        60
+      ],
+      "layer": 94,
+      "requires": [],
+      "image": "pieces/p3-104.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-112",
+      "name": "绯红花朵",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 131,
+      "height": 144,
+      "target": [
+        1181,
+        1457
+      ],
+      "sheet": [
+        1000,
+        1377.5,
+        0.80916
+      ],
+      "pick": [
+        80.95,
+        47.8
+      ],
+      "anchor": [
+        80.95,
+        47.8
+      ],
+      "layer": 102,
+      "requires": [],
+      "image": "pieces/p3-112.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-113",
+      "name": "金盏花",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 144,
+      "height": 141,
+      "target": [
+        1168,
+        1535
+      ],
+      "sheet": [
+        862.5,
+        1378.5,
+        0.79861
+      ],
+      "pick": [
+        58.23,
+        63.14
+      ],
+      "anchor": [
+        58.23,
+        63.14
+      ],
+      "layer": 104,
+      "requires": [],
+      "image": "pieces/p3-113.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-87",
+      "name": "角落的向日葵",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 154,
+      "height": 170,
+      "target": [
+        1158,
+        1658
+      ],
+      "sheet": [
+        991.5,
+        1041,
+        0.75294
+      ],
+      "pick": [
+        79.59,
+        100.27
+      ],
+      "anchor": [
+        79.59,
+        100.27
+      ],
+      "layer": 110,
+      "requires": [],
+      "image": "pieces/p3-87.webp",
+      "tolerance": 5
+    },
+    {
+      "id": "p3-109",
+      "name": "戴红眼镜的精灵",
+      "page": 2,
+      "density": 1,
+      "region": "flowers",
+      "width": 130,
+      "height": 159,
+      "target": [
+        1173,
+        1664
+      ],
+      "sheet": [
+        718,
+        1373,
+        0.77987
+      ],
+      "pick": [
+        64.39,
+        80.14
+      ],
+      "anchor": [
+        64.39,
+        80.14
+      ],
+      "layer": 111,
+      "requires": [
+        "p3-87"
+      ],
+      "image": "pieces/p3-109.webp",
+      "tolerance": 5
+    }
+  ]
+}

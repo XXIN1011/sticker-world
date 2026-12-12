@@ -104,6 +104,7 @@ function wireRestart() {
   const dialog = document.querySelector<HTMLDialogElement>('#restart-dialog')
   if (!dialog) return
   const session = active
+  el('restart-title').textContent = session.scene.id === 'grocery' ? '清空杂货铺进度？' : `清空${session.scene.name}进度？`
   afterDragControl(button('restart-kit'), () => {
     if (dialog.open) return
     desk?.beforeDialog()
@@ -141,13 +142,13 @@ function home(focus = false) {
   const { scene, progress: state } = active
   const count = state.placed.length
   const total = scene.pieces.length
-  const canRestart = scene.id === 'grocery' && count > 0
+  const canRestart = !!scene.regions && count > 0
   navigate('home', `
     <header class="masthead"><div class="site-width mast-inner">
       <a class="brand" href="./">${mark}<span>造景贴纸</span></a>
       <button class="btn secondary" id="album">${icon('album')}<span>贴纸册</span></button>
     </div></header>
-    <main class="site-width home">
+    <main class="site-width home" data-kit="${scene.id}">
       <nav class="kit-picker" aria-label="选择套装">
         ${kits.map(kit => `<a class="kit-link" href="${kitUrl(kit)}"${kit === scene ? ' aria-current="page"' : ''}>${kit.name}</a>`).join('')}
       </nav>
@@ -163,8 +164,10 @@ function home(focus = false) {
           ${saveMarkup}
         </div>
         <figure class="cover-print">
-          <div class="print-aperture">${cover(scene)}</div>
-          <figcaption><span>${icon('image')} 成品预览</span><i>${scene.subtitle}</i></figcaption>
+          ${scene.inspect
+            ? `<button type="button" class="print-aperture inspect-print" id="reference" aria-label="放大成品预览">${cover(scene)}</button>`
+            : `<div class="print-aperture">${cover(scene)}</div>`}
+          <figcaption><span>${icon('image')} ${scene.inspect ? '点图放大' : '成品预览'}</span><i>${scene.subtitle}</i></figcaption>
         </figure>
       </section>
       <section class="instructions" aria-label="怎么玩">
@@ -172,7 +175,8 @@ function home(focus = false) {
         <div><span class="step-icon">${icon('tools')}</span><p><strong>揭起来</strong><small>从贴纸页拖到画板上</small></p></div>
         <div><span class="step-icon">${icon('layers')}</span><p><strong>对准贴好</strong><small>慢慢比对，贴偏了还能调整</small></p></div>
       </section>
-    </main>${canRestart ? restartDialog : ''}`)
+    </main>${canRestart ? restartDialog : ''}${scene.inspect ? referenceMarkup(scene) : ''}`)
+  if (scene.inspect) referenceDialog(scene)
   button('start').onclick = () => void enter()
   button('album').onclick = album
   wireRestart()
@@ -227,10 +231,16 @@ function workshop(art: Art, DeskClass: typeof Desk) {
   const { scene } = session
   const total = scene.pieces.length
   const regions = scene.regions
-  const canRestart = scene.id === 'grocery'
+  const canRestart = !!scene.regions
+  const sections = scene.groupedSheets ? scene.pages.flatMap((_, page) =>
+    regions!.filter(r => scene.pieces.some(p => p.page === page && p.region === r.id))
+      .map(r => ({ page, id: r.id, label: r.label }))) : []
+  const sectionIndex = (state: Progress) => sections.findIndex(s => s.page === state.page && s.id === state.section)
+  const pageOptions = scene.pages.map((entry, i) => `<option value="${i}">${i + 1}. ${entry.label}</option>`).join('')
+  const sectionOptions = sections.map((entry, i) => `<option value="${i}">第 ${entry.page + 1} 页 · ${entry.label}</option>`).join('')
   let changingPage = false
   navigate('desk', `
-    <main class="workbench">
+    <main class="workbench" data-kit="${scene.id}">
       <header class="work-head">
         <div class="work-nav"><button class="btn quiet back-btn" id="back" aria-label="回到套装">${icon('back')}<span>套装</span></button><h1>${scene.name}</h1></div>
         <div class="progress"><div class="progress-data"><span>贴纸进度</span><b id="count"></b></div><progress id="progress" max="${total}" aria-label="贴纸进度"></progress></div>
@@ -238,7 +248,7 @@ function workshop(art: Art, DeskClass: typeof Desk) {
       </header>
       <div class="desk" id="desk">
         <section class="board-panel" aria-label="底卡">
-          <div class="panel-head">${regions ? `<select class="work-select" id="region-select" aria-label="前往底卡区域"><option value="">商店全景</option>${regions.map(region => `<option value="${region.id}">${region.label}</option>`).join('')}</select>` : '<h2>造景底卡</h2>'}<div class="zoom-tools" aria-label="底卡缩放">
+          <div class="panel-head">${regions ? `<select class="work-select" id="region-select" aria-label="前往底卡区域"><option value="">${scene.groupedSheets ? '野餐全景' : scene.inspect ? '街区全景' : '商店全景'}</option>${regions.map(region => `<option value="${region.id}">${region.label}</option>`).join('')}</select>` : '<h2>造景底卡</h2>'}<div class="zoom-tools" aria-label="底卡缩放">
             <button class="icon-btn" id="zoom-out" aria-label="缩小底卡">${icon('minus')}</button>
             <button class="zoom-reset" id="zoom-reset" aria-label="重置底卡缩放">100%</button>
             <button class="icon-btn" id="zoom-in" aria-label="放大底卡">${icon('plus')}</button>
@@ -250,8 +260,9 @@ function workshop(art: Art, DeskClass: typeof Desk) {
           </div>
         </section>
         <section class="sheet-panel${regions ? ' large-kit-sheet' : ''}" aria-label="贴纸页">
-          <div class="panel-head">${regions ? `<select class="work-select" id="sheet-select" aria-label="跳转到贴纸页">${scene.pages.map((entry, index) => `<option value="${index}">${index + 1}. ${entry.label}</option>`).join('')}</select>` : '<h2>贴纸页 <span id="sheet-name"></span></h2>'}
+          <div class="panel-head">${regions ? `<select class="work-select" id="sheet-select" aria-label="跳转到贴纸页">${pageOptions}</select>` : '<h2>贴纸页 <span id="sheet-name"></span></h2>'}
             <div class="page-controls">
+              ${scene.groupedSheets ? '<button class="sheet-detail" id="sections">分区放大</button>' : scene.inspect ? '<button class="sheet-detail" id="sheet-detail" aria-label="放大贴纸页">放大</button>' : ''}
               <button class="icon-btn" id="previous" aria-label="上一页">${icon('left')}</button>
               <span id="page-number"></span>
               <button class="icon-btn" id="next" aria-label="下一页">${icon('right')}</button>
@@ -269,37 +280,42 @@ function workshop(art: Art, DeskClass: typeof Desk) {
           <button class="btn quiet" id="return" hidden>${icon('return')}<span>放回贴纸页</span></button>
           <button class="btn quiet" id="finish-edit" hidden>${icon('check')}<span>查看已完成作品</span></button>
         </div>
-        <p class="work-note" role="status" id="work-note">${regions ? '选择区域和贴纸页，拖起贴纸后对准虚线。' : '从贴纸页拖起一片，对准底卡上的虚线轮廓再松手。'}</p>
+        <p class="work-note" role="status" id="work-note">${scene.groupedSheets ? '点「分区放大」挑选小贴纸，拖到底卡上对准虚线。' : regions ? '选择区域和贴纸页，拖起贴纸后对准虚线。' : '从贴纸页拖起一片，对准底卡上的虚线轮廓再松手。'}</p>
         ${saveMarkup}
       </div>
     </main>
-    <dialog id="reference-dialog" class="reference-dialog" aria-labelledby="reference-title">
-      <div class="dialog-head"><h2 id="reference-title">成品参考</h2>
-        <div class="zoom-tools">
-          ${regions ? '<button class="btn quiet reference-region" id="reference-region">当前区域</button>' : ''}
-          <button class="icon-btn" id="reference-out" aria-label="缩小参考图">${icon('minus')}</button>
-          <span id="reference-zoom">100%</span>
-          <button class="icon-btn" id="reference-in" aria-label="放大参考图">${icon('plus')}</button>
-          <button class="icon-btn dialog-close" id="reference-close" aria-label="关闭成品参考">${icon('close')}</button>
-        </div>
-      </div>
-      <div class="reference-scroll" id="reference-scroll" tabindex="0" aria-label="可滚动浏览的成品图">${cover(scene)}</div>
-    </dialog>${canRestart ? restartDialog : ''}`)
+    ${referenceMarkup(scene, !!regions)}${canRestart ? restartDialog : ''}`)
   const change = () => {
     const state = session.progress
     const count = state.placed.length
     const zoom = desk?.magnification ?? 1
     el<HTMLProgressElement>('progress').value = count
     el('count').textContent = `${count} / ${total}`
+    const grouped = !!state.section
+    const position = grouped ? sectionIndex(state) : state.page
+    const length = grouped ? sections.length : scene.pages.length
     if (regions) {
       el<HTMLSelectElement>('region-select').value = desk?.area ?? ''
       const select = el<HTMLSelectElement>('sheet-select')
-      select.value = String(state.page)
+      if (scene.groupedSheets) {
+        const toggle = button('sections')
+        toggle.disabled = changingPage
+        toggle.textContent = grouped ? '整页' : '分区放大'
+        toggle.setAttribute('aria-pressed', String(grouped))
+        if (select.dataset.grouped !== String(grouped)) {
+          select.innerHTML = grouped ? sectionOptions : pageOptions
+          select.dataset.grouped = String(grouped)
+          select.setAttribute('aria-label', grouped ? '选择贴纸分区' : '跳转到贴纸页')
+        }
+        el('sheet-window').dataset.page = String(state.page)
+      }
+      select.value = String(position)
       select.disabled = changingPage
     } else el('sheet-name').textContent = scene.pages[state.page].label
-    el('page-number').textContent = `${state.page + 1} / ${scene.pages.length}`
-    button('previous').disabled = changingPage || state.page === 0
-    button('next').disabled = changingPage || state.page === scene.pages.length - 1
+    el('page-number').textContent = `${position + 1} / ${length}`
+    button('previous').disabled = changingPage || position === 0
+    if (scene.inspect && !scene.groupedSheets) button('sheet-detail').disabled = changingPage
+    button('next').disabled = changingPage || position === length - 1
     button('undo').disabled = !state.history.length
     button('return').hidden = !desk?.loose
     button('finish-edit').hidden = !state.completedAt
@@ -347,7 +363,7 @@ function workshop(art: Art, DeskClass: typeof Desk) {
     desk?.sync()
     tell('已撤销上一次落贴或揭回。')
   })
-  const page = async (next: number) => {
+  const page = async (next: number, section?: string) => {
     if (changingPage || next < 0 || next >= scene.pages.length) return
     changingPage = true
     currentDesk.interrupt()
@@ -358,15 +374,17 @@ function workshop(art: Art, DeskClass: typeof Desk) {
       if (desk !== currentDesk) return
       currentDesk.interrupt()
       const previousRegion = scene.pages[session.progress.page].region
-      const nextRegion = scene.pages[next].region
-      const focus = nextRegion && previousRegion !== nextRegion && currentDesk.area !== nextRegion
-      if (focus) currentDesk.focusArea(nextRegion, false)
-      if (next !== session.progress.page) setState({ ...session.progress, page: next, updatedAt: Date.now(),
-        ...(focus && { camera: currentDesk.camera }),
+      const nextRegion = section ?? scene.pages[next].region
+      const focus = !!section || (nextRegion && previousRegion !== nextRegion && currentDesk.area !== nextRegion)
+      if (scene.groupedSheets && !section) currentDesk.focusArea('', false)
+      if (focus && nextRegion) currentDesk.focusArea(nextRegion, false)
+      if (next !== session.progress.page || scene.groupedSheets) setState({ ...session.progress, page: next, section, updatedAt: Date.now(),
+        ...((focus || scene.groupedSheets) && { camera: currentDesk.camera }),
       })
       currentDesk.sync()
       const loose = currentDesk.loose
       if (loose) el('work-note').textContent = `${loose.name}已暂放，拖向虚线轮廓即可调整。`
+      else if (section) tell(`已放大${regions?.find(r => r.id === section)?.label}，拖起贴纸试试。`)
       else tell(`已翻到第 ${next + 1} 页。`)
     } catch {
       if (desk === currentDesk) tell('贴纸页加载失败，请再翻一次。', {
@@ -380,13 +398,29 @@ function workshop(art: Art, DeskClass: typeof Desk) {
       }
     }
   }
-  button('previous').onclick = () => void page(session.progress.page - 1)
-  button('next').onclick = () => void page(session.progress.page + 1)
+  const goTo = (index: number) => {
+    if (!session.progress.section) return void page(index)
+    const entry = sections[index]
+    if (entry) void page(entry.page, entry.id)
+  }
+  const position = () => session.progress.section ? sectionIndex(session.progress) : session.progress.page
+  if (scene.groupedSheets) button('sections').onclick = () => {
+    const state = session.progress
+    const available = scene.pieces.filter(p => p.page === state.page && !state.placed.includes(p.id))
+    const entry = available.find(p => p.region === currentDesk.area) ?? available[0] ?? scene.pieces.find(p => p.page === state.page)
+    void page(state.page, state.section ? undefined : entry?.region)
+  }
+  button('previous').onclick = () => goTo(position() - 1)
+  if (scene.inspect && !scene.groupedSheets) button('sheet-detail').onclick = () => {
+    currentDesk.beforeDialog()
+    showSheet(art, session.progress.page)
+  }
+  button('next').onclick = () => goTo(position() + 1)
   if (regions) {
     const areas = el<HTMLSelectElement>('region-select')
     areas.onchange = () => currentDesk.focusArea(areas.value)
     const sheets = el<HTMLSelectElement>('sheet-select')
-    sheets.onchange = () => void page(Number(sheets.value))
+    sheets.onchange = () => goTo(Number(sheets.value))
   }
   button('zoom-in').onclick = () => desk?.changeZoom(1)
   button('zoom-out').onclick = () => desk?.changeZoom(-1)
@@ -401,12 +435,58 @@ function workshop(art: Art, DeskClass: typeof Desk) {
   }, 550)
 }
 
-function referenceDialog(scene: Scene) {
+function showSheet(art: Art, page: number) {
+  const dialog = document.createElement('dialog')
+  dialog.className = 'reference-dialog sheet-view'
+  dialog.setAttribute('aria-labelledby', 'sheet-title')
+  dialog.innerHTML = `<div class="dialog-head"><h2 id="sheet-title">${page + 1}. ${art.scene.pages[page].label}</h2>
+    <button class="icon-btn" aria-label="关闭贴纸大图">${icon('close')}</button></div><div class="sheet-grid"></div>`
+  const grid = dialog.querySelector('.sheet-grid')!
+  for (const p of art.scene.pieces.filter(p => p.page === page)) {
+    const { atlas, x, y, width, height } = art.stickers.get(p.id)!
+    const card = document.createElement('button')
+    const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
+    canvas.getContext('2d')!.drawImage(atlas, x, y, width, height, 0, 0, width, height)
+    card.append(canvas, p.name)
+    card.setAttribute('aria-expanded', 'false')
+    card.onclick = () => {
+      const expanding = card.getAttribute('aria-expanded') === 'false'
+      card.setAttribute('aria-expanded', String(expanding))
+      grid.classList.toggle('single', expanding)
+      card.scrollIntoView({ block: 'nearest' })
+    }
+    grid.append(card)
+  }
+  dialog.querySelector('button')!.onclick = () => dialog.close()
+  dialog.onclick = event => { if (event.target === dialog) dialog.close() }
+  dialog.onclose = () => dialog.remove()
+  el('desk').parentElement!.append(dialog)
+  dialog.showModal()
+}
+
+function referenceMarkup(scene: Scene, regions = false) {
+  return `<dialog id="reference-dialog" class="reference-dialog" data-kit="${scene.id}" aria-labelledby="reference-title">
+      <div class="dialog-head"><h2 id="reference-title">成品参考</h2>
+        <div class="zoom-tools">
+          ${regions ? '<button class="btn quiet reference-region" id="reference-region">当前区域</button>' : ''}
+          <button class="icon-btn" id="reference-out" aria-label="缩小参考图">${icon('minus')}</button>
+          <span id="reference-zoom">100%</span>
+          <button class="icon-btn" id="reference-in" aria-label="放大参考图">${icon('plus')}</button>
+          <button class="icon-btn dialog-close" id="reference-close" aria-label="关闭成品参考">${icon('close')}</button>
+        </div>
+      </div>
+      <div class="reference-scroll" id="reference-scroll" tabindex="0" aria-label="可滚动浏览的成品图">${cover(scene)}</div>
+    </dialog>`
+}
+
+function referenceDialog(scene: Scene, work?: HTMLCanvasElement) {
   const dialog = el<HTMLDialogElement>('reference-dialog')
   const scroll = el('reference-scroll')
   const img = scroll.querySelector('img')!
   let zoom = 1
-  let sharper = false
+  let sharper = !!work
   const maxZoom = scene.regions ? 7 : 3
   let pan: { id: number; x: number; y: number; left: number; top: number } | undefined
   img.draggable = false
@@ -458,14 +538,15 @@ function referenceDialog(scene: Scene) {
   }
   button('reference').onclick = () => {
     desk?.beforeDialog()
+    if (work && !img.src.startsWith('data:')) img.src = work.toDataURL()
     dialog.showModal()
-    if (scene.regions) button('reference-region').disabled = !desk?.area
+    if (desk && scene.regions) button('reference-region').disabled = !desk?.area
     change(zoom)
     button('reference-close').focus()
   }
   button('reference-in').onclick = () => change(zoom + .5)
   button('reference-out').onclick = () => change(zoom - .5)
-  if (scene.regions) button('reference-region').onclick = () => {
+  if (desk && scene.regions) button('reference-region').onclick = () => {
     const area = scene.regions?.find(region => region.id === desk?.area)?.bounds
     if (!area) return
     change(Math.min(scene.width / area.width, scene.height / area.height) * .87, {
@@ -492,22 +573,24 @@ function workInFrame(scene: Scene, canvasId = 'actual-work') {
 
 function finished(art: Art) {
   const { scene, progress: state } = active
-  const canRestart = scene.id === 'grocery'
+  const canRestart = !!scene.regions
   navigate('finished', `
     <header class="masthead"><div class="site-width mast-inner">
       <button class="btn quiet" id="back">${icon('back')}<span>套装</span></button>
       <button class="btn secondary" id="album">${icon('album')}<span>贴纸册</span></button>
     </div></header>
-    <main class="site-width finished">
+    <main class="site-width finished" data-kit="${scene.id}">
       ${workInFrame(scene)}
       <div class="finish-copy"><h1 tabindex="-1" id="finish-title">${scene.finishTitle}</h1><p>你贴好了全部 ${scene.pieces.length} 片贴纸。</p>
         <button class="btn primary" id="collect">${icon('album')}${state.collectedAt ? '打开贴纸册' : '收进贴纸册'}</button>
-        <button class="btn quiet" id="edit">继续调整</button>
+        ${scene.inspect ? `<button class="btn secondary" id="reference">${icon('image')}放大作品</button>` : ''}<button class="btn quiet" id="edit">继续调整</button>
         ${canRestart ? restartMarkup : ''}
         ${saveMarkup}
       </div>
-    </main>${canRestart ? restartDialog : ''}`)
-  drawWork(el<HTMLCanvasElement>('actual-work'), art, state)
+    </main>${canRestart ? restartDialog : ''}${scene.inspect ? referenceMarkup(scene) : ''}`)
+  const work = el<HTMLCanvasElement>('actual-work')
+  drawWork(work, art, state)
+  if (scene.inspect) referenceDialog(scene, work)
   button('back').onclick = () => home(true)
   button('album').onclick = album
   button('edit').onclick = () => void enter(true)

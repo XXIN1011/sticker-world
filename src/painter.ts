@@ -19,6 +19,7 @@ export function within(g: CanvasRenderingContext2D, rect: Rect, draw: Draw) {
 }
 
 function image(g: CanvasRenderingContext2D, art: StickerArt, subject: Drawing) {
+  if (subject.piece.density) g.imageSmoothingQuality = 'high'
   g.drawImage(art.atlas, art.x, art.y, art.width, art.height, subject.top.x, subject.top.y,
     subject.piece.width * subject.scale, subject.piece.height * subject.scale)
 }

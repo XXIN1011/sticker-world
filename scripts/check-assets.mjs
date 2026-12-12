@@ -6,7 +6,7 @@ import { artwork } from './grocery-plan.mjs'
 import { atDepth, entry } from './grocery-scale.mjs'
 
 const directories = process.argv.slice(2)
-for (const directory of directories.length ? directories : ['bakery', 'flower-stall', 'grocery']) await checkKit(directory)
+for (const directory of directories.length ? directories : ['bakery', 'flower-stall', 'grocery', 'service', 'picnic']) await checkKit(directory)
 
 async function checkKit(directory) {
   const root = new URL(`../public/${directory}/`, import.meta.url)
@@ -43,7 +43,7 @@ async function checkKit(directory) {
     if (!image) continue
     images.set(piece.id, image)
     const { width, height, hasAlpha } = await sharp(image).metadata()
-    check(width === piece.width * scale && height === piece.height * scale && hasAlpha, `图片尺寸或透明通道有误 ${piece.id}`)
+    check(width === piece.width * (piece.density ?? scale) && height === piece.height * (piece.density ?? scale) && hasAlpha, `图片尺寸或透明通道有误 ${piece.id}`)
   }
 
   const done = new Set()
@@ -71,7 +71,8 @@ async function checkKit(directory) {
     const { width, height } = await sharp(input).metadata()
     for (const piece of scene.pieces.filter(piece => piece.page === page)) {
       const where = pack.parts[piece.id]
-      const w = piece.width * scale, h = piece.height * scale
+      const density = piece.density ?? scale
+      const w = piece.width * density, h = piece.height * density
       const valid = where && size(where, w, h, width, height)
       check(valid, `图集缺件或越界 ${piece.id}`)
       if (!valid || !images.has(piece.id)) continue
@@ -82,6 +83,7 @@ async function checkKit(directory) {
       ])
       const same = source.every((channel, i) => channel === tile[i] || (i % 4 !== 3 && source[i - (i % 4) + 3] === 0))
       check(same, `图集贴纸像素与源文件不一致 ${piece.id}`)
+      if (directory === 'service') assert.equal(where.length, 2, piece.id)
     }
   }
 
@@ -96,9 +98,12 @@ async function checkKit(directory) {
   }
   assert.equal(errors.length, 0, errors.join('\n'))
 
-  const commands = [...scene.pieces].sort((a, b) => a.layer - b.layer).map(piece => ({
-    input: images.get(piece.id), left: piece.target[0] * scale, top: piece.target[1] * scale,
-  }))
+  const commands = []
+  for (const piece of [...scene.pieces].sort((a, b) => a.layer - b.layer)) {
+    let input = images.get(piece.id)
+    if ((piece.density ?? scale) !== scale) input = await sharp(input).resize(piece.width * scale, piece.height * scale, { fit: 'fill' }).png().toBuffer()
+    commands.push({ input, left: piece.target[0] * scale, top: piece.target[1] * scale })
+  }
   const composite = await sharp(base).composite(commands).png().toBuffer()
   const [actual, expected] = await Promise.all([composite, reference].map(img => sharp(img).removeAlpha().raw().toBuffer()))
   const channels = 3
@@ -120,7 +125,8 @@ async function checkKit(directory) {
 
   async function alphaAt(id, x, y) {
     const { data, info } = await sharp(images.get(id)).raw().toBuffer({ resolveWithObject: true })
-    return data[(y * scale * info.width + x * scale) * info.channels + 3]
+    const density = pieces.get(id).density ?? scale
+    return data[(Math.floor(y * density) * info.width + Math.floor(x * density)) * info.channels + 3]
   }
 
   if (directory === 'bakery') {
@@ -136,10 +142,25 @@ async function checkKit(directory) {
     assert((await alphaAt('cup', 43, 19)) > 180 && (await alphaAt('cup', 40, 22)) === 0, '杯把或杯把空洞失真')
   } else if (directory === 'flower-stall') {
     await checkFlowerStall(scene, pieces, alphaAt)
+  } else if (directory === 'picnic') {
+    assert.equal(images.size, 293)
+    assert.equal(scene.pages.length, 3)
+    for (const piece of scene.pieces) {
+      assert(scene.regions.some(region => region.id === piece.region), piece.id)
+      for (const id of piece.requires) assert(pieces.get(id).layer <= piece.layer, piece.id)
+    }
+  } else if (directory === 'service') {
+    assert.equal(images.size, 378)
+    assert.equal(scene.pages.length, 33)
+    for (const piece of scene.pieces) {
+      assert(Number.isInteger(piece.density) && piece.density >= 2, piece.id)
+      for (const id of piece.requires) assert(pieces.get(id).page <= piece.page, piece.id)
+    }
   } else {
     await checkGrocery(scene, pieces, alphaAt)
   }
   for (const piece of scene.pieces) assert((await alphaAt(piece.id, ...piece.pick)) >= 70, `测试取件点应位于可见像素 ${piece.id}`)
+  if (directory === 'service') return console.log(`已验证 ${scene.pieces.length} 枚贴纸的图集、取件点和叠放结果。`)
   console.log(`${scene.name}通过：${scene.pieces.length} 片贴纸、${scene.pages.length} 页，素材完整，前置合法，合成与独立成品像素一致，关键接缝与透明轮廓已核对。`)
 }
 

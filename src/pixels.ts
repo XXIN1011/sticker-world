@@ -5,6 +5,7 @@ export type StickerArt = {
   atlas: HTMLImageElement
   x: number
   y: number
+  density: number
   matte: HTMLCanvasElement
   ghost: HTMLCanvasElement
   contour: Path2D
@@ -31,12 +32,13 @@ function loadImage(url: string, priority: Priority = 'auto'): Promise<HTMLImageE
 }
 
 function stickerArt(atlas: HTMLImageElement, piece: Piece, [x, y]: number[]): StickerArt {
-  const width = piece.width * 2, height = piece.height * 2
+  const density = piece.density ?? 2
+  const width = piece.width * density, height = piece.height * density
   let alpha: Uint8Array | undefined, holes: Uint8Array | undefined
   let matte: HTMLCanvasElement | undefined, ghost: HTMLCanvasElement | undefined
   let contour: Path2D | undefined
   return {
-    atlas, x, y, width, height,
+    atlas, x, y, density, width, height,
     get alpha() {
       if (!alpha) {
         const ctx = canvas(width, height).getContext('2d', { willReadFrequently: true })!
@@ -121,6 +123,7 @@ function enclosedTransparency(alpha: Uint8Array, width: number, height: number) 
 
 type ArtCache = {
   stickers: Map<string, StickerArt>
+  papers: Map<number, HTMLImageElement>
   pageRequests: Map<number, Promise<void>>
   baseRequest?: Promise<HTMLImageElement>
 }
@@ -128,18 +131,23 @@ const caches = new WeakMap<Scene, ArtCache>()
 function cacheFor(scene: Scene) {
   let cache = caches.get(scene)
   if (!cache) {
-    cache = { stickers: new Map(), pageRequests: new Map() }
+    cache = { stickers: new Map(), papers: new Map(), pageRequests: new Map() }
     caches.set(scene, cache)
   }
   return cache
 }
 
 export function loadStickerPage(scene: Scene, number: number, priority: Priority = 'auto') {
-  const { stickers, pageRequests } = cacheFor(scene)
+  const { stickers, pageRequests, papers } = cacheFor(scene)
   const pending = pageRequests.get(number)
   if (pending) return pending
   const page = scene.atlases[number]
-  const request = loadImage(scene.asset(page.file), priority).then(image => {
+  const paper = scene.pages[number].paper
+  const request = Promise.all([
+    loadImage(scene.asset(page.file), priority),
+    paper && loadImage(scene.asset(paper), priority),
+  ]).then(([image, backing]) => {
+    if (backing) papers.set(number, backing)
     for (const piece of scene.pieces) {
       if (piece.page !== number) continue
       const origin = page.parts[piece.id]
@@ -168,13 +176,14 @@ export async function loadArt(scene: Scene, progress: Progress) {
   const [base] = await Promise.all([
     cache.baseRequest, loadStickerPage(scene, progress.page, 'high'), ...[...pages].map(number => loadStickerPage(scene, number)),
   ])
-  return { base, stickers: cache.stickers, scene }
+  return { base, stickers: cache.stickers, papers: cache.papers, scene }
 }
 export type Art = Awaited<ReturnType<typeof loadArt>>
 
 export function hitPixel(art: StickerArt, p: Point, radius: number) {
-  const x = p.x * 2, y = p.y * 2
-  if (x < -radius * 2 || y < -radius * 2 || x > art.width + radius * 2 || y > art.height + radius * 2) return
+  const { density } = art
+  const x = p.x * density, y = p.y * density
+  if (x < -radius * density || y < -radius * density || x > art.width + radius * density || y > art.height + radius * density) return
   const alpha = art.alpha
   if (x >= 0 && y >= 0 && x < art.width && y < art.height) {
     const index = Math.floor(y) * art.width + Math.floor(x)
@@ -182,7 +191,7 @@ export function hitPixel(art: StickerArt, p: Point, radius: number) {
     if (art.holes[index]) return
   }
   if (radius <= 0) return
-  let gap = radius * 2 + .001
+  let gap = radius * density + .001
   let grip: Point | undefined
   for (let py = Math.max(0, Math.floor(y - gap)); py <= Math.min(art.height - 1, Math.ceil(y + gap)); py++) {
     for (let px = Math.max(0, Math.floor(x - gap)); px <= Math.min(art.width - 1, Math.ceil(x + gap)); px++) {
@@ -190,8 +199,8 @@ export function hitPixel(art: StickerArt, p: Point, radius: number) {
       const d = Math.hypot(px + .5 - x, py + .5 - y)
       if (d >= gap) continue
       gap = d
-      grip = { x: (px + .5) / 2, y: (py + .5) / 2 }
+      grip = { x: (px + .5) / density, y: (py + .5) / density }
     }
   }
-  if (grip) return { distance: gap / 2, grip }
+  if (grip) return { distance: gap / density, grip }
 }

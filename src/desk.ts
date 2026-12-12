@@ -29,6 +29,24 @@ const emptyRect = { x: 0, y: 0, width: 1, height: 1 }
 const sameRect = (a: Rect, b: Rect) => Math.abs(a.x - b.x) < .1 && Math.abs(a.y - b.y) < .1 &&
   Math.abs(a.width - b.width) < .1 && Math.abs(a.height - b.height) < .1
 
+// In detail view, use the same artwork and grip coordinates as the full sheet.
+// Maximize the smallest cell over both portrait and landscape viewports.
+function arrangeSection(items: Piece[], rect: Rect): Drawing[] {
+  let columns = 1, size = 0
+  for (let n = 1; n <= items.length; n++) {
+    const cell = Math.min(rect.width / n, rect.height / Math.ceil(items.length / n))
+    if (cell > size) { columns = n; size = cell }
+  }
+  const cw = rect.width / columns, ch = rect.height / Math.ceil(items.length / columns)
+  return items.map((piece, i) => {
+    const scale = Math.min(.88 * Math.min(cw / piece.width, ch / piece.height),
+      Math.max(1.25, 42 / Math.max(piece.width, piece.height)))
+    const x = rect.x + (i % columns + .5) * cw - piece.width * scale / 2
+    const y = rect.y + (Math.floor(i / columns) + .5) * ch - piece.height * scale / 2
+    return { piece, scale, top: { x, y } }
+  })
+}
+
 export class Desk {
   private boardRect = emptyRect
   private sheetRect = emptyRect
@@ -108,12 +126,14 @@ export class Desk {
     this.home = fit(this.boardRect, scene.width, scene.height)
     const page = scene.pages[this.hooks.progress().page]
     this.sheet = fit(this.sheetRect, page.width, page.height)
-    const sheetTransform = this.sheet
-    this.sheetItems = scene.pieces.filter(piece => piece.page === this.hooks.progress().page).map(piece => ({
-      piece, scale: piece.sheet[2] * sheetTransform.scale,
-      top: { x: sheetTransform.x + piece.sheet[0] * sheetTransform.scale - piece.width * piece.sheet[2] * sheetTransform.scale / 2,
-        y: sheetTransform.y + piece.sheet[1] * sheetTransform.scale - piece.height * piece.sheet[2] * sheetTransform.scale / 2 },
-    }))
+    const { section, page: index } = this.hooks.progress()
+    const items = scene.pieces.filter(piece => piece.page === index && (!section || piece.region === section))
+    this.sheetItems = section ? arrangeSection(items, this.sheetRect) : items.map(piece => {
+      const [x, y, ratio] = piece.sheet
+      const scale = ratio * this.sheet.scale
+      const center = forward({ x, y }, this.sheet)
+      return { piece, scale, top: { x: center.x - piece.width * scale / 2, y: center.y - piece.height * scale / 2 } }
+    })
     this.positionCamera()
     this.painter.size(Math.round(shell.width), Math.round(shell.height))
     this.painter.redraw(true)
@@ -128,8 +148,9 @@ export class Desk {
     }
     const { x, y, width, height } = this.boardRect
     const scale = this.home.scale * this.zoom
-    const marginX = Math.min(scene.width / 2, width * (scene.regions ? .34 : .5) / scale)
-    const marginY = Math.min(scene.height / 2, height * (scene.regions ? .34 : .5) / scale)
+    const margin = scene.regions && !scene.groupedSheets ? .34 : .5
+    const marginX = Math.min(scene.width / 2, width * margin / scale)
+    const marginY = Math.min(scene.height / 2, height * margin / scale)
     this.center = {
       x: clamp(Number.isFinite(this.center.x) ? this.center.x : this.study.x, marginX, scene.width - marginX),
       y: clamp(Number.isFinite(this.center.y) ? this.center.y : this.study.y, marginY, scene.height - marginY),
@@ -200,7 +221,11 @@ export class Desk {
     } else {
       const currentPage = this.hooks.progress().page
       const ready = this.art.scene.pieces.filter(piece => !this.placed.has(piece.id) && piece.requires.every(id => this.placed.has(id)))
-      const here = ready.find(piece => piece.page === currentPage)
+      const here = ready.find(piece => this.sheetItems.some(entry => entry.piece === piece))
+      if (!here && this.hooks.progress().section && ready.some(p => p.page === currentPage)) {
+        this.hooks.tell('这一区暂时没有可贴的零件，切换分区或返回整页看看。')
+        return
+      }
       if (!here) {
         this.hooks.tell(ready[0] ? `翻到第 ${ready[0].page + 1} 页，有一片可以贴的零件。` : '这套贴纸已经贴好了。')
         return
@@ -236,6 +261,12 @@ export class Desk {
   private paintSheet = (g: CanvasRenderingContext2D) => {
     const inHand = this.lifted()
     within(g, this.sheetRect, ctx => {
+      const { page, section } = this.hooks.progress()
+      const backing = this.art.papers.get(page)
+      if (backing && !section) {
+        const spec = this.art.scene.pages[page]
+        ctx.drawImage(backing, this.sheet.x, this.sheet.y, spec.width * this.sheet.scale, spec.height * this.sheet.scale)
+      }
       for (const entry of this.sheetItems) {
         const id = entry.piece.id
         const removed = this.placed.has(id) || this.rest?.piece.id === id || inHand?.piece.id === id
@@ -394,7 +425,7 @@ export class Desk {
     const outside = Math.hypot(Math.max(x - p.x, 0, p.x - x - width), Math.max(y - p.y, 0, p.y - y - height))
     const entering = 1 - clamp(outside / 74, 0, 1)
     const eased = entering * entering * (3 - 2 * entering)
-    const sheetScale = hit.piece.sheet[2] * this.sheet.scale
+    const sheetScale = hit.origin === 'sheet' ? hit.scale : hit.piece.sheet[2] * this.sheet.scale
     const scale = mix(sheetScale, this.board.scale, eased)
     const carried = Math.max(length, distance(motion.start, motion.last))
     const peel = Math.max(motion.lift?.peel ?? 0, clamp(carried / 44, 0, 1))

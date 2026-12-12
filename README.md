@@ -1,6 +1,6 @@
 # 造景贴纸
 
-在手机或电脑浏览器里对照成品，用镊子拖贴零件。街角面包店有 28 片，雨后街角花摊有 26 片，各有两张贴纸页。《巷口杂货铺·周末到货》有 245 片、12 张贴纸页和八个可直达区域。
+在手机或电脑浏览器里对照成品，用镊子拖贴零件。街角面包店有 28 片，雨后街角花摊有 26 片，各有两张贴纸页。《巷口杂货铺·周末到货》有 245 片、12 张贴纸页和八个可直达区域。《乐意效劳》有 378 片、33 页和 29 个可直达区域。
 
 [GitHub Pages](https://xxin1011.github.io/sticker-world/) · [面包店操作演示](https://xxin1011.github.io/sticker-world/demo/StickerWorld-demo.mp4)
 
@@ -15,14 +15,35 @@ npm run dev
 
 打开终端显示的地址，在首页选套装。地址后加 `?kit=rain-flower-stall` 可直达花摊，`?kit=grocery` 可直达杂货铺。用同一局域网中的手机打开时，可以运行 `npm run dev -- --host 0.0.0.0`，再访问终端显示的 Network 地址。
 
+## 秋日精灵野餐会
+
+通过 `?kit=picnic` 打开。竖版底卡和成品为 2624 × 3656，三张整页共 293 片。用「分区放大」浏览当前区域的贴纸，左右翻组，点「整页」回到原排版。写生素材跨两页，12 个底卡位置对应 13 组取件视图。分区、视角、撤销记录和作品按套装独立保存。
+
+[重绘原稿和构建脚本](scripts/picnic/)包含内置 ImageGen 生成的空景、三张独立原稿和[生成提示词](scripts/picnic/prompts.md)。照片只用于比对，新素材由重绘稿分离。运行 `node scripts/picnic/ink.mjs index` 可在 `art-check/picnic` 查看原稿编号。[摆放表](scripts/picnic/layout.txt)依次指定原稿图案编号、名称、成品坐标、宽高、叠放顺序和同页前置编号。小配件按重绘后的边界分组，五官、包装字样和局部轮廓与实物照片有差异。
+
+运行 `node scripts/picnic/build.mjs` 生成素材和整页预览，`node scripts/check-assets.mjs picnic` 核对合成，`npx playwright test picnic` 从整页逐片拖放。
+
+## 乐意效劳
+
+地址后加 `?kit=service`。点封面可放大看全景，工作台可直接选择区域或贴纸页。相机位置和进度按套装独立保存。
+
+第 3 版重新规划了街道、接待大厅和办公区，底卡与成品为 4800 × 3360。用户提供的海报用于参考场景构图、角色和色彩。人物、动物和物件由内置 ImageGen 分组绘制，[各组原画与提示词](scripts/service-source/)同名，`.ids` 记录图中每个位置对应的贴纸。其余配件用[矢量路径](scripts/service-fittings.mjs)绘制。地板、街道与墙面按透视绘制，局部材质来自生成的空景。小图无法辨认的细节、遮挡处和刀线按画面重建。第 1、2 版存档保留仍在使用的贴纸及其所需底件。旧版页码映射到同一区域，镜头按区域重新居中，撤销记录从新版开始。原来的存档仍在原版本键下。
+
+[摆放表](scripts/service-source/layout.txt)按区域分组。每行依次记录原始序号、名称、水平中心、底边、尺寸、叠放顺序、前置贴纸序号和可选的水平翻转标记。尺寸为正数时指定高度，负数时指定宽度，宽高同时指定用斜杠分隔。原始序号保留空缺，供存档和插画映射使用。底卡和摆放表共用 1600 × 1120 的设计坐标。使用 `node scripts/service-art.mjs --preview` 可预览摆放结果并在 `art-check/service/rebuilt/issues.txt` 中检查遮挡。
+
+1. `node scripts/service-art.mjs` 读取布局尺寸和独立画稿，生成透明 PNG、无损页图集、底卡与成品。每片贴纸用 density 记录像素密度，纸页、镊尖和已贴图层共用同一张图。
+2. `node scripts/check-assets.mjs service` 核对每片的图集像素、透明通道、夹取点与依赖关系，按图层叠放并对比成品。`node scripts/service-visibility.mjs` 检查遮挡。
+3. `node scripts/service-poster.mjs` 生成总览、底卡、三张排版纸页与坐标表，保存在 `art-check/service/`。
+4. `npx playwright test e2e/service.spec.ts` 检查桌面全部 378 片和手机模拟触摸抽样。
+
 ## 测试与构建
 
 | 命令 | 用途 |
 | --- | --- |
-| `npm run assets:check` | 检查三套的图片、排布、前置及关键接缝，输出合成、差异图和杂货铺分区片数 |
+| `npm run assets:check` | 检查四套的图片、排布、前置及关键接缝，输出合成、差异图和杂货铺分区片数 |
 | `npm test` | 用 Vitest 验证规则、坐标和状态恢复 |
 | `npx playwright install chromium webkit` | 安装首次运行浏览器测试所需的引擎 |
-| `npm run test:e2e` | 测桌面鼠标、模拟手机触摸、WebKit、三套完整游玩路径及存档 |
+| `npm run test:e2e` | 测桌面鼠标、模拟手机触摸、WebKit、四套完整游玩路径及存档 |
 | `npm run build` | 类型检查并生成 `dist/` |
 | `npm run preview` | 预览生产构建 |
 | `npm run test:production` | 构建后从两层子路径加载资源、真实拖贴并检查控制台 |

@@ -4,6 +4,10 @@ import flowerData from './flower-stall/scene.json'
 import flowerAtlases from './flower-stall/atlases.json'
 import groceryData from './grocery/scene.json'
 import groceryAtlases from './grocery/atlases.json'
+import picnicData from './picnic/scene.json'
+import picnicAtlases from './picnic/atlases.json'
+import serviceData from './service/scene.json'
+import serviceAtlases from './service/atlases.json'
 import { keepFinishedWithPeople, upgradeIsland } from './grocery/upgrade'
 import { defineScene, type Progress } from './scene'
 
@@ -45,4 +49,50 @@ export const grocery = defineScene(groceryData, 'grocery', groceryAtlases, {
   { fromVersion: 1, migrate: progress => withPeople(moveGroceryCamera(upgradeIsland(progress))) },
 ])
 
-export const kits = [bakery, flowerStall, grocery]
+const servicePages = 'bank bank shop shop crossing booth booth road traffic watch watch report report booth2 booth2 pantry pantry archive archive plan plan rest rest hall desk entry entry walk walk terrace roof repair repair alley ladder ladder file file meeting meeting office service service photo cell exit'.split(' ')
+
+// Older editions used separate stickers for details now drawn on the furniture.
+// Preserve surviving IDs and their supports. Old undo operations may name retired items.
+function reflowService(progress: Progress): Progress {
+  const region = servicePages[progress.page]
+  const pages = serviceData.pages.flatMap((entry, i) => entry.region === region ? [i] : [])
+  const page = pages[Math.min(pages.length - 1, progress.page - servicePages.indexOf(region))] ?? 0
+  const ids = new Map(serviceData.pieces.map(p => [p.id, p]))
+  const kept = new Set<string>()
+  function add(id: string) {
+    const piece = ids.get(id)
+    if (!piece || kept.has(id)) return
+    for (const parent of piece.requires) add(parent)
+    kept.add(id)
+  }
+  for (const id of progress.placed) add(id)
+  const area = serviceData.regions.find(r => r.id === progress.camera?.region)
+  const camera = area && progress.camera ? {
+    ...progress.camera,
+    x: area.bounds.x + area.bounds.width / 2,
+    y: area.bounds.y + area.bounds.height / 2,
+  } : undefined
+  return { ...progress, placed: [...kept], history: [], page, camera }
+}
+
+export const service = defineScene(serviceData, 'service', serviceAtlases, {
+  title: ['乐意', '效劳'],
+  subtitle: 'At Your Service', inspect: true,
+  description: '街角的警车刚停稳，大厅里已经排起了队。从银行门口一路贴到值班室，看看谁又把老虎带来了。',
+  coverAlt: '银行、警局和街道的全景，门前的老虎正准备走过安检门',
+  finishTitle: '警局的一天，贴好啦',
+}, [
+  { fromVersion: 2, migrate: reflowService },
+  { fromVersion: 1, migrate: reflowService },
+])
+
+export const picnic = defineScene(picnicData, 'picnic', picnicAtlases, {
+  title: ['秋日精灵', '野餐会'],
+  subtitle: 'Autumn Picnic',
+  description: '树屋里藏着松鼠，烤炉上的玉米刚刚烤好。翻开三张贴纸，找找谁在偷吃牛排，谁钻进了笔袋。',
+  coverAlt: '秋日树下的精灵野餐会，围着烤炉、野餐篮、画板和披萨忙碌的小精灵们',
+  finishTitle: '野餐会开始啦',
+  inspect: true, groupedSheets: true,
+})
+
+export const kits = [bakery, flowerStall, grocery, service, picnic]

@@ -6,17 +6,17 @@ type Region = { id: string; label: string; bounds: Rect }
 export type Piece = {
   id: string; name: string; image: string; width: number; height: number
   target: number[]; anchor: number[]; layer: number; requires: string[]
-  page: number; sheet: number[]; pick: number[]; tolerance?: number; snapLimit?: number; region?: string
+  page: number; sheet: number[]; pick: number[]; density?: number; tolerance?: number; snapLimit?: number; region?: string
 }
 type SceneData = {
   id: string; version: number; name: string; width: number; height: number
   cover: string; reference: string; base: string
-  pages: { id: string; label: string; width: number; height: number; region?: string }[]
+  pages: { id: string; label: string; width: number; height: number; region?: string; paper?: string }[]
   pieces: Piece[]
   regions?: Region[]
 }
 type Atlas = { file: string; parts: Record<string, number[] | undefined> }
-type Copy = { title: string[]; subtitle: string; description: string; coverAlt: string; finishTitle: string }
+type Copy = { title: string[]; subtitle: string; description: string; coverAlt: string; finishTitle: string; inspect?: boolean; groupedSheets?: boolean }
 type Upgrade = { fromVersion: number; migrate: (progress: Progress) => Progress }
 
 export function defineScene(data: SceneData, directory: string, atlases: Atlas[], copy: Copy, upgrades: Upgrade[] = []) {
@@ -67,7 +67,7 @@ export function covering(scene: Scene, piece: Piece, placed: ReadonlySet<string>
 export type Action = { id: string; kind: 'place' | 'remove' }
 export type Progress = {
   placed: string[]; history: Action[]; page: number; completedAt: number | null
-  collectedAt: number | null; updatedAt: number; camera?: Camera
+  collectedAt: number | null; updatedAt: number; camera?: Camera; section?: string
 }
 export const fresh = (): Progress => ({ placed: [], history: [], page: 0, completedAt: null, collectedAt: null, updatedAt: 0 })
 
@@ -127,5 +127,7 @@ export function restore(scene: Scene, raw: Partial<Progress> | undefined): Progr
   } : undefined
   return { ...rebuilt, page: Number.isInteger(raw.page) ? clamp(raw.page!, 0, scene.pages.length - 1) : 0,
     updatedAt: time, completedAt, collectedAt: completedAt && raw.collectedAt ? raw.collectedAt : null,
-    ...(view && { camera: view }) }
+    ...(view && { camera: view }),
+    ...(scene.groupedSheets && raw.section && scene.pieces.some(p => p.page === raw.page && p.region === raw.section)
+      ? { section: raw.section } : {}) }
 }
