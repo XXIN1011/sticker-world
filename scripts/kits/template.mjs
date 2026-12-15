@@ -3,6 +3,7 @@ import {save,json,id,safe} from './schema.mjs'
 
 export function create(key){
   const root=safe('content/kits/'+id(key))
+  if(json('content/release.json').archived.some(k=>k.id===key))throw Error('归档 ID 不可复用 '+key)
   const source=safe('templates/window-garden')
   fs.mkdirSync('content/kits',{recursive:true})
   fs.mkdirSync(root)

@@ -17,7 +17,8 @@ type ArtCache = {
   pageRequests: Map<number, Promise<void>>
   baseRequest?: Promise<HTMLImageElement>
 }
-const caches = new WeakMap<Scene, ArtCache>()
+let caches = new WeakMap<Scene, ArtCache>()
+export function releaseArt() { caches = new WeakMap() }
 function cacheFor(scene: Scene) {
   let cache = caches.get(scene)
   if (!cache) {
@@ -27,12 +28,12 @@ function cacheFor(scene: Scene) {
   return cache
 }
 
-export function loadStickerPage(scene: Scene, number: number, priority: Priority = 'auto') {
+export function loadStickerPage(scene: Scene, number: number, priority: Priority = 'auto', boardOnly = false) {
   const { stickers, pageRequests, papers } = cacheFor(scene)
   const pending = pageRequests.get(number)
   if (pending) return pending
   const page = scene.atlases[number]
-  const paper = scene.pages[number].paper
+  const paper = !boardOnly && scene.pages[number].paper
   const request = Promise.all([
     loadImage(scene.asset(page.file), priority),
     paper && loadImage(scene.asset(paper), priority),
@@ -52,7 +53,8 @@ export function loadStickerPage(scene: Scene, number: number, priority: Priority
   return request
 }
 
-export async function loadArt(scene: Scene, progress: Progress) {
+export async function loadArt(scene: Scene, progress: Progress, boardOnly = false) {
+  if (boardOnly) releaseArt()
   const cache = cacheFor(scene)
   cache.baseRequest ??= loadImage(scene.asset(scene.base), 'high').catch(error => {
     cache.baseRequest = undefined
@@ -64,8 +66,9 @@ export async function loadArt(scene: Scene, progress: Progress) {
   }
   pages.delete(progress.page)
   const [base] = await Promise.all([
-    cache.baseRequest, loadStickerPage(scene, progress.page, 'high'), ...[...pages].map(number => loadStickerPage(scene, number)),
+    cache.baseRequest, loadStickerPage(scene, progress.page, 'high', boardOnly), ...[...pages].map(number => loadStickerPage(scene, number, 'auto', boardOnly)),
   ])
+  if (boardOnly && caches.get(scene) === cache) caches.delete(scene)
   return { base, stickers: cache.stickers, papers: cache.papers, scene }
 }
 export type Art = Awaited<ReturnType<typeof loadArt>>

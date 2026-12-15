@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "status": "published",
+  "order": 70,
+  "id": "flower-secrets-hd",
+  "name": "花季里的七个秘密",
+  "title": [
+    "花季里的",
+    "七个秘密"
+  ],
+  "subtitle": "水彩花房",
+  "description": "沿着樱花小径走进花房，替书架摆好小物，再为七个小精灵找个藏身处。使用分区放大挑选小贴纸。",
+  "coverAlt": "玻璃花房里摆满花架、书柜和茶点，窗外能看见樱花和喷泉。",
+  "finishTitle": "花房里的秘密都找到了",
+  "navigation": true,
+  "inspect": true,
+  "restart": true,
+  "panorama": "花房全景",
+  "sheetMode": "groups",
+  "format": "standard",
+  "maxZoom": 16,
+  "referenceZoom": 8,
+  "paperColor": "#F4BBC7"
+}

@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import {id,label,json,save,safe,resource,positive} from './schema.mjs'
+import {review} from './reviews.mjs'
 import {compose} from './compose.mjs'
 
 const tuple=(v,n=2)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite)
@@ -202,7 +203,8 @@ export async function verify(k,info){
     })
     if(check.master)stats.reference=check.master
   }
+  review(k,info,stats)
   save(report+'/quality.json',stats)
-  console.log(k.meta.id,s.pieces.length+' 片',s.pages.length+' 页',stats.reference,'待复核',stats.pieces.filter(p=>p.warnings.length).length)
+  console.log(k.meta.id,s.pieces.length+' 片',s.pages.length+' 页',stats.reference,'待复核',stats.review.changed.length+stats.review.pending.length,'已记录',stats.review.accepted.length)
   return tiles
 }

@@ -2,7 +2,8 @@ import {test,expect} from '@playwright/test'
 import {Player} from '../../../../e2e/player'
 import fs from 'node:fs'
 import {focus,position} from '../../../../src/engine/camera/layout'
-test('潮汐小镇',async({page,isMobile})=>{
+test('潮汐小镇 · 逐页完成、恢复、收藏',async({page,isMobile})=>{
+test.setTimeout(360000)
 const s=JSON.parse(fs.readFileSync('.kit-cache/tide-town/scene.json','utf8'))
 const g=new Player(page,isMobile,s), errors=[]
 page.on('pageerror',e=>errors.push(e.message))

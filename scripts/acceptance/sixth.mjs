@@ -33,7 +33,12 @@ function run(args,mode='',fail){
 }
 const kit=(op,fail)=>run(['kit:'+op,'--',id],'',fail)
 function browser(mode){
-  run(['build'])
+  const file = dir+'/content/release.json'
+  const original = fs.readFileSync(file)
+  const plan = json(file)
+  if(mode !== 'removed') plan.published.push({id,version:1,total:8,pages:2,regions:mode==='auto'?0:2})
+  save(file,plan)
+  try { run(['build']) } finally { fs.writeFileSync(file,original) }
   run(['test:e2e','--','--config','scripts/acceptance/playwright.config.ts'],mode)
 }
 async function shape(key,n,color){

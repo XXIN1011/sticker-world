@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { kits } from './content/catalog'
-import { upgradeIsland } from '../content/legacy/grocery/upgrade'
 import { commit, fit, forward, fresh, heldTop, inverse, restore, snap, undo } from './engine/core/rules'
 
-const scene = await kits.find(k => k.id === 'corner-bakery')!.open()
-const grocery = await kits.find(k => k.id === 'grocery')!.open()
+const scene = await kits.find(k => k.id === 'picnic')!.open()
 const { byId } = scene
-const cup = byId.get('cup')!
-const tray = byId.get('tray')!
-const counter = byId.get('counter')!
+const elf = byId.get('p1-93')!
+const tray = byId.get('p1-104')!
+const steak = byId.get('p1-98')!
+const chicken = byId.get('p1-86')!
 
 describe('坐标与放置', () => {
   it('正反变换与抓握锚点在缩放和平移后保持一致', () => {
@@ -26,78 +25,55 @@ describe('坐标与放置', () => {
   })
 
   it('吸附阈值使用 CSS 像素，与缩放级别无关', () => {
-    const prerequisite = new Set(['counter'])
+    const prerequisite = new Set(tray.requires)
     for (const scale of [.31, .7, 1.4, 3]) {
       const t = { x: 43, y: -14, scale }
-      const offset = (px: number) => ({ x: cup.target[0] + px / scale, y: cup.target[1] })
-      expect(snap(cup, offset(13.6), t, false, prerequisite).kind).toBe('place')
-      expect(snap(cup, offset(14.4), t, false, prerequisite).kind).toBe('rest')
-      expect(snap(cup, offset(19.7), t, true, prerequisite).kind).toBe('place')
-      expect(snap(cup, offset(20.4), t, true, prerequisite).kind).toBe('rest')
+      const offset = (px: number) => ({ x: tray.target[0] + px / scale, y: tray.target[1] })
+      expect(snap(tray, offset(13.6), t, false, prerequisite).kind).toBe('place')
+      expect(snap(tray, offset(14.4), t, false, prerequisite).kind).toBe('rest')
+      expect(snap(tray, offset(19.7), t, true, prerequisite).kind).toBe('place')
+      expect(snap(tray, offset(20.4), t, true, prerequisite).kind).toBe('rest')
     }
   })
 
   it('对准时才告知缺失前置件，相似零件使用各自的位置', () => {
     const b = { x: 20, y: 14, scale: .6 }
     expect(snap(tray, { x: 40, y: 40 }, b, true, new Set())).toEqual({ kind: 'rest' })
-    expect(snap(tray, { x: tray.target[0], y: tray.target[1] }, b, true, new Set())).toEqual({ kind: 'blocked', prerequisite: 'counter' })
-    const bun = byId.get('bun')!
-    const croissant = byId.get('croissant')!
+    expect(snap(tray, { x: tray.target[0], y: tray.target[1] }, b, true, new Set())).toEqual({ kind: 'blocked', prerequisite: elf.id })
     for (const scale of [.25, b.scale, 1.5]) {
-      expect(snap(bun, { x: croissant.target[0], y: croissant.target[1] }, { ...b, scale }, true, new Set(['tray'])).kind).toBe('rest')
+      expect(snap(steak, { x: chicken.target[0], y: chicken.target[1] }, { ...b, scale }, true, new Set(steak.requires)).kind).toBe('rest')
     }
   })
 })
 
 describe('确认状态', () => {
-  it('升级已收藏的杂货铺时保留完成标记和所有贴纸', () => {
-    const old = { ...fresh(), placed: grocery.pieces.filter(piece => !piece.id.startsWith('person-')).map(piece => piece.id),
-      completedAt: 80, collectedAt: 90 }
-    const upgraded = restore(grocery, grocery.upgrades.find(upgrade => upgrade.fromVersion === 3)!.migrate(old))
-    expect(upgraded.placed).toHaveLength(grocery.pieces.length)
-    expect(upgraded.completedAt).toBe(80)
-    expect(upgraded.collectedAt).toBe(90)
-  })
-
-  it('旧版已揭掉的苹果篮不会因临时补纸衬而留下挡件', () => {
-    const history = [
-      { id: 'island-crate-1', kind: 'place' }, { id: 'offer-1', kind: 'place' },
-      { id: 'offer-1', kind: 'remove' }, { id: 'island-crate-1', kind: 'remove' },
-      { id: 'front-counter', kind: 'place' },
-    ] as const
-    const current = restore(grocery, upgradeIsland({ ...fresh(), placed: ['front-counter'], history: [...history] }))
-    expect(current.placed).toEqual(['front-counter'])
-    expect(current.history.at(-1)).toEqual(history.at(-1))
-    expect(undo(grocery, current).placed).toEqual([])
-  })
-
   it('按套装恢复区域视口，并限制过期或损坏的坐标', () => {
-    const camera = { x: 1650, y: 1105, scale: 4.12, region: 'counter' }
-    const state = { ...fresh(), page: 8, camera }
-    expect(restore(grocery, state)).toEqual(state)
-    expect(restore(grocery, { ...state, camera: { x: -50, y: 2900, scale: 200, region: 'unknown' } }).camera)
-      .toEqual({ x: 0, y: grocery.height, scale: grocery.maxZoom, region: undefined })
-    expect(restore(grocery, { ...state, camera: { ...camera, x: NaN } }).camera).toBeUndefined()
-    expect(restore(scene, state).camera).toBeUndefined()
+    const camera = { x: 650, y: 1105, scale: 4.12, region: 'tree' }
+    const state = { ...fresh(), page: 2, camera }
+    expect(restore(scene, state)).toEqual(state)
+    expect(restore(scene, { ...state, camera: { x: -50, y: 2900, scale: 200, region: 'unknown' } }).camera)
+      .toEqual({ x: 0, y: scene.height, scale: scene.maxZoom, region: undefined })
+    expect(restore(scene, { ...state, camera: { ...camera, x: NaN } }).camera).toBeUndefined()
+    expect(restore({ ...scene, regions: undefined }, state).camera).toBeUndefined()
   })
 
   it('禁止重复放置或揭回载物，撤销按确认顺序执行', () => {
     const init = fresh()
     expect(commit(scene, init, { kind: 'place', id: tray.id })).toBe(init)
-    const first = commit(scene, init, { kind: 'place', id: counter.id })
-    expect(commit(scene, first, { kind: 'place', id: counter.id })).toBe(first)
+    const first = commit(scene, init, { kind: 'place', id: elf.id })
+    expect(commit(scene, first, { kind: 'place', id: elf.id })).toBe(first)
     const second = commit(scene, first, { kind: 'place', id: tray.id })
-    expect(commit(scene, second, { kind: 'remove', id: counter.id })).toBe(second)
+    expect(commit(scene, second, { kind: 'remove', id: elf.id })).toBe(second)
     const removed = commit(scene, second, { kind: 'remove', id: tray.id })
     expect(undo(scene, removed).placed).toEqual(second.placed)
     expect(undo(scene, second).placed).toEqual(first.placed)
   })
 
   it('恢复已确认快照，剔除未知和缺少支持件的零件', () => {
-    const state = commit(scene, fresh(), { kind: 'place', id: 'counter' }, 99)
+    const state = commit(scene, fresh(), { kind: 'place', id: elf.id }, 99)
     expect(restore(scene, state)).toEqual(state)
-    const invalid = { ...state, placed: ['bun', 'garbage', 'window', 'window'], page: 99 }
-    expect(restore(scene, invalid)).toMatchObject({ placed: ['window'], history: [], completedAt: null, page: scene.pages.length - 1 })
+    const invalid = { ...state, placed: [steak.id, 'garbage', chicken.id, chicken.id, elf.id, elf.id], page: 99 }
+    expect(restore(scene, invalid)).toMatchObject({ placed: [elf.id], history: [], completedAt: null, page: scene.pages.length - 1 })
   })
 
   it('最后一次确认在同一个快照内产生完成标记', () => {
@@ -112,3 +88,15 @@ describe('确认状态', () => {
     expect(undo(scene, state).completedAt).toBeNull()
   })
 })
+
+for (const kit of kits) {
+  it(kit.name + ' · 已收藏作品揭回并撤销后恢复收藏和完成时间', async () => {
+    const scene = await kit.open()
+    const original = restore(scene, {...fresh(), placed:scene.pieces.map(p=>p.id), completedAt:100, collectedAt:150})
+    const top = scene.layers.findLast(p=>!scene.pieces.some(child=>child.requires.includes(p.id)))!
+    const taken = commit(scene,original,{kind:'remove',id:top.id},200)
+    const recovered = undo(scene,restore(scene,restore(scene,taken)),300)
+    expect(recovered).toMatchObject({completedAt:100,collectedAt:150,updatedAt:300,history:[]})
+    expect(new Set(recovered.placed)).toEqual(new Set(original.placed))
+  })
+}

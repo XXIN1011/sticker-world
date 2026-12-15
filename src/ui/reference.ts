@@ -1,3 +1,4 @@
+import { sectionBounds } from '../engine/camera/sections'
 import { icon } from '../icons'
 import type { Kit, Scene } from '../content/catalog'
 import type { Art } from '../content/art'
@@ -49,7 +50,7 @@ export function referenceMarkup(scene: Kit, regions = false) {
     </dialog>`
 }
 
-export function referenceDialog(scene: Kit & Partial<Pick<Scene, "regions">>, desk?: Desk, work?: HTMLCanvasElement) {
+export function referenceDialog(scene: Kit & Partial<Pick<Scene, 'regions' | 'pieces'>>, desk?: Desk, work?: HTMLCanvasElement) {
   const dialog = el<HTMLDialogElement>('reference-dialog')
   const scroll = el('reference-scroll')
   const img = scroll.querySelector('img')!
@@ -106,7 +107,14 @@ export function referenceDialog(scene: Kit & Partial<Pick<Scene, "regions">>, de
   }
   button('reference').onclick = () => {
     desk?.beforeDialog()
-    if (work && !img.src.startsWith('data:')) img.src = work.toDataURL()
+    if (work && !img.src.startsWith('blob:')) {
+      work.toBlob(blob => {
+        if (!blob || !img.isConnected) return
+        const url = URL.createObjectURL(blob)
+        img.src = url
+        void img.decode().catch(() => {}).finally(() => URL.revokeObjectURL(url))
+      })
+    }
     dialog.showModal()
     if (desk && scene.navigation) button('reference-region').disabled = !desk?.area
     change(zoom)
@@ -115,8 +123,9 @@ export function referenceDialog(scene: Kit & Partial<Pick<Scene, "regions">>, de
   button('reference-in').onclick = () => change(zoom + .5)
   button('reference-out').onclick = () => change(zoom - .5)
   if (desk && scene.navigation) button('reference-region').onclick = () => {
-    const area = scene.regions?.find(region => region.id === desk?.area)?.bounds
-    if (!area) return
+    const region = scene.regions?.find(region => region.id === desk.area)
+    if (!region) return
+    const area = sectionBounds(region.bounds, scene.pieces?.filter(p => p.region === region.id) ?? [])
     change(Math.min(scene.width / area.width, scene.height / area.height) * .87, {
       x: (area.x + area.width / 2) / scene.width, y: (area.y + area.height / 2) / scene.height,
     })

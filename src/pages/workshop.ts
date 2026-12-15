@@ -4,6 +4,7 @@ import { wireRestart } from '../ui/status'
 import { referenceDialog, referenceMarkup, showSheet } from '../ui/reference'
 import { button, el, saveMarkup, restartDialog, restartMarkup, afterDragControl, savingData } from '../ui/shared'
 import type { Desk } from '../engine/desk'
+import { denseSheet, sheetNavigation } from '../engine/camera/sections'
 import type { Progress } from '../engine/core/rules'
 import { loadStickerPage, type Art } from '../content/art'
 import { feedback, type BoardNotice } from '../ui/feedback'
@@ -15,13 +16,10 @@ export function workshop(ctx: App, art: Art, DeskClass: typeof Desk) {
   const regions = scene.navigation ? scene.regions : undefined
   const pageMenu = scene.navigation || scene.groupedSheets
   const canRestart = scene.restart
-  const sections = scene.groupedSheets ? scene.pages.flatMap((_, page) =>
-    scene.regions!.filter(r => scene.pieces.some(p => p.page === page && p.region === r.id))
-      .map(r => ({ page, id: r.id, label: r.label }))) : []
-  const sectionIndex = (state: Progress) => sections.findIndex(s => s.page === state.page && s.id === state.section)
-  const pageOptions = scene.pages.map((entry, i) => `<option value="${i}">${i + 1}. ${entry.label}</option>`).join('')
-  const sectionOptions = sections.map((entry, i) => `<option value="${i}">第 ${entry.page + 1} 页 · ${entry.label}</option>`).join('')
+  const { sections, byPage, sectionIndex, toggle, target } = sheetNavigation(scene, matchMedia('(max-width: 374px)').matches)
+  const sheetPieces = () => sections[sectionIndex(session.progress)]?.pieces ?? byPage[session.progress.page]
   let changingPage = false
+  let optionState = ''
   navigate('desk', `
     <main class="workbench" data-kit="${scene.id}" data-format="${scene.format}">
       <header class="work-head">
@@ -43,7 +41,7 @@ export function workshop(ctx: App, art: Art, DeskClass: typeof Desk) {
           </div>
         </section>
         <section class="sheet-panel${pageMenu ? ' large-kit-sheet' : ''}" aria-label="贴纸页">
-          <div class="panel-head">${pageMenu ? `<select class="work-select" id="sheet-select" aria-label="跳转到贴纸页">${pageOptions}</select>` : '<h2>贴纸页 <span id="sheet-name"></span></h2>'}
+          <div class="panel-head">${pageMenu ? `<select class="work-select" id="sheet-select" aria-label="跳转到贴纸页"></select>` : '<h2>贴纸页 <span id="sheet-name"></span></h2>'}
             <div class="page-controls">
               ${scene.groupedSheets ? '<button class="sheet-detail" id="sections">分区放大</button>' : scene.sheetMode === 'detail' ? '<button class="sheet-detail" id="sheet-detail" aria-label="放大贴纸页">放大</button>' : ''}
               <button class="icon-btn" id="previous" aria-label="上一页">${icon('left')}</button>
@@ -56,7 +54,7 @@ export function workshop(ctx: App, art: Art, DeskClass: typeof Desk) {
         <div id="stage" aria-hidden="true"></div>
       </div>
       <div class="work-footer">
-        <div class="work-actions">
+        <div class="work-actions"><span id="remaining"></span>
           <button class="btn quiet" id="hint">${icon('hint')}<span>提示</span></button>
           <button class="btn quiet" id="undo">${icon('undo')}<span>撤销</span></button>
           ${canRestart ? restartMarkup : ''}
@@ -78,6 +76,11 @@ export function workshop(ctx: App, art: Art, DeskClass: typeof Desk) {
     const position = grouped ? sectionIndex(state) : state.page
     const length = grouped ? sections.length : scene.pages.length
     if (regions) el<HTMLSelectElement>('region-select').value = ctx.desk?.area ?? ''
+    const key = grouped + '/' + count
+    const remaining = (pieces: typeof scene.pieces) => {
+      const n = pieces.filter(p => !state.placed.includes(p.id)).length
+      return n ? '余 ' + n + ' 片' : '已完成'
+    }
     if (pageMenu) {
       const select = el<HTMLSelectElement>('sheet-select')
       if (scene.groupedSheets) {
@@ -86,15 +89,22 @@ export function workshop(ctx: App, art: Art, DeskClass: typeof Desk) {
         toggle.textContent = grouped ? '整页' : '分区放大'
         toggle.setAttribute('aria-pressed', String(grouped))
         if (select.dataset.grouped !== String(grouped)) {
-          select.innerHTML = grouped ? sectionOptions : pageOptions
           select.dataset.grouped = String(grouped)
           select.setAttribute('aria-label', grouped ? '选择贴纸分区' : '跳转到贴纸页')
         }
         el('sheet-window').dataset.page = String(state.page)
       }
+      if (optionState !== key) {
+        const options = grouped
+          ? sections.map(s => s.label + ' · ' + remaining(s.pieces) + ' · 第 ' + (s.page + 1) + ' 页')
+          : scene.pages.map((p,i) => (i+1) + '. ' + p.label + ' · ' + remaining(byPage[i]))
+        select.replaceChildren(...options.map((text, i) => new Option(text, String(i))))
+        optionState = key
+      }
       select.value = String(position)
       select.disabled = changingPage
     } else el('sheet-name').textContent = scene.pages[state.page].label
+    el('remaining').textContent = (grouped ? '本组' : '本页') + remaining(sheetPieces())
     el('page-number').textContent = `${position + 1} / ${length}`
     button('previous').disabled = changingPage || position === 0
     if (scene.sheetMode === 'detail') button('sheet-detail').disabled = changingPage
@@ -116,8 +126,14 @@ export function workshop(ctx: App, art: Art, DeskClass: typeof Desk) {
       el('board-feedback-detail').textContent = notice.detail
     }
   }
+  const first = session.progress
+  const autoGroup = scene.groupedSheets && !first.section && !first.fullSheet && !first.updatedAt &&
+    !first.placed.length && matchMedia('(pointer: coarse) and (max-width: 640px)').matches &&
+    denseSheet(scene, first.page, el('sheet-window').getBoundingClientRect())
+  const initial = autoGroup ? sections.find(s => s.page === first.page) : undefined
+  if (initial) session.initialView({ section: initial.id, sectionPart: initial.part })
   const currentDesk = new DeskClass(el('desk'), el('board-window'), el('sheet-window'), el<HTMLDivElement>('stage'), art, {
-    progress: () => session.progress,
+    progress: () => session.progress, sheetPieces,
     act: action => {
       const wasDone = session.progress.completedAt
       session.act(scene, action)
@@ -136,6 +152,11 @@ export function workshop(ctx: App, art: Art, DeskClass: typeof Desk) {
   })
   if (scene.paperColor) el('sheet-window').parentElement!.style.background = scene.paperColor
   ctx.desk = currentDesk
+  if (initial) {
+    currentDesk.focusArea(initial.id, false)
+    session.initialView({camera: currentDesk.camera})
+  }
+  if (session.progress.section) tell('拖起本组贴纸对准虚线，点「整页」查看原排版。')
   change()
   button('back').onclick = () => home(true)
   button('hint').onclick = () => ctx.desk?.hint()
@@ -147,7 +168,7 @@ export function workshop(ctx: App, art: Art, DeskClass: typeof Desk) {
     ctx.desk?.sync()
     tell('已撤销上一次落贴或揭回。')
   })
-  const page = async (next: number, section?: string) => {
+  const page = async (next: number, section?: string, part = 0) => {
     if (changingPage || next < 0 || next >= scene.pages.length) return
     changingPage = true
     currentDesk.interrupt()
@@ -157,19 +178,17 @@ export function workshop(ctx: App, art: Art, DeskClass: typeof Desk) {
       await loadStickerPage(scene, next, 'high')
       if (ctx.desk !== currentDesk) return
       currentDesk.interrupt()
-      const previousRegion = scene.pages[session.progress.page].region
-      const nextRegion = section ?? scene.pages[next].region
-      const focus = !!section || (nextRegion && previousRegion !== nextRegion && currentDesk.area !== nextRegion)
-      if (scene.groupedSheets && !section) currentDesk.focusArea('', false)
-      if (focus && nextRegion) currentDesk.focusArea(nextRegion, false)
-      if (next !== session.progress.page || scene.groupedSheets) session.update({ ...session.progress, page: next, section, updatedAt: Date.now(),
-        ...((focus || scene.groupedSheets) && { camera: currentDesk.camera }),
+      const focus = target(session.progress, next, currentDesk.area, section)
+      if (focus !== undefined) currentDesk.focusArea(focus, false)
+      if (next !== session.progress.page || scene.groupedSheets) session.update({ ...session.progress, page: next, section, sectionPart: section ? part : undefined,
+        fullSheet: scene.groupedSheets && !section, updatedAt: Date.now(),
+        ...(focus !== undefined && { camera: currentDesk.camera }),
       })
       currentDesk.sync()
       const loose = currentDesk.loose
       if (loose) el('work-note').textContent = `${loose.name}已暂放，拖向虚线轮廓即可调整。`
       else if (section) tell(`已放大${scene.regions?.find(r => r.id === section)?.label}，拖起贴纸试试。`)
-      else tell(`已翻到第 ${next + 1} 页。`)
+      else tell(scene.groupedSheets ? '点「分区放大」挑选小贴纸，拖到底卡上对准虚线。' : `已翻到第 ${next + 1} 页。`)
     } catch {
       if (ctx.desk === currentDesk) tell('贴纸页加载失败，请再翻一次。', {
         title: '贴纸页暂时打不开', detail: '请再试一次翻页。',
@@ -185,14 +204,13 @@ export function workshop(ctx: App, art: Art, DeskClass: typeof Desk) {
   const goTo = (index: number) => {
     if (!session.progress.section) return void page(index)
     const entry = sections[index]
-    if (entry) void page(entry.page, entry.id)
+    if (entry) void page(entry.page, entry.id, entry.part)
   }
   const position = () => session.progress.section ? sectionIndex(session.progress) : session.progress.page
   if (scene.groupedSheets) button('sections').onclick = () => {
     const state = session.progress
-    const available = scene.pieces.filter(p => p.page === state.page && !state.placed.includes(p.id))
-    const entry = available.find(p => p.region === currentDesk.area) ?? available[0] ?? scene.pieces.find(p => p.page === state.page)
-    void page(state.page, state.section ? undefined : entry?.region)
+    const group = toggle(state, currentDesk.area)
+    void page(state.page, group?.id, group?.part)
   }
   button('previous').onclick = () => goTo(position() - 1)
   if (scene.sheetMode === 'detail') button('sheet-detail').onclick = () => {

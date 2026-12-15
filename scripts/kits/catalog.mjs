@@ -36,7 +36,8 @@ export function index(entries,preview){
       for(const file of files){
         const target=resource(dest,file)
         fs.mkdirSync(path.dirname(target),{recursive:true})
-        fs.copyFileSync(resource(root,file),target)
+        const source=resource(root,file)
+        if(!fs.existsSync(target)||!fs.readFileSync(source).equals(fs.readFileSync(target)))fs.copyFileSync(source,target)
       }
       for(const f of fs.readdirSync(dest,{recursive:true}))if(!files.has(f.replaceAll('\\','/'))&&fs.statSync(safe(dest+'/'+f)).isFile())fs.unlinkSync(dest+'/'+f)
     }

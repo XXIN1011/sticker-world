@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import {test,expect} from '@playwright/test'
+import {discover} from '../kits/schema.mjs'
 import {Player} from '../../e2e/player'
 
 test('隔离构建的真实指针与收藏',async({page,isMobile})=>{
@@ -13,7 +14,7 @@ test('隔离构建的真实指针与收藏',async({page,isMobile})=>{
   if(mode==='removed'){
     await expect(link).toHaveCount(0)
     const links=await page.locator('.kit-link').allTextContents()
-    expect(links.length).toBeGreaterThanOrEqual(5)
+    expect(links).toEqual(discover().filter(k => k.meta.status === 'published').map(k => k.meta.name))
     for(const name of links){
       await page.getByRole('link',{name,exact:true}).click()
       await page.locator('#start').click()

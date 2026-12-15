@@ -1,7 +1,7 @@
 import { clamp, type Point, type Rect, type Piece, type Scene, type Transform } from '../core/rules'
 import type { Drawing } from '../render/painter'
 
-export function position(scene: Scene, rect: Rect, zoom: number, center: Point, study: Point, home: Transform) {
+export function position(scene: Pick<Scene,'width' | 'height' | 'regions' | 'groupedSheets'>, rect: Rect, zoom: number, center: Point, study: Point, home: Transform) {
   if (zoom === 1) {
     return { center: study, board: home }
   }

@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
-import {resource,safe} from './schema.mjs'
+import {resource,safe,json} from './schema.mjs'
 export async function proof({scene,root,report,paperColor},tiles) {
   const link=file=>path.relative(report,resource(root,file)).replaceAll('\\','/')
   const {width,height,pieces}=scene
@@ -29,9 +29,14 @@ export async function proof({scene,root,report,paperColor},tiles) {
     show(page.label,file)
   }
   html+='<h2>原尺寸黑白底 · 悬停放大，点击打开原图</h2><article>'
-  for(const p of pieces){
+  const {review,pieces:rows}=json(report+'/quality.json')
+  const lookup=new Map(rows.map(row=>[row.id,row]))
+  const priority=new Map([...review.changed,...review.pending,...review.accepted].map((id,i)=>[id,i]))
+  for(const p of [...pieces].sort((a,b)=>(priority.get(a.id)??Infinity)-(priority.get(b.id)??Infinity))){
+    const row=lookup.get(p.id)
+    const status={changed:'有变化',pending:'待复核',accepted:'已记录'}[row.review]
     const file=link(p.image)
-    html+=`<figure><figcaption>${p.id} ${p.name}</figcaption><a href="${file}"><img loading="lazy" src="${file}"><img loading="lazy" src="${file}"></a></figure>`
+    html+=`<figure><figcaption>${p.id} ${p.name} ${status?status+' · '+row.warnings.join('、'):''}</figcaption><a href="${file}"><img loading="lazy" src="${file}"><img loading="lazy" src="${file}"></a></figure>`
   }
   fs.writeFileSync(safe(report+'/index.html'),html+'</article>')
   console.log(path.resolve(report,'index.html'))

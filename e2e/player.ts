@@ -1,20 +1,25 @@
 import { expect, type CDPSession, type Page } from '@playwright/test'
-import scene from '../src/bakery/scene.json' with { type: 'json' }
+import type { Piece, SceneData } from '../src/engine/core/rules'
+import scene from '../src/picnic/scene.json' with { type: 'json' }
 
 type Point = { x: number; y: number }
-export type Item = typeof scene.pieces[number]
-export const total = scene.pieces.length
+export type Item = Piece
 export const item = (id: string) => scene.pieces.find(piece => piece.id === id)!
 
 export class Player {
   private touch?: CDPSession
 
-  constructor(readonly page: Page, readonly mobile: boolean, private kit = scene) {}
+  constructor(readonly page: Page, readonly mobile: boolean, private kit: SceneData = scene) {}
 
-  async start({ navigate = true, label = '开始贴' } = {}) {
+  async start({ navigate = true, label = '开始贴', whole = true } = {}) {
     if (navigate) await this.page.goto('./')
     await this.page.getByRole('button', { name: label }).click()
     await expect(this.page.locator('#board-window')).toBeVisible()
+    // Existing precision probes address the printed sheet's original coordinates.
+    if (whole && await this.page.locator('#sections[aria-pressed=true]').count()) {
+      await this.page.locator('#sections').click()
+      await expect(this.page.locator('#sections')).toHaveAttribute('aria-pressed','false')
+    }
     await this.page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     if (this.mobile) this.touch = await this.page.context().newCDPSession(this.page)
   }

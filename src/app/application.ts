@@ -1,6 +1,7 @@
 import { kits } from '../content/catalog'
-import { loadArt, type Art } from '../content/art'
+import { releaseArt, loadArt, type Art } from '../content/art'
 import type { Desk } from '../engine/desk'
+import { archive } from '../pages/archive'
 import { home } from '../pages/home'
 import { finished, album } from '../pages/works'
 import { workshop } from '../pages/workshop'
@@ -15,6 +16,8 @@ export class App {
   active = this.fromLocation()
   desk?: Desk
   view = 'home'
+  private cleanup?: () => void
+  onLeave(cleanup: () => void) { this.cleanup = cleanup }
   private timers = new Set<number>()
 
   private fromLocation() {
@@ -24,13 +27,7 @@ export class App {
 
   start() {
     window.addEventListener('popstate', () => this.select(this.fromLocation()))
-    for (const session of this.sessions) {
-      void session.read().then(loaded => {
-        if (this.active === session && this.view === 'home') this.home()
-        else if (this.view === 'album' && (this.active === session || loaded?.collectedAt)) this.album()
-      })
-    }
-    this.home()
+    this.select(this.active)
   }
 
   select(session: Session, url?: string) {
@@ -38,7 +35,19 @@ export class App {
     this.active = session
     this.home()
   }
-  home = (focus = false) => home(this, focus)
+
+  async read(session: Session) {
+    await session.read()
+    if (this.active !== session) return
+    if (this.view === 'home') this.home()
+    if (this.view === 'album') this.album()
+  }
+  home = (focus = false) => {
+    const id = new URLSearchParams(location.search).get('kit')
+    if (id && !kits.some(kit => kit.id === id)) return archive(this, id)
+    if (this.active.saves.status === 'unread') void this.read(this.active)
+    home(this, focus)
+  }
   album = () => album(this)
   finished = (art: Art) => finished(this, art)
 
@@ -48,7 +57,10 @@ export class App {
   }
 
   navigate = (view: string, html: string) => {
+    this.cleanup?.()
+    this.cleanup = undefined
     this.desk?.destroy()
+    if (view === 'home' || view === 'album') releaseArt()
     this.desk = undefined
     this.timers.forEach(handle => clearTimeout(handle))
     this.timers.clear()
@@ -61,14 +73,17 @@ export class App {
   enter = async (edit = false) => {
     const session = this.active
     const { progress } = session
-    if (session.opening || session.saves.status === 'loading') return
+    if (session.replacing || session.opening || !session.saves.writable) return
     session.opening = true
     const source = this.app.firstElementChild
     updateSave(this)
     const message = document.getElementById('load-message')
     if (message) message.textContent = '正在展开贴纸页…'
     const loaded = await Promise.all([
-        session.kit.open().then(scene => loadArt(scene, progress)),
+        session.kit.open().then(scene => {
+          if (session !== this.active || this.app.firstElementChild !== source) throw new Error('已离开')
+          return loadArt(scene, progress, !!progress.completedAt && !edit)
+        }),
         progress.completedAt && !edit ? undefined : import('../engine/desk'),
     ]).catch(() => undefined)
     try {

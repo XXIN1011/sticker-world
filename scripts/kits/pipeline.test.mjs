@@ -6,10 +6,9 @@ import {shelves} from './atlas.mjs'
 import {readKit} from './catalog.mjs'
 
 const all=discover()
-test('旧版公开 ID、别名和内容版本稳定',()=>{
+test('旧版公开 ID 和内容版本稳定',()=>{
   expect(all.filter(k=>k.legacy).map(k=>[k.dir,k.meta.id,k.meta.version])).toEqual([
-    ['bakery','corner-bakery',1],['flower-stall','rain-flower-stall',1],['grocery','grocery',4],
-    ['service','service',3],['picnic','picnic',1],
+    ['picnic','picnic',1],
   ])
   for(const k of all.filter(k=>k.legacy))geometry(k,readKit(k).scene)
 })

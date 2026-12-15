@@ -71,5 +71,7 @@ export function discover() {
       }catch(e){throw new Error(file+' '+e.message)}
     }
   }
+  const reserved = new Set(json(safe('content/release.json')).archived.map(a=>a.id))
+  for(const k of entries)assert(!reserved.has(k.dir)&&!reserved.has(k.meta.id),'归档 ID 不可复用 '+k.meta.id)
   return entries.sort((a,b)=>a.meta.order-b.meta.order || (a.meta.id<b.meta.id?-1:1))
 }

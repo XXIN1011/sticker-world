@@ -21,8 +21,8 @@ export function feedback(event: Feedback, tell: (message: string, notice?: Board
     case 'covered': return tell('先揭下' + event.blocker + '。', {
       title: '先揭下' + event.blocker, detail: '揭下后就能移动' + name + '。',
     })
-    case 'blocked': return tell('先贴' + name + '。这片可以先放回。', {
-      title: '先贴' + name, detail: '把这片放回后先贴' + name + '。', edge: event.edge,
+    case 'blocked': return tell('先贴' + name + '。位置在' + event.where + '。', {
+      title: '先贴' + name, detail: '先放回这片，再去' + event.where + '找它。', edge: event.edge,
     })
     case 'rest': return tell(name + '已暂放，拖向虚线轮廓即可调整。', { ...adjustmentNotice, edge: event.edge })
     case 'outside': return tell('已回到刚才的位置。', { title: '贴纸没有落在底卡上', detail: '已回到拖动前的位置。' })

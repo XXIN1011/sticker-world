@@ -5,6 +5,7 @@ import {discover,id,safe} from './schema.mjs'
 import {index,paths,readKit} from './catalog.mjs'
 import {create} from './template.mjs'
 import {compile} from './compile.mjs'
+import {inputs,reuse,verified} from './cache.mjs'
 import {proof} from './proof.mjs'
 import {verify} from './verify.mjs'
 import {draw,publishLegacy} from './legacy.mjs'
@@ -19,10 +20,10 @@ function publish(staged,dest){
   catch(e){if(fs.existsSync(previous))fs.renameSync(previous,dest);throw e}
 }
 
-async function run(k,build,preview){
+async function run(k,build,preview,input){
   const stage=fs.mkdtempSync(safe('.kit-stage-'))
   try{
-    if(!build&&!k.legacy){
+    if(!build&&!k.legacy&&!input){
       await compile(k,paths(k,stage).root)
       await verify(k,readKit(k,stage))
       const cached=paths(k).root
@@ -42,7 +43,12 @@ async function run(k,build,preview){
     const tiles=await verify(k,info)
     if(build){
       if(k.legacy)publishLegacy(k,stage)
-      else publish(info.root,paths(k).root)
+      else {
+        const fingerprint=input??inputs(k)
+        assert(fingerprint===inputs(k),'编译期间素材发生变化，请重试')
+        publish(info.root,paths(k).root)
+        verified(k,fingerprint)
+      }
     }
     if(preview)await proof({...readKit(k),paperColor:k.meta.paperColor},tiles)
   }catch(e){throw new Error(k.meta.id+' '+k.root+' '+e.message,{cause:e})}
@@ -73,8 +79,14 @@ if(action==='new'){
 }else{
   assert(['prepare','all','audit'].includes(action)&&!key,'命令或参数有误')
   for(const k of published){
-    if(action==='prepare'&&k.legacy)continue
-    await run(k,action==='all'||!k.legacy,false)
+    if(k.legacy){
+      if(action!=='prepare')await run(k,action==='all',false)
+      continue
+    }
+    const fingerprint=inputs(k)
+    const cached=action!=='all'&&reuse(k,fingerprint)
+    if(cached)console.log(k.meta.id,'复用已校验的素材')
+    if(!cached||action==='audit')await run(k,!cached,false,fingerprint)
   }
   index(entries)
 }

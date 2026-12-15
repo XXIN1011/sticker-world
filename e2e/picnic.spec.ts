@@ -21,16 +21,22 @@ test('野餐会 · 三张整页、分区取件、保存和成品', async ({ page
   await page.locator('#reference-in').click()
   await expect(page.locator('#reference-zoom')).toHaveText('150%')
   await page.locator('#reference-close').click()
-  await player.start({navigate:false})
+  await player.start({navigate:false,whole:false})
   await player.count(0)
   await capture('desk')
+  if (isMobile) {
+    await expect(page.locator('#region-select')).toHaveValue('tree')
+    await expect(page.locator('#save-status')).toHaveAttribute('data-status','idle')
+    await page.locator('#sections').click()
+    await expect(page.locator('#sections')).toHaveText('分区放大')
+  }
   await page.locator('#sections').click()
   await expect(page.locator('#region-select')).toHaveValue('tree')
   await capture('tree')
   const saved = () => expect(page.locator('#save-status')).toHaveText('已保存到此浏览器')
   await saved()
   await page.reload()
-  await player.start({navigate:false})
+  await player.start({navigate:false,whole:false})
   await expect(page.locator('#region-select')).toHaveValue('tree')
   await expect(page.locator('#sections')).toHaveText('整页')
 
@@ -81,7 +87,7 @@ test('野餐会 · 三张整页、分区取件、保存和成品', async ({ page
   if(!isMobile){
     await capture('finished')
     await page.locator('#reference').click()
-    await expect(page.locator('#reference-scroll img')).toHaveAttribute('src',/^data:image\/png/)
+    await expect(page.locator('#reference-scroll img')).toHaveAttribute('src',/^blob:/)
     await page.locator('#reference-close').click()
     await page.locator('#collect').click()
     await saved()

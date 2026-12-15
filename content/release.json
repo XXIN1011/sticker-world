@@ -1,0 +1,26 @@
+{
+  "published": [
+    {
+      "id": "picnic",
+      "version": 1,
+      "total": 293,
+      "pages": 3,
+      "regions": 12
+    },
+    {
+      "id": "tide-town",
+      "version": 1,
+      "total": 200,
+      "pages": 22,
+      "regions": 13
+    },
+    {
+      "id": "flower-secrets-hd",
+      "version": 1,
+      "total": 305,
+      "pages": 3,
+      "regions": 17
+    }
+  ],
+  "archived": []
+}

@@ -1,13 +1,15 @@
+import { resolveDrop } from './core/drop'
 import { hitPixel } from './render/pixels'
 import type { Art } from './render/art'
 import { Settlement } from './render/settlement'
+import { sectionBounds } from './camera/sections'
 import { position, focus, arrangeSection } from './camera/layout'
 import { hintArea, liftItem, paintPlaced, placementOutline, restItem, sheetItem, within, type Drawing, type Lift } from './render/painter'
 import { Painter } from './render/stage'
 import { bindInput, carry, type Gesture, type Hit } from './input/gestures'
 import {
   add, clamp, contains, covering, distance, fit, forward, heldTop, inverse,
-  midpoint, mix, point, snap, withinSnap, type Action, type Camera, type Piece, type Point, type Progress, type Rect, type Transform,
+  midpoint, mix, point, withinSnap, type Action, type Camera, type Piece, type Point, type Progress, type Rect, type Transform,
 } from './core/rules'
 
 type Rest = { piece: Piece; at: Point }
@@ -16,9 +18,10 @@ export type Feedback =
   | { kind: 'empty' | 'cancel' | 'busy' | 'outside' | 'aligned' | 'guide' }
   | { kind: 'next'; page?: number }
   | { kind: 'covered'; name: string; blocker: string }
-  | { kind: 'blocked' | 'rest'; name: string; edge: 'top' | 'bottom' }
+  | { kind: 'blocked' | 'rest'; name: string; where?: string; edge: 'top' | 'bottom' }
 type Hooks = {
   progress: () => Progress
+  sheetPieces: () => Piece[]
   act: (action: Action) => void
   tell: (event: Feedback) => void
   change: () => void
@@ -98,8 +101,8 @@ export class Desk {
     this.home = fit(this.boardRect, scene.width, scene.height)
     const page = scene.pages[this.hooks.progress().page]
     this.sheet = fit(this.sheetRect, page.width, page.height)
-    const { section, page: index } = this.hooks.progress()
-    const items = scene.pieces.filter(piece => piece.page === index && (!section || piece.region === section))
+    const { section } = this.hooks.progress()
+    const items = this.hooks.sheetPieces()
     this.sheetItems = section ? arrangeSection(items, this.sheetRect) : items.map(piece => {
       const [x, y, ratio] = piece.sheet
       const scale = ratio * this.sheet.scale
@@ -128,8 +131,13 @@ export class Desk {
   focusArea(id: string, remember = true) {
     this.interrupt()
     const region = this.art.scene.regions?.find(entry => entry.id === id)
-    if (!region) return this.changeZoom(0)
-    const next = focus(region.bounds, this.boardRect, this.home, this.art.scene.maxZoom)
+    if (!region) {
+      this.zoom = 1
+      this.region = undefined
+      return this.updateCamera(remember)
+    }
+    const pieces = this.art.scene.pieces.filter(p => p.region === region.id)
+    const next = focus(sectionBounds(region.bounds, pieces), this.boardRect, this.home, this.art.scene.maxZoom)
     this.center = next.center
     this.zoom = next.zoom
     this.region = region.id
@@ -410,31 +418,22 @@ export class Desk {
     const { piece } = hit
     this.clearHint()
     const at = this.dropPoint(hit, lift, release)
-    if (at) {
-      const attempt = snap(piece, at, this.board, lift.touch, this.placed)
-      if (attempt.kind === 'place') {
-        this.rest = undefined
-        if (hit.origin !== 'board') {
-          if (!this.reduced.matches) this.animation.begin(lift)
-          this.hooks.act({ kind: 'place', id: piece.id })
-        }
-        this.hooks.tell({ kind: 'placed', name: piece.name })
-      } else {
-        this.rest = { piece, at }
-        if (hit.origin === 'board') this.hooks.act({ kind: 'remove', id: piece.id })
-        const edge = lift.tip.y > this.boardRect.y + this.boardRect.height / 2 ? 'top' : 'bottom'
-        if (attempt.kind === 'blocked') {
-          const prerequisite = this.art.scene.byId.get(attempt.prerequisite)!.name
-          this.hooks.tell({ kind: 'blocked', name: prerequisite, edge })
-        } else this.hooks.tell({ kind: 'rest', name: piece.name, edge })
-      }
-    } else if (contains(this.sheetRect, release)) {
-      this.rest = undefined
-      if (hit.origin === 'board') this.hooks.act({ kind: 'remove', id: piece.id })
-      this.hooks.tell({ kind: 'return', name: piece.name })
-    } else {
-      this.hooks.tell({ kind: 'outside' })
+    const result = resolveDrop(piece, hit.origin === 'board', at, contains(this.sheetRect, release),
+      this.board, lift.touch, this.placed)
+    if (result.kind !== 'outside') this.rest = result.rest
+    if (result.action) {
+      if (result.action.kind === 'place' && !this.reduced.matches) this.animation.begin(lift)
+      this.hooks.act(result.action)
     }
+    const edge = lift.tip.y > this.boardRect.y + this.boardRect.height / 2 ? 'top' : 'bottom'
+    if (result.prerequisite) {
+      const prerequisite = this.art.scene.byId.get(result.prerequisite)!
+      const region = this.art.scene.regions?.find(r => r.id === prerequisite.region)
+      const where = '第 ' + (prerequisite.page + 1) + ' 页' + (region ? ' · ' + region.label : '')
+      this.hooks.tell({ kind: 'blocked', name: prerequisite.name, where, edge })
+    } else if (result.kind === 'outside') this.hooks.tell({ kind: 'outside' })
+    else if (result.kind === 'rest') this.hooks.tell({ kind: 'rest', name: piece.name, edge })
+    else this.hooks.tell({ kind: result.kind === 'return' ? 'return' : 'placed', name: piece.name })
     this.hooks.change()
   }
 

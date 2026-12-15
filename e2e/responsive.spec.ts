@@ -20,13 +20,13 @@ test('双指缩放、空白平移和横竖切换保留当前纸页与暂放贴�
   await game.drag({ x: center.x, y: center.y }, { x: center.x + 30, y: center.y + 22 })
   await expect.poll(renderedBoard).not.toBe(before)
   await page.getByRole('button', { name: '重置底卡缩放' }).click()
-  await game.place('counter', { nudge: { x: -25, y: -25 } })
+  await game.place('p1-93', { nudge: { x: -25, y: -25 } })
   await expect(page.getByRole('button', { name: '放回贴纸页' })).toBeVisible()
   await page.getByRole('button', { name: '下一页' }).click()
   await page.setViewportSize({ width: 640, height: 360 })
-  await expect(page.locator('#page-number')).toHaveText('2 / 2')
+  await expect(page.locator('#page-number')).toHaveText('2 / 3')
   await expect(page.getByRole('button', { name: '放回贴纸页' })).toBeVisible()
-  await expect(page.locator('#work-note')).toHaveText('木柜台已暂放，拖向虚线轮廓即可调整。')
+  await expect(page.locator('#work-note')).toHaveText('接应的精灵已暂放，拖向虚线轮廓即可调整。')
   await expect.poll(() => page.locator('#stage canvas').first().evaluate((canvas: HTMLCanvasElement) => {
     const card = document.querySelector('#board-window')!.getBoundingClientRect()
     const stage = canvas.getBoundingClientRect()
@@ -42,7 +42,7 @@ test('双指缩放、空白平移和横竖切换保留当前纸页与暂放贴�
   await expect(page.getByRole('button', { name: '放回贴纸页' })).toBeVisible()
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   await page.getByRole('button', { name: '放回贴纸页' }).click()
-  await game.place('counter')
+  await game.place('p1-93')
   await game.count(1)
 })
 
@@ -50,13 +50,13 @@ test('失去指针捕获、页面隐藏或窗口变动中断搬运并恢复纸�
   test.skip(isMobile, '鼠标指针测试')
   const game = new Player(page, false)
   await game.start()
-  const cup = item('cup')
+  const tray = item('p1-104')
   async function lift() {
-    const from = await game.sheet(cup)
+    const from = await game.sheet(tray)
     await page.mouse.move(from.x, from.y)
     await page.mouse.down()
     await page.mouse.move(from.x - 32, from.y - 25, { steps: 3 })
-    await expect(page.locator('#work-note')).toContainText('拿起了细柄杯')
+    await expect(page.locator('#work-note')).toContainText('拿起了不锈钢托盘')
   }
   await page.locator('#desk').evaluate(node => {
     node.addEventListener('pointerdown', event => {
@@ -82,7 +82,7 @@ test('失去指针捕获、页面隐藏或窗口变动中断搬运并恢复纸�
   await expect(page.locator('#work-note')).toContainText('回到刚才的位置')
   await page.mouse.up()
   await game.count(0)
-  await game.place('counter')
-  await game.place('cup')
+  await game.place('p1-93')
+  await game.place('p1-104')
   await game.count(2)
 })

@@ -5,7 +5,7 @@ export const mark = `<img width="38" height="38" src="${import.meta.env.BASE_URL
 export const cover = (scene: Kit) => `<img src="${scene.asset(scene.cover)}" width="${scene.width}" height="${scene.height}" decoding="async" alt="成品图：${scene.coverAlt}">`
 export const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 export const button = (id: string) => el<HTMLButtonElement>(id)
-export const saveMarkup = `<div class="save-feedback"><span id="save-status" role="status"></span><button class="btn quiet retry" id="retry-save" hidden>重试保存</button></div>`
+export const saveMarkup = `<div class="save-feedback"><span id="save-status" role="status"></span><button class="btn quiet retry" id="retry-save" hidden>重试保存</button><button class="btn quiet retry" id="save-copy" hidden>下载本页副本</button></div>`
 export const restartMarkup = `<button class="btn quiet restart-kit" id="restart-kit">${icon('restart')}<span>重新贴</span></button>`
 export const restartDialog = `<dialog id="restart-dialog" class="restart-dialog" aria-labelledby="restart-title" aria-describedby="restart-note">
   <h2 id="restart-title">清空进度？</h2>
@@ -47,4 +47,3 @@ export function startLabel(state: Progress) {
 export function savingData() {
   return (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
 }
-
